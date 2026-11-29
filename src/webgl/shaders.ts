@@ -11,8 +11,12 @@
 export const HOLOGRAM_COLORS = {
   hologramBottom: '#005291',
   accentCyan: '#0086BB',
+  accentSky: '#34BFFF',
   accentBlue: '#176CFE',
   accentGreen: '#22904B',
+  accentOrange: '#FF8400',
+  accentGold: '#FEC600',
+  accentCoral: '#FF5350',
   backgroundNavy: '#263E82',
   highlightIce: '#E9EDF6',
 } as const;

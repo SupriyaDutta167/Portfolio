@@ -180,7 +180,13 @@ export class ProjectModal {
 
     const stage = document.createElement('div');
     stage.className = 'project-modal__stage';
-    if (activeFrame) {
+    if (this.activeFrameIndex === 0) {
+      const heroImg = document.createElement('img');
+      heroImg.className = 'project-modal__img';
+      heroImg.src = project.visualTheme.imageUrl;
+      heroImg.alt = project.visualTheme.thumbnailAlt[this.locale];
+      stage.appendChild(heroImg);
+    } else if (activeFrame) {
       stage.innerHTML = createProjectArtworkSvg({
         projectId: `${project.id}-${activeFrame.id}`,
         pattern: project.visualTheme.pattern,
@@ -229,14 +235,22 @@ export class ProjectModal {
       thumbBtn.setAttribute('aria-pressed', String(idx === this.activeFrameIndex));
 
       const preview = document.createElement('div');
-      preview.innerHTML = createProjectArtworkSvg({
-        projectId: `${project.id}-${frame.id}`,
-        pattern: project.visualTheme.pattern,
-        variant: frame.variant,
-        primaryToken: frame.primaryToken,
-        secondaryToken: frame.secondaryToken,
-        badgeText: frame.highlightMetric,
-      });
+      if (idx === 0) {
+        const thumbImg = document.createElement('img');
+        thumbImg.className = 'project-modal__thumb-img';
+        thumbImg.src = project.visualTheme.imageUrl;
+        thumbImg.alt = frame.title[this.locale];
+        preview.appendChild(thumbImg);
+      } else {
+        preview.innerHTML = createProjectArtworkSvg({
+          projectId: `${project.id}-${frame.id}`,
+          pattern: project.visualTheme.pattern,
+          variant: frame.variant,
+          primaryToken: frame.primaryToken,
+          secondaryToken: frame.secondaryToken,
+          badgeText: frame.highlightMetric,
+        });
+      }
 
       const cap = document.createElement('span');
       cap.className = 'project-modal__thumb-caption';

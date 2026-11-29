@@ -2,8 +2,6 @@ import * as THREE from 'three';
 import {
   AMBIENT_PARTICLE_SHADER,
   HOLOGRAM_COLORS,
-  HOLOGRAM_CONE_SHADER,
-  HOLOGRAM_CORE_SHADER,
   HOLOGRAM_DISC_SHADER,
 } from './shaders.ts';
 
@@ -12,7 +10,7 @@ export type PortfolioSection = 'hero' | 'about' | 'projects' | 'contact';
 export interface HologramSceneOptions {
   /** Maximum device pixel ratio (capped at <= 2). Defaults to 2. */
   maxPixelRatio?: number;
-  /** Number of ambient geometric particles. Defaults to 720. */
+  /** Number of ambient geometric particles. Defaults to 680. */
   particleCount?: number;
   /** Optional initial active section. Defaults to 'hero'. */
   initialSection?: PortfolioSection;
@@ -20,7 +18,7 @@ export interface HologramSceneOptions {
   interactiveClick?: boolean;
   /** Callback invoked if WebGL context cannot be initialized. */
   onFallback?: (reason: string) => void;
-  /** Callback invoked when the hologram core is hovered or clicked. */
+  /** Callback invoked when the 3D character/studio is hovered or clicked. */
   onInteract?: (type: 'hover' | 'click') => void;
 }
 
@@ -58,39 +56,39 @@ interface SectionPreset {
 
 const SECTION_PRESETS: Record<PortfolioSection, SectionPreset> = {
   hero: {
-    rigOffset: new THREE.Vector3(0.45, -0.05, 0),
-    rigRotation: new THREE.Euler(0.05, -0.22, 0.02),
+    rigOffset: new THREE.Vector3(1.15, -0.32, 0),
+    rigRotation: new THREE.Euler(0.08, -0.34, 0.0),
     rigScale: 1.0,
-    cameraOffset: new THREE.Vector3(0, 0.15, 6.2),
-    lookAtOffset: new THREE.Vector3(0.15, 0.05, 0),
+    cameraOffset: new THREE.Vector3(0.0, 0.85, 6.25),
+    lookAtOffset: new THREE.Vector3(0.45, 0.12, 0),
     ringSpread: 1.0,
     accentBias: 0.0,
   },
   about: {
-    rigOffset: new THREE.Vector3(-0.95, 0.08, 0.2),
-    rigRotation: new THREE.Euler(0.12, 0.35, -0.05),
-    rigScale: 1.06,
-    cameraOffset: new THREE.Vector3(-0.35, 0.35, 5.75),
-    lookAtOffset: new THREE.Vector3(-0.35, 0.12, 0),
+    rigOffset: new THREE.Vector3(-1.05, -0.15, 0.15),
+    rigRotation: new THREE.Euler(0.12, 0.42, -0.02),
+    rigScale: 1.04,
+    cameraOffset: new THREE.Vector3(-0.3, 0.95, 5.95),
+    lookAtOffset: new THREE.Vector3(-0.35, 0.18, 0),
     ringSpread: 1.12,
     accentBias: 0.35,
   },
   projects: {
-    rigOffset: new THREE.Vector3(0.85, 0.15, -0.15),
-    rigRotation: new THREE.Euler(-0.08, -0.52, 0.06),
-    rigScale: 0.94,
-    cameraOffset: new THREE.Vector3(0.45, 0.42, 6.55),
-    lookAtOffset: new THREE.Vector3(0.25, 0.1, 0),
-    ringSpread: 1.24,
+    rigOffset: new THREE.Vector3(0.9, -0.05, -0.15),
+    rigRotation: new THREE.Euler(0.04, -0.52, 0.02),
+    rigScale: 0.95,
+    cameraOffset: new THREE.Vector3(0.35, 1.05, 6.4),
+    lookAtOffset: new THREE.Vector3(0.25, 0.15, 0),
+    ringSpread: 1.2,
     accentBias: 0.65,
   },
   contact: {
-    rigOffset: new THREE.Vector3(0.0, -0.1, 0.15),
-    rigRotation: new THREE.Euler(0.08, 0.1, 0.0),
+    rigOffset: new THREE.Vector3(0.0, -0.2, 0.15),
+    rigRotation: new THREE.Euler(0.08, 0.14, 0.0),
     rigScale: 1.02,
-    cameraOffset: new THREE.Vector3(0.0, 0.28, 5.9),
-    lookAtOffset: new THREE.Vector3(0.0, 0.15, 0),
-    ringSpread: 0.94,
+    cameraOffset: new THREE.Vector3(0.0, 0.88, 6.0),
+    lookAtOffset: new THREE.Vector3(0.0, 0.18, 0),
+    ringSpread: 0.96,
     accentBias: 0.9,
   },
 };
@@ -117,15 +115,24 @@ export class HologramScene {
   private camera: THREE.PerspectiveCamera | null = null;
 
   private rigGroup: THREE.Group | null = null;
-  private bustGroup: THREE.Group | null = null;
+  private torsoGroup: THREE.Group | null = null;
+  private headGroup: THREE.Group | null = null;
+  private leftPupil: THREE.Mesh | null = null;
+  private rightPupil: THREE.Mesh | null = null;
+  private leftArmGroup: THREE.Group | null = null;
+  private rightArmGroup: THREE.Group | null = null;
+  private steamPuffs: THREE.Mesh[] = [];
   private orbitalRings: THREE.Mesh[] = [];
-  private wireframeCage: THREE.LineSegments | null = null;
   private satellites: SatelliteNode[] = [];
   private hitProxy: THREE.Mesh | null = null;
+  private pointerLight: THREE.PointLight | null = null;
 
-  private coreMaterial: THREE.ShaderMaterial | null = null;
-  private innerCoreMaterial: THREE.ShaderMaterial | null = null;
-  private coneMaterial: THREE.ShaderMaterial | null = null;
+  private leftScreenCtx: CanvasRenderingContext2D | null = null;
+  private leftScreenTex: THREE.CanvasTexture | null = null;
+  private rightScreenCtx: CanvasRenderingContext2D | null = null;
+  private rightScreenTex: THREE.CanvasTexture | null = null;
+  private lastScreenDraw = 0;
+
   private discMaterial: THREE.ShaderMaterial | null = null;
   private particleMaterial: THREE.ShaderMaterial | null = null;
 
@@ -153,14 +160,13 @@ export class HologramScene {
   private readonly currentRigPos = new THREE.Vector3();
   private readonly currentRigRot = new THREE.Euler();
   private currentRigScale = 1;
-  private readonly currentCamPos = new THREE.Vector3(0, 0.15, 6.2);
-  private readonly currentLookAt = new THREE.Vector3(0.15, 0.05, 0);
+  private readonly currentCamPos = new THREE.Vector3(0, 0.85, 6.25);
+  private readonly currentLookAt = new THREE.Vector3(0.45, 0.12, 0);
 
   private rafId: number | null = null;
   private lastFrameTime = 0;
   private elapsedTime = 0;
 
-  // FPS telemetry tracking
   private fpsFrames = 0;
   private fpsLastSample = 0;
   private currentFps = 0;
@@ -192,7 +198,7 @@ export class HologramScene {
   constructor(containerOrCanvas: HTMLElement | HTMLCanvasElement, options: HologramSceneOptions = {}) {
     this.options = {
       maxPixelRatio: Math.min(options.maxPixelRatio ?? 2, 2),
-      particleCount: options.particleCount ?? 720,
+      particleCount: options.particleCount ?? 680,
       initialSection: options.initialSection ?? 'hero',
       interactiveClick: options.interactiveClick ?? true,
       onFallback: options.onFallback,
@@ -253,7 +259,7 @@ export class HologramScene {
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
+      renderer.toneMappingExposure = 1.15;
 
       this.renderer = renderer;
       this.webglSupported = true;
@@ -266,7 +272,7 @@ export class HologramScene {
     this.scene = new THREE.Scene();
 
     const { width, height } = this.measureHost();
-    this.camera = new THREE.PerspectiveCamera(42, width / Math.max(height, 1), 0.1, 100);
+    this.camera = new THREE.PerspectiveCamera(40, width / Math.max(height, 1), 0.1, 100);
 
     const initialPreset = SECTION_PRESETS[this.activeSection];
     this.currentRigPos.copy(initialPreset.rigOffset);
@@ -280,7 +286,7 @@ export class HologramScene {
     this.camera.lookAt(this.currentLookAt);
 
     this.setupLighting();
-    this.buildHologramRig();
+    this.buildStudioAndPersonRig();
     this.buildAmbientParticles();
     this.resize(width, height);
     this.bindEvents();
@@ -317,23 +323,118 @@ export class HologramScene {
   private setupLighting(): void {
     if (!this.scene) return;
 
-    const ambient = new THREE.AmbientLight(0xe9edf6, 0.75);
-    this.scene.add(ambient);
+    const hemi = new THREE.HemisphereLight(0xf5efe6, 0x263e82, 1.35);
+    this.scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0x176cfe, 2.2);
-    keyLight.position.set(3.5, 4.5, 4.0);
-    this.scene.add(keyLight);
+    const warmKey = new THREE.DirectionalLight(0xfff1dc, 2.1);
+    warmKey.position.set(4.0, 6.0, 5.0);
+    this.scene.add(warmKey);
 
-    const cyanFill = new THREE.PointLight(0x0086bb, 3.2, 14, 1.8);
-    cyanFill.position.set(-2.6, -0.8, 2.5);
-    this.scene.add(cyanFill);
+    const orangeFill = new THREE.PointLight(0xff8400, 3.2, 14, 1.6);
+    orangeFill.position.set(-3.2, 2.0, 3.2);
+    this.scene.add(orangeFill);
 
-    const emeraldRim = new THREE.PointLight(0x22904b, 1.5, 12, 2.0);
-    emeraldRim.position.set(2.4, 1.8, -2.5);
-    this.scene.add(emeraldRim);
+    const cyanRim = new THREE.PointLight(0x34bfff, 3.4, 14, 1.6);
+    cyanRim.position.set(3.4, 1.2, -2.5);
+    this.scene.add(cyanRim);
+
+    const emeraldBounce = new THREE.PointLight(0x22904b, 1.6, 10, 1.8);
+    emeraldBounce.position.set(-1.5, -1.5, 2.0);
+    this.scene.add(emeraldBounce);
+
+    const pointerLight = new THREE.PointLight(0xfec600, 2.2, 8.5, 1.7);
+    pointerLight.position.set(0.8, 1.6, 3.0);
+    this.pointerLight = pointerLight;
+    this.scene.add(pointerLight);
   }
 
-  private buildHologramRig(): void {
+  private createMonitorTexture(kind: 'metrics' | 'terminal'): {
+    ctx: CanvasRenderingContext2D;
+    texture: THREE.CanvasTexture;
+  } {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 320;
+    const ctx = canvas.getContext('2d')!;
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    this.disposables.push(texture);
+    this.drawMonitorScreen(ctx, texture, kind, 0);
+    return { ctx, texture };
+  }
+
+  private drawMonitorScreen(
+    ctx: CanvasRenderingContext2D,
+    texture: THREE.CanvasTexture,
+    kind: 'metrics' | 'terminal',
+    time: number,
+  ): void {
+    const w = 512;
+    const h = 320;
+
+    // Deep slate screen base
+    ctx.fillStyle = '#16295e';
+    ctx.fillRect(0, 0, w, h);
+
+    // Top window dots
+    const dotColors = ['#ff5350', '#fec600', '#22904b'];
+    dotColors.forEach((c, idx) => {
+      ctx.fillStyle = c;
+      ctx.beginPath();
+      ctx.arc(28 + idx * 22, 26, 7, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (kind === 'metrics') {
+      // Live animated cost & latency sparklines
+      ctx.fillStyle = '#e9edf6';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('ELASTICSEARCH // SHARD PRUNING', 28, 66);
+
+      ctx.fillStyle = '#22904b';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('-60% COST   83 ms', 28, 112);
+
+      // Animated bar chart
+      const barColors = ['#34bfff', '#176cfe', '#22904b', '#fec600', '#ff8400', '#ff5350'];
+      for (let i = 0; i < 12; i++) {
+        const wave = Math.sin(time * 2.2 + i * 0.65) * 0.28 + 0.65;
+        const barH = 26 + wave * 95;
+        ctx.fillStyle = barColors[i % barColors.length];
+        ctx.fillRect(32 + i * 38, 275 - barH, 24, barH);
+      }
+    } else {
+      // AI SRE & AWS Lambda stream terminal
+      ctx.fillStyle = '#34bfff';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('AI-SRE // AUTO-RCA AGENT', 28, 66);
+
+      const lines = [
+        { color: '#fec600', text: '> Sev-3 RCA: shard pruning 368 -> 4' },
+        { color: '#22904b', text: '> DynamoDB Stream: -40% S3 requests' },
+        { color: '#ff8400', text: '> gp3 migration: 12 nodes · -89% cost' },
+        { color: '#34bfff', text: '> Locust: 1.8M req/mo · 0 diff' },
+        { color: '#ff5350', text: '> TLS + CI/CD: 0 downtime deploy' },
+      ];
+
+      lines.forEach((line, idx) => {
+        const y = 114 + idx * 38;
+        ctx.fillStyle = line.color;
+        ctx.font = '18px monospace';
+        ctx.fillText(line.text, 28, y);
+      });
+
+      // Blinking cursor bar
+      if (Math.floor(time * 2) % 2 === 0) {
+        ctx.fillStyle = '#fec600';
+        ctx.fillRect(28, 286, 16, 10);
+      }
+    }
+
+    texture.needsUpdate = true;
+  }
+
+  private buildStudioAndPersonRig(): void {
     if (!this.scene) return;
 
     const rig = new THREE.Group();
@@ -343,167 +444,370 @@ export class HologramScene {
     this.rigGroup = rig;
     this.scene.add(rig);
 
-    const colorBottom = new THREE.Color(HOLOGRAM_COLORS.hologramBottom);
-    const colorCyan = new THREE.Color(HOLOGRAM_COLORS.accentCyan);
-    const colorBlue = new THREE.Color(HOLOGRAM_COLORS.accentBlue);
-    const colorGreen = new THREE.Color(HOLOGRAM_COLORS.accentGreen);
+    const studio = new THREE.Group();
+    rig.add(studio);
 
-    // 1. Sculpted Holographic Bust / Core Assembly
-    const bustGroup = new THREE.Group();
-    this.bustGroup = bustGroup;
-    rig.add(bustGroup);
-
-    // Stylized geometric bust profile via LatheGeometry (pedestal -> shoulders -> neck -> head)
-    const bustProfile: THREE.Vector2[] = [
-      new THREE.Vector2(0.01, -0.92),
-      new THREE.Vector2(0.46, -0.9),
-      new THREE.Vector2(0.58, -0.74),
-      new THREE.Vector2(0.68, -0.45),
-      new THREE.Vector2(0.62, -0.2),
-      new THREE.Vector2(0.24, -0.06),
-      new THREE.Vector2(0.18, 0.08),
-      new THREE.Vector2(0.28, 0.22),
-      new THREE.Vector2(0.37, 0.42),
-      new THREE.Vector2(0.36, 0.68),
-      new THREE.Vector2(0.26, 0.88),
-      new THREE.Vector2(0.11, 0.99),
-      new THREE.Vector2(0.005, 1.02),
-    ];
-
-    const bustGeometry = new THREE.LatheGeometry(bustProfile, 36);
-    this.disposables.push(bustGeometry);
-
-    this.coreMaterial = new THREE.ShaderMaterial({
-      vertexShader: HOLOGRAM_CORE_SHADER.vertexShader,
-      fragmentShader: HOLOGRAM_CORE_SHADER.fragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-        uPulse: { value: 0 },
-        uGlitch: { value: 0.14 },
-        uReducedMotion: { value: this.reducedMotion ? 1 : 0 },
-        uWaveAmplitude: { value: 0.028 },
-        uAlpha: { value: 0.92 },
-        uScanlineDensity: { value: 44.0 },
-        uSectionAccent: { value: this.sectionAccentBlend },
-        uColorBottom: { value: colorBottom },
-        uColorMid: { value: colorCyan },
-        uColorTop: { value: colorBlue },
-        uColorAccentGreen: { value: colorGreen },
-      },
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
+    // 1. Isometric Desk Platform & Studio Base
+    const deskTopGeo = new THREE.BoxGeometry(3.2, 0.14, 1.85);
+    const deskTopMat = new THREE.MeshStandardMaterial({
+      color: 0xf1e5d5,
+      roughness: 0.48,
+      metalness: 0.08,
     });
-    this.disposables.push(this.coreMaterial);
-
-    const bustMesh = new THREE.Mesh(bustGeometry, this.coreMaterial);
-    bustGroup.add(bustMesh);
-
-    // Inner faceted core crystal for depth inside the bust silhouette
-    const innerCoreGeometry = new THREE.IcosahedronGeometry(0.38, 1);
-    this.disposables.push(innerCoreGeometry);
-
-    this.innerCoreMaterial = new THREE.ShaderMaterial({
-      vertexShader: HOLOGRAM_CORE_SHADER.vertexShader,
-      fragmentShader: HOLOGRAM_CORE_SHADER.fragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-        uPulse: { value: 0 },
-        uGlitch: { value: 0.06 },
-        uReducedMotion: { value: this.reducedMotion ? 1 : 0 },
-        uWaveAmplitude: { value: 0.015 },
-        uAlpha: { value: 0.65 },
-        uScanlineDensity: { value: 26.0 },
-        uSectionAccent: { value: this.sectionAccentBlend },
-        uColorBottom: { value: colorCyan },
-        uColorMid: { value: colorBlue },
-        uColorTop: { value: new THREE.Color(HOLOGRAM_COLORS.highlightIce) },
-        uColorAccentGreen: { value: colorGreen },
-      },
-      transparent: true,
-      depthWrite: false,
-      wireframe: true,
-      blending: THREE.AdditiveBlending,
+    const deskBaseGeo = new THREE.BoxGeometry(3.0, 0.16, 1.65);
+    const deskBaseMat = new THREE.MeshStandardMaterial({
+      color: 0x263e82,
+      roughness: 0.52,
+      metalness: 0.18,
     });
-    this.disposables.push(this.innerCoreMaterial);
+    this.disposables.push(deskTopGeo, deskTopMat, deskBaseGeo, deskBaseMat);
 
-    const innerCoreMesh = new THREE.Mesh(innerCoreGeometry, this.innerCoreMaterial);
-    innerCoreMesh.position.set(0, -0.42, 0);
-    bustGroup.add(innerCoreMesh);
+    const deskTop = new THREE.Mesh(deskTopGeo, deskTopMat);
+    deskTop.position.set(0, -0.35, 0.1);
+    studio.add(deskTop);
 
-    // 2. Floating Wireframe Icosahedron Cage
-    const icoBase = new THREE.IcosahedronGeometry(1.38, 1);
-    const icoEdges = new THREE.EdgesGeometry(icoBase);
-    icoBase.dispose();
-    this.disposables.push(icoEdges);
+    const deskBase = new THREE.Mesh(deskBaseGeo, deskBaseMat);
+    deskBase.position.set(0, -0.49, 0.1);
+    studio.add(deskBase);
 
-    const cageMaterial = new THREE.LineBasicMaterial({
-      color: 0x0086bb,
-      transparent: true,
-      opacity: 0.42,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
+    // Colorful Desk Mat
+    const matGeo = new THREE.BoxGeometry(1.55, 0.02, 0.72);
+    const matMat = new THREE.MeshStandardMaterial({
+      color: 0x364e7c,
+      roughness: 0.75,
     });
-    this.disposables.push(cageMaterial);
+    this.disposables.push(matGeo, matMat);
+    const deskMat = new THREE.Mesh(matGeo, matMat);
+    deskMat.position.set(0, -0.27, 0.34);
+    studio.add(deskMat);
 
-    const cage = new THREE.LineSegments(icoEdges, cageMaterial);
-    this.wireframeCage = cage;
-    rig.add(cage);
+    // Mechanical Keyboard with colorful keys
+    const kbGeo = new THREE.BoxGeometry(0.84, 0.04, 0.3);
+    const kbMat = new THREE.MeshStandardMaterial({
+      color: 0x2d2a24,
+      roughness: 0.4,
+    });
+    this.disposables.push(kbGeo, kbMat);
+    const keyboard = new THREE.Mesh(kbGeo, kbMat);
+    keyboard.position.set(0, -0.24, 0.36);
+    studio.add(keyboard);
 
-    // 3. Rotating Orbital Rings
-    const ringSpecs = [
-      { radius: 1.52, tube: 0.013, color: 0x176cfe, opacity: 0.72, tiltX: 1.18, tiltY: 0.34, tiltZ: 0.2 },
-      { radius: 1.78, tube: 0.01, color: 0x0086bb, opacity: 0.58, tiltX: -0.92, tiltY: 0.65, tiltZ: -0.4 },
-      { radius: 2.04, tube: 0.008, color: 0xe9edf6, opacity: 0.36, tiltX: 0.48, tiltY: -1.05, tiltZ: 0.85 },
-    ];
-
-    for (const spec of ringSpecs) {
-      const torusGeo = new THREE.TorusGeometry(spec.radius, spec.tube, 12, 96);
-      const torusMat = new THREE.MeshBasicMaterial({
-        color: spec.color,
-        transparent: true,
-        opacity: spec.opacity,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
+    const keyColors = [0xff8400, 0xfec600, 0x34bfff, 0x22904b, 0xff5350];
+    const keyGeo = new THREE.BoxGeometry(0.11, 0.025, 0.09);
+    this.disposables.push(keyGeo);
+    for (let k = 0; k < 5; k++) {
+      const kMat = new THREE.MeshStandardMaterial({
+        color: keyColors[k],
+        emissive: keyColors[k],
+        emissiveIntensity: 0.35,
       });
-      this.disposables.push(torusGeo, torusMat);
-
-      const ringMesh = new THREE.Mesh(torusGeo, torusMat);
-      ringMesh.rotation.set(spec.tiltX, spec.tiltY, spec.tiltZ);
-      this.orbitalRings.push(ringMesh);
-      rig.add(ringMesh);
+      this.disposables.push(kMat);
+      const keyMesh = new THREE.Mesh(keyGeo, kMat);
+      keyMesh.position.set(-0.28 + k * 0.14, -0.21, 0.36);
+      studio.add(keyMesh);
     }
 
-    // 4. Volumetric Projection Cone
-    const coneGeo = new THREE.CylinderGeometry(1.55, 0.36, 2.5, 48, 1, true);
-    this.disposables.push(coneGeo);
-
-    this.coneMaterial = new THREE.ShaderMaterial({
-      vertexShader: HOLOGRAM_CONE_SHADER.vertexShader,
-      fragmentShader: HOLOGRAM_CONE_SHADER.fragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-        uPulse: { value: 0 },
-        uReducedMotion: { value: this.reducedMotion ? 1 : 0 },
-        uColorBottom: { value: colorBottom },
-        uColorTop: { value: colorCyan },
-      },
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
+    // 2. Dual Glowing Monitors with Live CanvasTextures
+    const monitorFrameGeo = new THREE.BoxGeometry(1.22, 0.78, 0.06);
+    const monitorFrameMat = new THREE.MeshStandardMaterial({
+      color: 0x2d2a24,
+      roughness: 0.35,
+      metalness: 0.3,
     });
-    this.disposables.push(this.coneMaterial);
+    const standGeo = new THREE.CylinderGeometry(0.05, 0.07, 0.34, 16);
+    const standMat = new THREE.MeshStandardMaterial({
+      color: 0xdfd2bf,
+      roughness: 0.4,
+      metalness: 0.25,
+    });
+    const screenPlaneGeo = new THREE.PlaneGeometry(1.12, 0.68);
+    this.disposables.push(monitorFrameGeo, monitorFrameMat, standGeo, standMat, screenPlaneGeo);
 
-    const coneMesh = new THREE.Mesh(coneGeo, this.coneMaterial);
-    coneMesh.position.set(0, -0.05, 0);
-    rig.add(coneMesh);
+    const leftCanvas = this.createMonitorTexture('metrics');
+    this.leftScreenCtx = leftCanvas.ctx;
+    this.leftScreenTex = leftCanvas.texture;
+    const leftScreenMat = new THREE.MeshBasicMaterial({ map: leftCanvas.texture });
 
-    // 5. Holographic Base Emitter Disc + Precision Outer Bezel
-    const discGeo = new THREE.CircleGeometry(1.36, 64);
+    const rightCanvas = this.createMonitorTexture('terminal');
+    this.rightScreenCtx = rightCanvas.ctx;
+    this.rightScreenTex = rightCanvas.texture;
+    const rightScreenMat = new THREE.MeshBasicMaterial({ map: rightCanvas.texture });
+    this.disposables.push(leftScreenMat, rightScreenMat);
+
+    const leftMonitor = new THREE.Group();
+    leftMonitor.position.set(-0.68, 0.26, -0.34);
+    leftMonitor.rotation.y = 0.32;
+    const lmFrame = new THREE.Mesh(monitorFrameGeo, monitorFrameMat);
+    const lmScreen = new THREE.Mesh(screenPlaneGeo, leftScreenMat);
+    lmScreen.position.z = 0.032;
+    const lmStand = new THREE.Mesh(standGeo, standMat);
+    lmStand.position.set(0, -0.46, -0.02);
+    leftMonitor.add(lmFrame, lmScreen, lmStand);
+    studio.add(leftMonitor);
+
+    const rightMonitor = new THREE.Group();
+    rightMonitor.position.set(0.68, 0.26, -0.34);
+    rightMonitor.rotation.y = -0.32;
+    const rmFrame = new THREE.Mesh(monitorFrameGeo, monitorFrameMat);
+    const rmScreen = new THREE.Mesh(screenPlaneGeo, rightScreenMat);
+    rmScreen.position.z = 0.032;
+    const rmStand = new THREE.Mesh(standGeo, standMat);
+    rmStand.position.set(0, -0.46, -0.02);
+    rightMonitor.add(rmFrame, rmScreen, rmStand);
+    studio.add(rightMonitor);
+
+    // 3. Colorful Desk Props: Orange Mug + Steam, Coral Potted Succulent
+    const mugGeo = new THREE.CylinderGeometry(0.095, 0.085, 0.17, 20);
+    const mugMat = new THREE.MeshStandardMaterial({
+      color: 0xff8400,
+      roughness: 0.3,
+    });
+    const coffeeGeo = new THREE.CircleGeometry(0.082, 16);
+    const coffeeMat = new THREE.MeshStandardMaterial({ color: 0x2d2a24, roughness: 0.2 });
+    this.disposables.push(mugGeo, mugMat, coffeeGeo, coffeeMat);
+
+    const mug = new THREE.Mesh(mugGeo, mugMat);
+    mug.position.set(1.12, -0.19, 0.45);
+    const coffeeTop = new THREE.Mesh(coffeeGeo, coffeeMat);
+    coffeeTop.rotation.x = -Math.PI / 2;
+    coffeeTop.position.set(1.12, -0.102, 0.45);
+    studio.add(mug, coffeeTop);
+
+    const puffGeo = new THREE.SphereGeometry(0.032, 10, 10);
+    const puffMat = new THREE.MeshBasicMaterial({
+      color: 0xf5efe6,
+      transparent: true,
+      opacity: 0.65,
+    });
+    this.disposables.push(puffGeo, puffMat);
+    for (let s = 0; s < 3; s++) {
+      const puff = new THREE.Mesh(puffGeo, puffMat);
+      puff.position.set(1.12, -0.02 + s * 0.08, 0.45);
+      studio.add(puff);
+      this.steamPuffs.push(puff);
+    }
+
+    // Coral planter + emerald succulent leaves
+    const potGeo = new THREE.CylinderGeometry(0.13, 0.095, 0.18, 18);
+    const potMat = new THREE.MeshStandardMaterial({ color: 0xff5350, roughness: 0.45 });
+    const leafGeo = new THREE.ConeGeometry(0.065, 0.22, 8);
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0x22904b, roughness: 0.4 });
+    this.disposables.push(potGeo, potMat, leafGeo, leafMat);
+
+    const plantGroup = new THREE.Group();
+    plantGroup.position.set(-1.18, -0.19, 0.42);
+    plantGroup.add(new THREE.Mesh(potGeo, potMat));
+    for (let l = 0; l < 6; l++) {
+      const leaf = new THREE.Mesh(leafGeo, leafMat);
+      const ang = (l / 6) * Math.PI * 2;
+      leaf.position.set(Math.cos(ang) * 0.055, 0.14, Math.sin(ang) * 0.055);
+      leaf.rotation.z = -Math.cos(ang) * 0.45;
+      leaf.rotation.x = Math.sin(ang) * 0.45;
+      plantGroup.add(leaf);
+    }
+    studio.add(plantGroup);
+
+    // 4. Stylized 3D Developer Person (Cursor-tracking head & eyes + hoodie + headphones)
+    const character = new THREE.Group();
+    character.position.set(0, -0.02, 0.88);
+    studio.add(character);
+
+    // Chair backrest behind the person
+    const chairGeo = new THREE.BoxGeometry(0.76, 0.92, 0.1);
+    const chairMat = new THREE.MeshStandardMaterial({
+      color: 0x2b4169,
+      roughness: 0.55,
+    });
+    this.disposables.push(chairGeo, chairMat);
+    const chairBack = new THREE.Mesh(chairGeo, chairMat);
+    chairBack.position.set(0, 0.22, 0.34);
+    chairBack.rotation.x = -0.1;
+    character.add(chairBack);
+
+    // Torso (cobalt hoodie + orange color-block chest trim)
+    const torsoGroup = new THREE.Group();
+    this.torsoGroup = torsoGroup;
+    character.add(torsoGroup);
+
+    const hoodieGeo = new THREE.CapsuleGeometry(0.32, 0.36, 12, 24);
+    const hoodieMat = new THREE.MeshStandardMaterial({
+      color: 0x176cfe,
+      roughness: 0.55,
+    });
+    const trimGeo = new THREE.TorusGeometry(0.23, 0.065, 12, 24);
+    const trimMat = new THREE.MeshStandardMaterial({
+      color: 0xff8400,
+      roughness: 0.45,
+    });
+    const stripeGeo = new THREE.BoxGeometry(0.42, 0.16, 0.38);
+    const stripeMat = new THREE.MeshStandardMaterial({
+      color: 0xfec600,
+      roughness: 0.45,
+    });
+    this.disposables.push(hoodieGeo, hoodieMat, trimGeo, trimMat, stripeGeo, stripeMat);
+
+    const torsoMesh = new THREE.Mesh(hoodieGeo, hoodieMat);
+    torsoMesh.position.set(0, 0.14, 0);
+    torsoMesh.scale.set(1.12, 1.0, 0.78);
+    torsoGroup.add(torsoMesh);
+
+    const chestStripe = new THREE.Mesh(stripeGeo, stripeMat);
+    chestStripe.position.set(0, 0.06, -0.04);
+    torsoGroup.add(chestStripe);
+
+    const hoodCollar = new THREE.Mesh(trimGeo, trimMat);
+    hoodCollar.rotation.x = Math.PI / 2 - 0.15;
+    hoodCollar.position.set(0, 0.42, 0.02);
+    torsoGroup.add(hoodCollar);
+
+    // Neck & Head Group (tracks pointer smoothly)
+    const neckGeo = new THREE.CylinderGeometry(0.11, 0.12, 0.16, 16);
+    const skinMat = new THREE.MeshStandardMaterial({
+      color: 0xf3c6aa,
+      roughness: 0.48,
+    });
+    this.disposables.push(neckGeo, skinMat);
+    const neck = new THREE.Mesh(neckGeo, skinMat);
+    neck.position.set(0, 0.5, 0);
+    torsoGroup.add(neck);
+
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 0.76, 0);
+    this.headGroup = headGroup;
+    torsoGroup.add(headGroup);
+
+    // Head sphere
+    const headGeo = new THREE.SphereGeometry(0.3, 28, 24);
+    this.disposables.push(headGeo);
+    const headMesh = new THREE.Mesh(headGeo, skinMat);
+    headMesh.scale.set(0.96, 1.04, 0.96);
+    headGroup.add(headMesh);
+
+    // Stylized dark hair + top bun
+    const hairMat = new THREE.MeshStandardMaterial({
+      color: 0x2d2a24,
+      roughness: 0.6,
+    });
+    const hairCapGeo = new THREE.SphereGeometry(0.315, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56);
+    const bunGeo = new THREE.SphereGeometry(0.135, 18, 16);
+    const hairBandGeo = new THREE.TorusGeometry(0.11, 0.024, 10, 20);
+    const hairBandMat = new THREE.MeshStandardMaterial({
+      color: 0xff5350,
+      emissive: 0xff5350,
+      emissiveIntensity: 0.25,
+    });
+    this.disposables.push(hairMat, hairCapGeo, bunGeo, hairBandGeo, hairBandMat);
+
+    const hairCap = new THREE.Mesh(hairCapGeo, hairMat);
+    hairCap.rotation.x = 0.22;
+    hairCap.position.set(0, 0.03, 0.02);
+    headGroup.add(hairCap);
+
+    const hairBun = new THREE.Mesh(bunGeo, hairMat);
+    hairBun.position.set(0, 0.34, 0.14);
+    headGroup.add(hairBun);
+
+    const hairBand = new THREE.Mesh(hairBandGeo, hairBandMat);
+    hairBand.position.set(0, 0.28, 0.11);
+    hairBand.rotation.x = Math.PI / 2 - 0.35;
+    headGroup.add(hairBand);
+
+    // Expressive eyes & tracking pupils (facing toward screen + viewer)
+    const scleraGeo = new THREE.SphereGeometry(0.056, 16, 14);
+    const scleraMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const pupilGeo = new THREE.SphereGeometry(0.03, 14, 12);
+    const pupilMat = new THREE.MeshBasicMaterial({ color: 0x141614 });
+    const glassesRingGeo = new THREE.TorusGeometry(0.072, 0.011, 10, 24);
+    const glassesMat = new THREE.MeshStandardMaterial({
+      color: 0xfec600,
+      metalness: 0.45,
+      roughness: 0.25,
+    });
+    this.disposables.push(scleraGeo, scleraMat, pupilGeo, pupilMat, glassesRingGeo, glassesMat);
+
+    const buildEye = (xOffset: number): THREE.Mesh => {
+      const eyeSocket = new THREE.Group();
+      eyeSocket.position.set(xOffset, 0.02, -0.265);
+      const sclera = new THREE.Mesh(scleraGeo, scleraMat);
+      sclera.scale.set(1, 1.05, 0.65);
+      const pupil = new THREE.Mesh(pupilGeo, pupilMat);
+      pupil.position.set(0, 0, -0.026);
+      const frame = new THREE.Mesh(glassesRingGeo, glassesMat);
+      frame.position.set(0, 0, -0.035);
+      eyeSocket.add(sclera, pupil, frame);
+      headGroup.add(eyeSocket);
+      return pupil;
+    };
+
+    this.leftPupil = buildEye(-0.105);
+    this.rightPupil = buildEye(0.105);
+
+    // Glasses bridge
+    const bridgeGeo = new THREE.BoxGeometry(0.08, 0.014, 0.014);
+    this.disposables.push(bridgeGeo);
+    const bridge = new THREE.Mesh(bridgeGeo, glassesMat);
+    bridge.position.set(0, 0.025, -0.3);
+    headGroup.add(bridge);
+
+    // Wireless Studio Headphones with glowing cyan earcups
+    const bandGeo = new THREE.TorusGeometry(0.325, 0.028, 12, 32, Math.PI);
+    const bandMat = new THREE.MeshStandardMaterial({
+      color: 0x2d2a24,
+      roughness: 0.35,
+      metalness: 0.3,
+    });
+    const cupGeo = new THREE.CylinderGeometry(0.095, 0.095, 0.06, 20);
+    const cupGlowMat = new THREE.MeshStandardMaterial({
+      color: 0x34bfff,
+      emissive: 0x34bfff,
+      emissiveIntensity: 0.6,
+      roughness: 0.25,
+    });
+    this.disposables.push(bandGeo, bandMat, cupGeo, cupGlowMat);
+
+    const headband = new THREE.Mesh(bandGeo, bandMat);
+    headband.position.set(0, 0.04, 0);
+    headGroup.add(headband);
+
+    [-1, 1].forEach((side) => {
+      const cup = new THREE.Mesh(cupGeo, bandMat);
+      cup.rotation.z = Math.PI / 2;
+      cup.position.set(side * 0.315, 0.02, 0);
+      const ring = new THREE.Mesh(cupGeo, cupGlowMat);
+      ring.rotation.z = Math.PI / 2;
+      ring.scale.set(0.75, 1.15, 0.75);
+      ring.position.set(side * 0.32, 0.02, 0);
+      headGroup.add(cup, ring);
+    });
+
+    // Articulated Typing Arms & Hands reaching toward keyboard
+    const armGeo = new THREE.CapsuleGeometry(0.085, 0.3, 8, 16);
+    const handGeo = new THREE.SphereGeometry(0.075, 14, 12);
+    this.disposables.push(armGeo, handGeo);
+
+    const buildArm = (side: -1 | 1): THREE.Group => {
+      const armGroup = new THREE.Group();
+      armGroup.position.set(side * 0.35, 0.24, -0.05);
+      const sleeve = new THREE.Mesh(armGeo, hoodieMat);
+      sleeve.rotation.x = Math.PI / 2 - 0.35;
+      sleeve.rotation.z = side * 0.22;
+      sleeve.position.set(-side * 0.06, -0.08, -0.18);
+      const hand = new THREE.Mesh(handGeo, skinMat);
+      hand.position.set(-side * 0.12, -0.17, -0.38);
+      armGroup.add(sleeve, hand);
+      torsoGroup.add(armGroup);
+      return armGroup;
+    };
+
+    this.leftArmGroup = buildArm(-1);
+    this.rightArmGroup = buildArm(1);
+
+    // 5. Holographic Base Emitter Disc + Colorful Orbital Rings under the studio
+    const colorBlue = new THREE.Color(HOLOGRAM_COLORS.accentBlue);
+    const colorCyan = new THREE.Color(HOLOGRAM_COLORS.accentCyan);
+
+    const discGeo = new THREE.CircleGeometry(2.05, 64);
     this.disposables.push(discGeo);
-
     this.discMaterial = new THREE.ShaderMaterial({
       vertexShader: HOLOGRAM_DISC_SHADER.vertexShader,
       fragmentShader: HOLOGRAM_DISC_SHADER.fragmentShader,
@@ -512,7 +816,7 @@ export class HologramScene {
         uPulse: { value: 0 },
         uReducedMotion: { value: this.reducedMotion ? 1 : 0 },
         uColorInner: { value: colorBlue },
-        uColorOuter: { value: colorBottom },
+        uColorOuter: { value: colorCyan },
       },
       transparent: true,
       depthWrite: false,
@@ -523,59 +827,64 @@ export class HologramScene {
 
     const discMesh = new THREE.Mesh(discGeo, this.discMaterial);
     discMesh.rotation.x = -Math.PI / 2;
-    discMesh.position.y = -1.3;
+    discMesh.position.y = -0.62;
     rig.add(discMesh);
 
-    const bezelGeo = new THREE.RingGeometry(1.35, 1.41, 64);
-    const bezelMat = new THREE.MeshBasicMaterial({
-      color: 0x0086bb,
-      transparent: true,
-      opacity: 0.52,
-      blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    });
-    this.disposables.push(bezelGeo, bezelMat);
-
-    const bezelMesh = new THREE.Mesh(bezelGeo, bezelMat);
-    bezelMesh.rotation.x = -Math.PI / 2;
-    bezelMesh.position.y = -1.295;
-    rig.add(bezelMesh);
-
-    // 6. Floating Code / Node Satellites
-    const satelliteGeometries = [
-      new THREE.OctahedronGeometry(0.068, 0),
-      new THREE.BoxGeometry(0.088, 0.088, 0.088),
-      new THREE.TetrahedronGeometry(0.072, 0),
+    const ringSpecs = [
+      { radius: 2.18, tube: 0.018, color: 0xff8400, opacity: 0.68, tiltX: 1.48, tiltY: 0.12, tiltZ: 0.08 },
+      { radius: 2.42, tube: 0.014, color: 0x34bfff, opacity: 0.56, tiltX: -1.42, tiltY: -0.18, tiltZ: 0.16 },
+      { radius: 2.66, tube: 0.012, color: 0x22904b, opacity: 0.44, tiltX: 1.54, tiltY: 0.24, tiltZ: -0.1 },
     ];
-    const satellitePalette = [0x176cfe, 0x0086bb, 0x22904b];
-    const satelliteMaterials = satellitePalette.map(
+
+    for (const spec of ringSpecs) {
+      const torusGeo = new THREE.TorusGeometry(spec.radius, spec.tube, 12, 96);
+      const torusMat = new THREE.MeshBasicMaterial({
+        color: spec.color,
+        transparent: true,
+        opacity: spec.opacity,
+        depthWrite: false,
+      });
+      this.disposables.push(torusGeo, torusMat);
+
+      const ringMesh = new THREE.Mesh(torusGeo, torusMat);
+      ringMesh.position.y = -0.56;
+      ringMesh.rotation.set(spec.tiltX, spec.tiltY, spec.tiltZ);
+      this.orbitalRings.push(ringMesh);
+      rig.add(ringMesh);
+    }
+
+    // 6. Colorful Floating Tech Satellites (Orange, Gold, Coral, Green, Sky Cyan, Cobalt)
+    const satGeos = [
+      new THREE.OctahedronGeometry(0.11, 0),
+      new THREE.BoxGeometry(0.14, 0.14, 0.14),
+      new THREE.IcosahedronGeometry(0.1, 0),
+      new THREE.TorusGeometry(0.09, 0.032, 10, 20),
+    ];
+    const satPalette = [0xff8400, 0xfec600, 0xff5350, 0x22904b, 0x34bfff, 0x176cfe];
+    const satMats = satPalette.map(
       (hex) =>
         new THREE.MeshStandardMaterial({
           color: hex,
           emissive: hex,
-          emissiveIntensity: 0.75,
-          metalness: 0.35,
-          roughness: 0.25,
-          transparent: true,
-          opacity: 0.9,
+          emissiveIntensity: 0.35,
+          metalness: 0.25,
+          roughness: 0.28,
         }),
     );
+    this.disposables.push(...satGeos, ...satMats);
 
-    this.disposables.push(...satelliteGeometries, ...satelliteMaterials);
-
-    const satelliteCount = 10;
+    const satelliteCount = 12;
     for (let i = 0; i < satelliteCount; i++) {
-      const geo = satelliteGeometries[i % satelliteGeometries.length];
-      const mat = satelliteMaterials[i % satelliteMaterials.length];
-      const mesh = new THREE.Mesh(geo, mat);
-
-      const radius = 1.55 + (i % 4) * 0.24;
-      const speed = (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 5) * 0.08);
+      const mesh = new THREE.Mesh(
+        satGeos[i % satGeos.length],
+        satMats[i % satMats.length],
+      );
+      const radius = 2.0 + (i % 4) * 0.28;
+      const speed = (i % 2 === 0 ? 1 : -1) * (0.24 + (i % 4) * 0.07);
       const phase = (i / satelliteCount) * Math.PI * 2;
-      const inclination = ((i % 3) - 1) * 0.42;
-      const azimuthOffset = i * 0.62;
-      const verticalAmp = 0.16 + (i % 3) * 0.1;
+      const inclination = ((i % 3) - 1) * 0.32;
+      const azimuthOffset = i * 0.55;
+      const verticalAmp = 0.22 + (i % 3) * 0.12;
 
       rig.add(mesh);
       this.satellites.push({
@@ -586,16 +895,17 @@ export class HologramScene {
         inclination,
         azimuthOffset,
         verticalAmp,
-        spinSpeed: new THREE.Vector3(0.6 + (i % 3) * 0.3, 0.9 + (i % 2) * 0.4, 0.4),
+        spinSpeed: new THREE.Vector3(0.7 + (i % 3) * 0.3, 1.0 + (i % 2) * 0.4, 0.5),
       });
     }
 
     // 7. Invisible Raycast Hit Proxy for crisp hover & click interaction
-    const hitGeo = new THREE.SphereGeometry(1.65, 16, 12);
+    const hitGeo = new THREE.SphereGeometry(2.15, 16, 12);
     const hitMat = new THREE.MeshBasicMaterial({ visible: false });
     this.disposables.push(hitGeo, hitMat);
 
     this.hitProxy = new THREE.Mesh(hitGeo, hitMat);
+    this.hitProxy.position.set(0, 0.15, 0.2);
     rig.add(this.hitProxy);
   }
 
@@ -603,7 +913,7 @@ export class HologramScene {
     if (!this.scene) return;
 
     const count = this.reducedMotion
-      ? Math.min(this.options.particleCount, 320)
+      ? Math.min(this.options.particleCount, 280)
       : this.options.particleCount;
 
     const positions = new Float32Array(count * 3);
@@ -613,31 +923,28 @@ export class HologramScene {
     const colors = new Float32Array(count * 3);
 
     const palette = [
-      new THREE.Color(HOLOGRAM_COLORS.accentBlue),
-      new THREE.Color(HOLOGRAM_COLORS.accentCyan),
+      new THREE.Color(HOLOGRAM_COLORS.accentOrange),
+      new THREE.Color(HOLOGRAM_COLORS.accentGold),
+      new THREE.Color(HOLOGRAM_COLORS.accentCoral),
       new THREE.Color(HOLOGRAM_COLORS.accentGreen),
-      new THREE.Color(HOLOGRAM_COLORS.backgroundNavy),
+      new THREE.Color(HOLOGRAM_COLORS.accentSky),
+      new THREE.Color(HOLOGRAM_COLORS.accentBlue),
     ];
 
     for (let i = 0; i < count; i++) {
-      // Distribute in an atmospheric sky volume around and behind the hologram
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
-      const radius = 3.2 + Math.random() * 11.5;
+      const radius = 3.6 + Math.random() * 11.0;
 
       positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta) * 1.35;
-      positions[i * 3 + 1] = (Math.random() - 0.46) * 10.5;
-      positions[i * 3 + 2] = radius * Math.cos(phi) - 2.4;
+      positions[i * 3 + 1] = (Math.random() - 0.45) * 10.0;
+      positions[i * 3 + 2] = radius * Math.cos(phi) - 2.6;
 
-      scales[i] = 0.65 + Math.random() * 1.85;
+      scales[i] = 0.75 + Math.random() * 1.9;
       seeds[i] = Math.random();
       shapes[i] = Math.random();
 
-      // Bias toward cyan & blue with green and navy accents
-      const r = Math.random();
-      const color =
-        r < 0.36 ? palette[0] : r < 0.7 ? palette[1] : r < 0.86 ? palette[2] : palette[3];
-
+      const color = palette[i % palette.length];
       colors[i * 3] = color.r;
       colors[i * 3 + 1] = color.g;
       colors[i * 3 + 2] = color.b;
@@ -664,7 +971,7 @@ export class HologramScene {
       },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
     this.disposables.push(this.particleMaterial);
 
@@ -726,7 +1033,7 @@ export class HologramScene {
       this.updateHoverRaycast();
     }
 
-    this.triggerPulse(this.hovered ? 1.25 : 0.9);
+    this.triggerPulse(this.hovered ? 1.35 : 0.95);
     this.options.onInteract?.('click');
   }
 
@@ -747,35 +1054,29 @@ export class HologramScene {
     this.setHovered(isHit);
   }
 
-  /** Set normalized pointer parallax coordinates in [-1, 1]. */
   public setPointer(x: number, y: number): void {
     this.targetPointer.set(clamp(x, -1, 1), clamp(y, -1, 1));
   }
 
-  /** Set scroll progress in [0, 1] to drive camera & rig choreography. */
   public setScrollProgress(progress: number): void {
     this.scrollProgress = clamp(progress, 0, 1);
   }
 
-  /** Transition hologram framing and accent energy to a portfolio section. */
   public setActiveSection(section: PortfolioSection): void {
     this.activeSection = section;
   }
 
-  /** Programmatically toggle hover state (amplifies rim energy & ring speed). */
   public setHovered(hovered: boolean): void {
     this.hovered = hovered;
     this.canvas.style.cursor = hovered ? 'pointer' : '';
   }
 
-  /** Trigger a radial holographic pulse burst. */
   public triggerPulse(intensity = 1): void {
     if (!this.webglSupported || this.disposed) return;
     const scale = this.reducedMotion ? 0.35 : 1.0;
     this.pulseIntensity = clamp(Math.max(this.pulseIntensity, intensity * scale), 0, 2.0);
   }
 
-  /** Pause or resume the render loop. */
   public setPaused(paused: boolean): void {
     if (this.paused === paused) return;
     this.paused = paused;
@@ -793,7 +1094,6 @@ export class HologramScene {
     }
   }
 
-  /** Update viewport and renderer dimensions. */
   public resize(width?: number, height?: number): void {
     if (!this.renderer || !this.camera || this.disposed) return;
 
@@ -813,12 +1113,10 @@ export class HologramScene {
     }
   }
 
-  /** Whether WebGL initialized successfully. */
   public isWebGLAvailable(): boolean {
     return this.webglSupported;
   }
 
-  /** Live telemetry snapshot for HUD display. */
   public getStats(): HologramSceneStats {
     const info = this.renderer?.info.render;
     const memory = this.renderer?.info.memory;
@@ -854,7 +1152,6 @@ export class HologramScene {
     const dt = clamp(rawDelta, 0.0001, 0.1);
     this.lastFrameTime = now;
 
-    // FPS measurement every 500ms
     this.fpsFrames++;
     const fpsElapsed = now - this.fpsLastSample;
     if (fpsElapsed >= 500) {
@@ -866,8 +1163,7 @@ export class HologramScene {
     const motionRate = this.reducedMotion ? 0.16 : 1.0;
     this.elapsedTime += dt * motionRate;
 
-    // Smooth input & decay states
-    const smoothFactor = 1 - Math.exp(-dt * 6.5);
+    const smoothFactor = 1 - Math.exp(-dt * 8.0);
     this.currentPointer.lerp(this.targetPointer, smoothFactor);
     this.smoothedScroll = lerp(this.smoothedScroll, this.scrollProgress, smoothFactor);
     this.hoverBlend = lerp(this.hoverBlend, this.hovered ? 1 : 0, smoothFactor);
@@ -876,32 +1172,41 @@ export class HologramScene {
     const preset = SECTION_PRESETS[this.activeSection];
     this.sectionAccentBlend = lerp(this.sectionAccentBlend, preset.accentBias, 1 - Math.exp(-dt * 3.5));
 
-    // Scroll-driven choreography layered atop section preset
-    const scrollAngle = this.smoothedScroll * Math.PI * 1.35;
-    const scrollLift = Math.sin(this.smoothedScroll * Math.PI) * 0.25;
-    const scrollDepth = Math.sin(this.smoothedScroll * Math.PI * 2) * 0.35;
+    // Redraw animated monitor textures at ~6 FPS to stay super lightweight
+    if (!this.reducedMotion && now - this.lastScreenDraw > 160) {
+      this.lastScreenDraw = now;
+      if (this.leftScreenCtx && this.leftScreenTex) {
+        this.drawMonitorScreen(this.leftScreenCtx, this.leftScreenTex, 'metrics', this.elapsedTime);
+      }
+      if (this.rightScreenCtx && this.rightScreenTex) {
+        this.drawMonitorScreen(this.rightScreenCtx, this.rightScreenTex, 'terminal', this.elapsedTime);
+      }
+    }
 
-    const parallaxStrength = this.reducedMotion ? 0.08 : 0.28;
+    const scrollAngle = this.smoothedScroll * Math.PI * 0.85;
+    const scrollLift = Math.sin(this.smoothedScroll * Math.PI) * 0.22;
+
+    const parallaxStrength = this.reducedMotion ? 0.08 : 0.42;
     const targetRigX = preset.rigOffset.x + this.currentPointer.x * parallaxStrength * 0.55;
     const targetRigY =
       preset.rigOffset.y +
       scrollLift +
-      this.currentPointer.y * parallaxStrength * 0.4 +
-      Math.sin(this.elapsedTime * 1.35) * (this.reducedMotion ? 0.015 : 0.065);
+      this.currentPointer.y * parallaxStrength * 0.32 +
+      Math.sin(this.elapsedTime * 1.4) * (this.reducedMotion ? 0.01 : 0.045);
     const targetRigZ = preset.rigOffset.z;
 
-    const rigSmooth = 1 - Math.exp(-dt * 4.2);
+    const rigSmooth = 1 - Math.exp(-dt * 5.0);
     this.currentRigPos.x = lerp(this.currentRigPos.x, targetRigX, rigSmooth);
     this.currentRigPos.y = lerp(this.currentRigPos.y, targetRigY, rigSmooth);
     this.currentRigPos.z = lerp(this.currentRigPos.z, targetRigZ, rigSmooth);
 
     const targetRotX =
-      preset.rigRotation.x - this.currentPointer.y * parallaxStrength * 0.45;
+      preset.rigRotation.x - this.currentPointer.y * parallaxStrength * 0.28;
     const targetRotY =
       preset.rigRotation.y +
-      scrollAngle * 0.45 +
-      this.currentPointer.x * parallaxStrength * 0.85;
-    const targetRotZ = preset.rigRotation.z - this.currentPointer.x * parallaxStrength * 0.15;
+      scrollAngle * 0.35 +
+      this.currentPointer.x * parallaxStrength * 0.55;
+    const targetRotZ = preset.rigRotation.z - this.currentPointer.x * parallaxStrength * 0.08;
 
     this.currentRigRot.x = lerp(this.currentRigRot.x, targetRotX, rigSmooth);
     this.currentRigRot.y = lerp(this.currentRigRot.y, targetRotY, rigSmooth);
@@ -916,42 +1221,81 @@ export class HologramScene {
       this.rigGroup.scale.setScalar(this.currentRigScale);
     }
 
-    // Subtle bust levitation & slow idle rotation
-    if (this.bustGroup) {
-      this.bustGroup.rotation.y = Math.sin(this.elapsedTime * 0.55) * 0.25;
-      this.bustGroup.position.y = Math.sin(this.elapsedTime * 1.6) * (this.reducedMotion ? 0.01 : 0.045);
+    // Stylized 3D Person Head, Eye & Breathing Tracking (follows cursor!)
+    if (this.headGroup) {
+      // Head turns toward the user's pointer smoothly
+      const headYaw = Math.PI + this.currentPointer.x * (this.reducedMotion ? 0.12 : 0.55);
+      const headPitch = -this.currentPointer.y * (this.reducedMotion ? 0.08 : 0.32);
+      const headRoll = -this.currentPointer.x * 0.1;
+      this.headGroup.rotation.y = lerp(this.headGroup.rotation.y, headYaw, smoothFactor);
+      this.headGroup.rotation.x = lerp(this.headGroup.rotation.x, headPitch, smoothFactor);
+      this.headGroup.rotation.z = lerp(this.headGroup.rotation.z, headRoll, smoothFactor);
     }
 
-    // Wireframe cage counter-rotation & breath
-    if (this.wireframeCage) {
-      this.wireframeCage.rotation.y -= dt * 0.24 * motionRate;
-      this.wireframeCage.rotation.x += dt * 0.11 * motionRate;
-      const cageScale =
-        preset.ringSpread * (1 + Math.sin(this.elapsedTime * 1.1) * 0.025 + this.pulseIntensity * 0.08);
-      this.wireframeCage.scale.setScalar(cageScale);
+    if (this.leftPupil && this.rightPupil) {
+      const eyeOffsetX = -this.currentPointer.x * 0.014;
+      const eyeOffsetY = this.currentPointer.y * 0.012;
+      this.leftPupil.position.x = eyeOffsetX;
+      this.leftPupil.position.y = eyeOffsetY;
+      this.rightPupil.position.x = eyeOffsetX;
+      this.rightPupil.position.y = eyeOffsetY;
+    }
+
+    if (this.torsoGroup) {
+      const breathe = Math.sin(this.elapsedTime * 2.1) * (this.reducedMotion ? 0.005 : 0.02);
+      this.torsoGroup.position.y = breathe;
+      this.torsoGroup.rotation.y = lerp(
+        this.torsoGroup.rotation.y,
+        this.currentPointer.x * 0.14,
+        smoothFactor,
+      );
+    }
+
+    // Typing arm micro-motion (speeds up joyfully on hover/click pulse)
+    const typeSpeed = 6.5 + this.hoverBlend * 3.0 + this.pulseIntensity * 5.0;
+    if (this.leftArmGroup && this.rightArmGroup) {
+      const tapL = Math.sin(this.elapsedTime * typeSpeed) * (this.reducedMotion ? 0.01 : 0.045);
+      const tapR = Math.cos(this.elapsedTime * typeSpeed + 1.1) * (this.reducedMotion ? 0.01 : 0.045);
+      this.leftArmGroup.rotation.x = tapL;
+      this.rightArmGroup.rotation.x = tapR;
+    }
+
+    // Rising coffee steam puffs
+    for (let s = 0; s < this.steamPuffs.length; s++) {
+      const puff = this.steamPuffs[s];
+      const cycle = ((this.elapsedTime * 0.55 + s * 0.33) % 1);
+      puff.position.y = -0.05 + cycle * 0.28;
+      puff.position.x = 1.12 + Math.sin(cycle * Math.PI * 2 + s) * 0.02;
+      puff.scale.setScalar(0.6 + Math.sin(cycle * Math.PI) * 0.6);
+    }
+
+    // Cursor-tracked 3D spotlight
+    if (this.pointerLight) {
+      this.pointerLight.position.x = lerp(this.pointerLight.position.x, this.currentPointer.x * 3.2, smoothFactor);
+      this.pointerLight.position.y = lerp(this.pointerLight.position.y, 1.4 + this.currentPointer.y * 1.8, smoothFactor);
     }
 
     // Orbital rings rotation
-    const ringBoost = 1 + this.hoverBlend * 0.65 + this.pulseIntensity * 1.8;
+    const ringBoost = 1 + this.hoverBlend * 0.6 + this.pulseIntensity * 1.6;
     for (let i = 0; i < this.orbitalRings.length; i++) {
       const ring = this.orbitalRings[i];
       const dir = i % 2 === 0 ? 1 : -1;
-      const baseSpeed = 0.22 + i * 0.09;
+      const baseSpeed = 0.2 + i * 0.08;
       ring.rotation.z += dt * baseSpeed * dir * ringBoost * motionRate;
-      ring.rotation.x += dt * 0.06 * dir * motionRate;
-      const ringScale = preset.ringSpread + this.pulseIntensity * 0.06 * (i + 1) * 0.35;
+      const ringScale = preset.ringSpread + this.pulseIntensity * 0.05 * (i + 1) * 0.35;
       ring.scale.setScalar(ringScale);
     }
 
-    // Floating code/node satellites
+    // Floating colorful tech satellites
     const satExpansion = 1 + this.hoverBlend * 0.08 + this.pulseIntensity * 0.22;
     for (let i = 0; i < this.satellites.length; i++) {
       const sat = this.satellites[i];
-      const angle = this.elapsedTime * sat.speed + sat.phase + this.smoothedScroll * 1.2;
+      const angle = this.elapsedTime * sat.speed + sat.phase + this.smoothedScroll * 1.1;
       const r = sat.radius * satExpansion;
       const x = Math.cos(angle) * r;
       const z = Math.sin(angle) * r;
       const y =
+        0.25 +
         Math.sin(angle * 1.5 + sat.azimuthOffset) * sat.verticalAmp +
         Math.sin(angle) * sat.inclination;
 
@@ -964,12 +1308,12 @@ export class HologramScene {
     // Camera choreography
     if (this.camera) {
       const targetCamX =
-        preset.cameraOffset.x - this.currentPointer.x * (this.reducedMotion ? 0.08 : 0.38);
+        preset.cameraOffset.x - this.currentPointer.x * (this.reducedMotion ? 0.08 : 0.45);
       const targetCamY =
         preset.cameraOffset.y -
-        this.currentPointer.y * (this.reducedMotion ? 0.06 : 0.24) +
-        this.smoothedScroll * 0.25;
-      const targetCamZ = preset.cameraOffset.z + scrollDepth;
+        this.currentPointer.y * (this.reducedMotion ? 0.06 : 0.26) +
+        this.smoothedScroll * 0.18;
+      const targetCamZ = preset.cameraOffset.z;
 
       this.currentCamPos.x = lerp(this.currentCamPos.x, targetCamX, rigSmooth);
       this.currentCamPos.y = lerp(this.currentCamPos.y, targetCamY, rigSmooth);
@@ -981,29 +1325,8 @@ export class HologramScene {
       this.camera.lookAt(this.currentLookAt);
     }
 
-    // Update shader uniforms
     const effectivePulse = clamp(this.pulseIntensity + this.hoverBlend * 0.28, 0, 2);
     const reducedFlag = this.reducedMotion ? 1 : 0;
-
-    if (this.coreMaterial) {
-      this.coreMaterial.uniforms.uTime.value = this.elapsedTime;
-      this.coreMaterial.uniforms.uPulse.value = effectivePulse;
-      this.coreMaterial.uniforms.uReducedMotion.value = reducedFlag;
-      this.coreMaterial.uniforms.uSectionAccent.value = this.sectionAccentBlend;
-    }
-
-    if (this.innerCoreMaterial) {
-      this.innerCoreMaterial.uniforms.uTime.value = this.elapsedTime;
-      this.innerCoreMaterial.uniforms.uPulse.value = effectivePulse;
-      this.innerCoreMaterial.uniforms.uReducedMotion.value = reducedFlag;
-      this.innerCoreMaterial.uniforms.uSectionAccent.value = this.sectionAccentBlend;
-    }
-
-    if (this.coneMaterial) {
-      this.coneMaterial.uniforms.uTime.value = this.elapsedTime;
-      this.coneMaterial.uniforms.uPulse.value = effectivePulse;
-      this.coneMaterial.uniforms.uReducedMotion.value = reducedFlag;
-    }
 
     if (this.discMaterial) {
       this.discMaterial.uniforms.uTime.value = this.elapsedTime;
@@ -1024,7 +1347,6 @@ export class HologramScene {
     this.renderer.render(this.scene, this.camera);
   }
 
-  /** Cleanly dispose all GPU resources, observers, listeners, and owned DOM nodes. */
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
@@ -1074,10 +1396,16 @@ export class HologramScene {
     this.scene = null;
     this.camera = null;
     this.rigGroup = null;
-    this.bustGroup = null;
+    this.torsoGroup = null;
+    this.headGroup = null;
+    this.leftPupil = null;
+    this.rightPupil = null;
+    this.leftArmGroup = null;
+    this.rightArmGroup = null;
+    this.steamPuffs.length = 0;
     this.orbitalRings.length = 0;
     this.satellites.length = 0;
-    this.wireframeCage = null;
     this.hitProxy = null;
+    this.pointerLight = null;
   }
 }

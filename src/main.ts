@@ -5,6 +5,7 @@ import './styles/components.css';
 import { SoundEngine } from './audio/SoundEngine.ts';
 import { About } from './components/About.ts';
 import { Contact } from './components/Contact.ts';
+import { CursorFollower } from './components/CursorFollower.ts';
 import { Footer } from './components/Footer.ts';
 import { Header } from './components/Header.ts';
 import { Hero } from './components/Hero.ts';
@@ -96,6 +97,8 @@ function bootstrap(): void {
   // Skip Link -> Header -> Main (Hero -> About -> Projects -> Contact) -> Footer
   const shell = document.createElement('div');
   shell.className = 'app-shell';
+
+  new CursorFollower(shell);
 
   const skipLink = document.createElement('a');
   skipLink.className = 'skip-link';

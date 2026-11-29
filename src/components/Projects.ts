@@ -236,6 +236,7 @@ export class Projects {
     const copy = COPY[this.locale];
     const card = document.createElement('article');
     card.className = 'project-card';
+    card.dataset.accent = project.visualTheme.accentName;
 
     // Accessible primary card trigger (never contains nested interactive links)
     const triggerBtn = document.createElement('button');
@@ -245,15 +246,34 @@ export class Projects {
 
     const media = document.createElement('div');
     media.className = 'project-card__media';
-    media.innerHTML = createProjectArtworkSvg({
-      projectId: project.id,
-      pattern: project.visualTheme.pattern,
-      variant: 'thumb',
-      primaryToken: project.visualTheme.primaryToken,
-      secondaryToken: project.visualTheme.secondaryToken,
-      badgeText: `${project.indexCode} // ${project.category.toUpperCase()}`,
-      altText: project.visualTheme.thumbnailAlt[this.locale],
+
+    const img = document.createElement('img');
+    img.className = 'project-card__img';
+    img.src = project.visualTheme.imageUrl;
+    img.alt = project.visualTheme.thumbnailAlt[this.locale];
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      img.remove();
+      const fallback = document.createElement('div');
+      fallback.className = 'project-card__svg-fallback';
+      fallback.innerHTML = createProjectArtworkSvg({
+        projectId: project.id,
+        pattern: project.visualTheme.pattern,
+        variant: 'thumb',
+        primaryToken: project.visualTheme.primaryToken,
+        secondaryToken: project.visualTheme.secondaryToken,
+        badgeText: `${project.indexCode} // ${project.category.toUpperCase()}`,
+        altText: project.visualTheme.thumbnailAlt[this.locale],
+      });
+      media.prepend(fallback);
     });
+
+    const cornerTag = document.createElement('span');
+    cornerTag.className = 'project-card__index-badge';
+    cornerTag.textContent = `${project.indexCode} // ${project.category}`;
+
+    media.append(img, cornerTag);
 
     const primaryMetric = project.metrics[0];
     if (primaryMetric) {
