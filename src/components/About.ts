@@ -189,9 +189,11 @@ export class About {
 
     // Stats grid
     this.statsGridEl.innerHTML = '';
-    for (const stat of ABOUT_DATA.stats) {
+    const statAccents = ['orange', 'cyan', 'green', 'gold'] as const;
+    ABOUT_DATA.stats.forEach((stat, idx) => {
       const card = document.createElement('div');
       card.className = 'stat-card';
+      card.dataset.accent = statAccents[idx % statAccents.length];
 
       const val = document.createElement('span');
       val.className = 'stat-card__value';
@@ -203,15 +205,17 @@ export class About {
 
       card.append(val, label);
       this.statsGridEl.appendChild(card);
-    }
+    });
 
     this.experienceTitleEl.textContent = ABOUT_DATA.experienceTitle[this.locale];
     this.experienceSubEl.textContent = ABOUT_DATA.experienceSubtitle[this.locale];
 
     this.experienceGridEl.innerHTML = '';
-    for (const exp of ABOUT_DATA.experiences) {
+    const expAccents = ['orange', 'cyan', 'green', 'gold', 'coral', 'blue'] as const;
+    ABOUT_DATA.experiences.forEach((exp, idx) => {
       const card = document.createElement('article');
       card.className = 'experience-card';
+      card.dataset.accent = expAccents[idx % expAccents.length];
 
       const top = document.createElement('div');
       top.className = 'experience-card__top';
@@ -232,7 +236,7 @@ export class About {
 
       card.append(top, summaryEl);
       this.experienceGridEl.appendChild(card);
-    }
+    });
 
     this.tabsTitleEl.textContent =
       this.locale === 'hi' ? 'तकनीकी स्टैक और क्षमताएँ' : 'Technical Stack & Capabilities';

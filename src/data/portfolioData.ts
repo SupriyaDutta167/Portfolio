@@ -40,7 +40,11 @@ export type PaletteToken =
   | '--color-text-sage'
   | '--color-accent-blue'
   | '--color-accent-cyan'
-  | '--color-accent-green';
+  | '--color-accent-green'
+  | '--color-accent-orange'
+  | '--color-accent-gold'
+  | '--color-accent-coral'
+  | '--color-accent-sky';
 
 export type SurfaceToken =
   | '--color-bg-hero'
@@ -551,6 +555,8 @@ export interface ProjectGalleryFrame {
 }
 
 export interface ProjectVisualTheme {
+  imageUrl: string;
+  accentName: 'orange' | 'cyan' | 'green' | 'gold' | 'coral' | 'blue';
   pattern: ProjectVisualPattern;
   primaryToken: PaletteToken;
   secondaryToken: PaletteToken;
@@ -609,12 +615,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: { en: 'Workflow', hi: 'कार्यप्रवाह' }, value: 'Verify Loop' },
     ],
     stack: ['Java', 'AI Agents', 'Gemini', 'FinOps', 'Cloud Telemetry'],
-    accentToken: '--color-accent-blue',
+    accentToken: '--color-accent-orange',
     liveUrl: 'https://github.com/SupriyaDutta167/autonomous-sre-finops-agent',
     repoUrl: 'https://github.com/SupriyaDutta167/autonomous-sre-finops-agent',
     visualTheme: {
+      imageUrl: '/images/projects/sre-finops-agent.jpg',
+      accentName: 'orange',
       pattern: 'telemetry-nodes',
-      primaryToken: '--color-accent-blue',
+      primaryToken: '--color-accent-orange',
       secondaryToken: '--color-accent-cyan',
       surfaceToken: '--color-bg-hero',
       thumbnailAlt: {
@@ -698,6 +706,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://github.com/SupriyaDutta167/MicroplasticDetector',
     repoUrl: 'https://github.com/SupriyaDutta167/MicroplasticDetector',
     visualTheme: {
+      imageUrl: '/images/projects/microplastic-detector.jpg',
+      accentName: 'cyan',
       pattern: 'shader-grid',
       primaryToken: '--color-accent-cyan',
       secondaryToken: '--color-accent-green',
@@ -783,9 +793,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://seat-booking-system-beta.vercel.app',
     repoUrl: 'https://github.com/SupriyaDutta167/Seat-Booking-System',
     visualTheme: {
+      imageUrl: '/images/projects/seat-booking-system.jpg',
+      accentName: 'green',
       pattern: 'kinetic-wave',
       primaryToken: '--color-accent-green',
-      secondaryToken: '--color-accent-blue',
+      secondaryToken: '--color-accent-gold',
       surfaceToken: '--color-bg-secondary',
       thumbnailAlt: {
         en: 'Interactive seat map grid and reservation workflow preview',
@@ -864,13 +876,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: { en: 'API style', hi: 'API शैली' }, value: 'REST + Auth' },
     ],
     stack: ['Java', 'Spring Boot', 'JPA', 'REST API', 'JavaScript'],
-    accentToken: '--color-hologram-bottom',
+    accentToken: '--color-accent-gold',
     liveUrl: 'https://github.com/SupriyaDutta167/GlobaCart',
     repoUrl: 'https://github.com/SupriyaDutta167/GlobaCart',
     visualTheme: {
+      imageUrl: '/images/projects/globacart-platform.jpg',
+      accentName: 'gold',
       pattern: 'hologram-mesh',
-      primaryToken: '--color-hologram-bottom',
-      secondaryToken: '--color-accent-blue',
+      primaryToken: '--color-accent-gold',
+      secondaryToken: '--color-accent-orange',
       surfaceToken: '--color-bg-hero',
       thumbnailAlt: {
         en: 'GlobaCart Spring Boot REST and JPA service topology diagram',
@@ -949,13 +963,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: { en: 'GitHub stars', hi: 'GitHub स्टार्स' }, value: '1 ★' },
     ],
     stack: ['Python', 'Telegram API', 'Automation', 'Deduplication'],
-    accentToken: '--color-text-cobalt',
+    accentToken: '--color-accent-coral',
     liveUrl: 'https://github.com/SupriyaDutta167/Job-Notifier',
     repoUrl: 'https://github.com/SupriyaDutta167/Job-Notifier',
     visualTheme: {
+      imageUrl: '/images/projects/job-notifier.jpg',
+      accentName: 'coral',
       pattern: 'audio-spectrum',
-      primaryToken: '--color-text-cobalt',
-      secondaryToken: '--color-accent-cyan',
+      primaryToken: '--color-accent-coral',
+      secondaryToken: '--color-accent-sky',
       surfaceToken: '--color-bg-tertiary',
       thumbnailAlt: {
         en: 'Automated Python job polling and Telegram dispatch pipeline',
@@ -1040,6 +1056,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     repoUrl:
       'https://github.com/SupriyaDutta167/Real-Time-News-Classification-Using-Logistic-Regression-and-Traditional-Machine-Learning-Techniques',
     visualTheme: {
+      imageUrl: '/images/projects/news-classification.jpg',
+      accentName: 'blue',
       pattern: 'arcade-physics',
       primaryToken: '--color-accent-blue',
       secondaryToken: '--color-accent-green',
