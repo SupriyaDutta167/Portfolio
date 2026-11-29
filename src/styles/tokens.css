@@ -1,0 +1,147 @@
+:root {
+  /* ==========================================================================
+     Palette Colors
+     ========================================================================== */
+  --color-background-navy: #263E82;
+  --color-background-slate: #364E7C;
+  --color-background-ice: #E9EDF6;
+  --color-background-cream: #F5EFE6;
+  --color-background-mist: #F3F7FA;
+  --color-surface-sand: #DFD2BF;
+  --color-surface-beige: #F1E5D5;
+  --color-text-ink: #2D2A24;
+  --color-text-indigo: #2B4169;
+  --color-text-cobalt: #234BA2;
+  --color-hologram-bottom: #005291;
+  --color-text-royal: #364F94;
+  --color-text-slate: #485561;
+  --color-text-umber: #5F5646;
+  --color-text-muted: #696F74;
+  --color-text-gray: #67727C;
+  --color-text-sage: #959B96;
+  --color-accent-blue: #176CFE;
+  --color-accent-cyan: #0086BB;
+  --color-accent-green: #22904B;
+
+  /* ==========================================================================
+     Semantic Color Mappings
+     ========================================================================== */
+  --color-bg-primary: var(--color-background-cream);
+  --color-bg-secondary: var(--color-background-ice);
+  --color-bg-tertiary: var(--color-background-mist);
+  --color-bg-hero: var(--color-background-navy);
+  --color-bg-elevated-dark: var(--color-background-slate);
+
+  --color-surface-primary: var(--color-surface-beige);
+  --color-surface-secondary: var(--color-surface-sand);
+  --color-surface-light: var(--color-background-mist);
+  --color-surface-tinted: var(--color-background-ice);
+  --color-surface-hologram: var(--color-hologram-bottom);
+
+  --color-text-primary: var(--color-text-ink);
+  --color-text-secondary: var(--color-text-umber);
+  --color-text-heading: var(--color-text-indigo);
+  --color-text-brand: var(--color-text-cobalt);
+  --color-text-accent-royal: var(--color-text-royal);
+  --color-text-body-cool: var(--color-text-slate);
+  --color-text-subtle: var(--color-text-muted);
+  --color-text-caption: var(--color-text-gray);
+  --color-text-faint: var(--color-text-sage);
+  --color-text-on-dark: var(--color-background-mist);
+  --color-text-on-dark-muted: var(--color-background-ice);
+
+  --color-accent-primary: var(--color-accent-blue);
+  --color-accent-secondary: var(--color-accent-cyan);
+  --color-accent-positive: var(--color-accent-green);
+
+  --color-border-subtle: color-mix(in srgb, var(--color-text-ink) 12%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-text-indigo) 28%, transparent);
+  --color-border-accent: color-mix(in srgb, var(--color-accent-blue) 45%, transparent);
+  --color-shadow-tint: color-mix(in srgb, var(--color-background-navy) 16%, transparent);
+  --color-focus-ring: var(--color-accent-blue);
+
+  /* ==========================================================================
+     Typography
+     ========================================================================== */
+  --font-sans: 'Urbanist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'ProFontWindows', ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 16px;
+  --text-sm: 18px;
+  --text-base: 22px;
+  --text-lg: 28px;
+  --text-xl: 72px;
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --leading-xl: 80px;
+
+  /* ==========================================================================
+     Spacing (4px base scale)
+     ========================================================================== */
+  --space-1: 3px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 18px;
+  --space-8: 26px;
+  --space-9: 36px;
+  --space-10: 48px;
+  --space-11: 57px;
+
+  /* ==========================================================================
+     Radii (strictly 3 values)
+     ========================================================================== */
+  --radius-sm: 12px;
+  --radius-full: 50%;
+  --radius-lg: 100px;
+
+  /* ==========================================================================
+     Motion
+     ========================================================================== */
+  --duration-fast: 0.1s ease-in-out;
+  --duration-base: 0.2s ease-in-out;
+  --duration-reveal: 0.3s ease-in-out;
+  --duration-transform: 0.5s cubic-bezier(0.6, 0, 0.25, 1);
+  --animation-scroll-dot: 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite alternate scrollIconDot;
+}
+
+/* ============================================================================
+   Responsive Typography Overrides (keeps 72px / 80px at desktop)
+   ============================================================================ */
+@media (max-width: 1023px) {
+  :root {
+    --text-xl: clamp(44px, 7vw, 64px);
+    --leading-xl: clamp(50px, 7.8vw, 72px);
+    --text-lg: 24px;
+    --text-base: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --text-xl: clamp(36px, 9.5vw, 48px);
+    --leading-xl: clamp(42px, 10.5vw, 54px);
+    --text-lg: 22px;
+    --text-base: 18px;
+  }
+}
+
+/* ============================================================================
+   Keyframes
+   ============================================================================ */
+@keyframes scrollIconDot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--space-5));
+    opacity: 0.35;
+  }
+}
