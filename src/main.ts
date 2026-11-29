@@ -7,7 +7,7 @@ import { About } from './components/About.ts';
 import { Contact } from './components/Contact.ts';
 import { CursorFollower } from './components/CursorFollower.ts';
 import { Footer } from './components/Footer.ts';
-import { Header } from './components/Header.ts';
+import { Header, type ThemeMode } from './components/Header.ts';
 import { Hero } from './components/Hero.ts';
 import { Preloader } from './components/Preloader.ts';
 import { ProjectModal } from './components/ProjectModal.ts';
@@ -21,6 +21,7 @@ import {
 import { HologramScene, type PortfolioSection } from './webgl/HologramScene.ts';
 
 const LOCALE_STORAGE_KEY = 'dh-portfolio-locale';
+const THEME_STORAGE_KEY = 'dh-portfolio-theme';
 
 const SECTION_TO_PORTFOLIO: Record<string, PortfolioSection> = {
   home: 'hero',
@@ -70,6 +71,33 @@ function saveLocale(locale: Locale): void {
   }
 }
 
+function loadInitialTheme(): ThemeMode {
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') {
+      return stored;
+    }
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark';
+  }
+  return 'light';
+}
+
+function saveTheme(theme: ThemeMode): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+}
+
 function prefersReducedMotion(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -78,17 +106,19 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-function bootstrap(): void {
+export function bootstrap(): void {
   const appRoot = document.getElementById('app');
   if (!appRoot) {
     throw new Error('Portfolio mount element "#app" was not found.');
   }
 
   let locale: Locale = loadInitialLocale();
+  let theme: ThemeMode = loadInitialTheme();
   let webglPaused = false;
   let webglAvailable = true;
 
   document.documentElement.lang = locale;
+  document.documentElement.dataset.theme = theme;
   document.title = SITE_META.title;
 
   const sound = new SoundEngine();
@@ -134,12 +164,20 @@ function bootstrap(): void {
   };
 
   let setLocaleAll: (nextLocale: Locale) => void = () => {};
+  let applyThemeAll: (nextTheme: ThemeMode) => void = () => {};
 
   const header = new Header(shell, {
     locale,
+    theme,
     soundEnabled: !sound.isMuted(),
     activeSection: 'home',
     onLocaleChange: (nextLocale) => setLocaleAll(nextLocale),
+    onToggleTheme: () => {
+      const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+      applyThemeAll(next);
+      sound.playClick();
+      return next;
+    },
     onToggleSound: () => {
       const enabled = sound.toggle();
       if (enabled) {
@@ -251,6 +289,15 @@ function bootstrap(): void {
       updateHeroTelemetry();
     },
   });
+  hologram.setTheme(theme);
+
+  applyThemeAll = (nextTheme: ThemeMode): void => {
+    theme = nextTheme;
+    saveTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    header.setTheme(nextTheme);
+    hologram.setTheme(nextTheme);
+  };
 
   // Pointer movement parallax connected to HologramScene
   const onPointerMove = (event: PointerEvent): void => {
@@ -483,4 +530,6 @@ function bootstrap(): void {
   });
 }
 
-bootstrap();
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  bootstrap();
+}

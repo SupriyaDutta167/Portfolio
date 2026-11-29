@@ -1,0 +1,9 @@
+name: "Portfolio CodeQL Config"
+
+paths-ignore:
+  - dist
+  - dist/**
+  - node_modules
+  - node_modules/**
+  - coverage
+  - coverage/**

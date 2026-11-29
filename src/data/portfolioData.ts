@@ -585,6 +585,8 @@ export interface ProjectCaseStudy {
   visualTheme: ProjectVisualTheme;
 }
 
+const ASSET_BASE = import.meta.env?.BASE_URL ?? '/';
+
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'autonomous-sre-finops-agent',
@@ -619,7 +621,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://github.com/SupriyaDutta167/autonomous-sre-finops-agent',
     repoUrl: 'https://github.com/SupriyaDutta167/autonomous-sre-finops-agent',
     visualTheme: {
-      imageUrl: '/images/projects/sre-finops-agent.jpg',
+      imageUrl: `${ASSET_BASE}images/projects/sre-finops-agent.jpg`,
       accentName: 'orange',
       pattern: 'telemetry-nodes',
       primaryToken: '--color-accent-orange',
@@ -706,7 +708,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://github.com/SupriyaDutta167/MicroplasticDetector',
     repoUrl: 'https://github.com/SupriyaDutta167/MicroplasticDetector',
     visualTheme: {
-      imageUrl: '/images/projects/microplastic-detector.jpg',
+      imageUrl: `${ASSET_BASE}images/projects/microplastic-detector.jpg`,
       accentName: 'cyan',
       pattern: 'shader-grid',
       primaryToken: '--color-accent-cyan',
@@ -793,7 +795,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://seat-booking-system-beta.vercel.app',
     repoUrl: 'https://github.com/SupriyaDutta167/Seat-Booking-System',
     visualTheme: {
-      imageUrl: '/images/projects/seat-booking-system.jpg',
+      imageUrl: `${ASSET_BASE}images/projects/seat-booking-system.jpg`,
       accentName: 'green',
       pattern: 'kinetic-wave',
       primaryToken: '--color-accent-green',
@@ -880,7 +882,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://github.com/SupriyaDutta167/GlobaCart',
     repoUrl: 'https://github.com/SupriyaDutta167/GlobaCart',
     visualTheme: {
-      imageUrl: '/images/projects/globacart-platform.jpg',
+      imageUrl: `${ASSET_BASE}images/projects/globacart-platform.jpg`,
       accentName: 'gold',
       pattern: 'hologram-mesh',
       primaryToken: '--color-accent-gold',
@@ -967,7 +969,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://github.com/SupriyaDutta167/Job-Notifier',
     repoUrl: 'https://github.com/SupriyaDutta167/Job-Notifier',
     visualTheme: {
-      imageUrl: '/images/projects/job-notifier.jpg',
+      imageUrl: `${ASSET_BASE}images/projects/job-notifier.jpg`,
       accentName: 'coral',
       pattern: 'audio-spectrum',
       primaryToken: '--color-accent-coral',
@@ -1056,7 +1058,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     repoUrl:
       'https://github.com/SupriyaDutta167/Real-Time-News-Classification-Using-Logistic-Regression-and-Traditional-Machine-Learning-Techniques',
     visualTheme: {
-      imageUrl: '/images/projects/news-classification.jpg',
+      imageUrl: `${ASSET_BASE}images/projects/news-classification.jpg`,
       accentName: 'blue',
       pattern: 'arcade-physics',
       primaryToken: '--color-accent-blue',
