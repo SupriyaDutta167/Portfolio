@@ -1,20 +1,20 @@
 /**
  * Portfolio Data Model & Content Registry
- * Owner: David Heckhoff — Web Developer (WebGL & Node.js)
- * Bilingual support: EN / DE
+ * Owner: Supriya Dutta — SDE Intern @ Amazon | Cloud, Search & AI Systems Engineer
+ * Bilingual support: EN / HI (Hindi)
  * Note: All color/theme references strictly use CSS custom properties from src/styles/tokens.css.
  */
 
-export type Locale = 'en' | 'de';
+export type Locale = 'en' | 'hi';
 
 export interface LocalizedText {
   en: string;
-  de: string;
+  hi: string;
 }
 
 export interface LocalizedList {
   en: string[];
-  de: string[];
+  hi: string[];
 }
 
 /**
@@ -59,7 +59,7 @@ export type SurfaceToken =
 
 export interface LanguageOption {
   code: Locale;
-  shortLabel: 'EN' | 'DE';
+  shortLabel: 'EN' | 'HI';
   label: string;
   ariaLabel: string;
 }
@@ -68,30 +68,38 @@ export interface SiteMeta {
   title: string;
   shortTitle: string;
   subtitle: string;
+  brandRole: string;
   tagline: LocalizedText;
   availabilityBadge: LocalizedText;
-  email: string;
+  linkedinUrl: string;
+  linkedinHandle: string;
+  githubUrl: string;
+  githubHandle: string;
   location: LocalizedText;
   languageToggle: Record<Locale, LanguageOption>;
   copyright: LocalizedText;
 }
 
 export const SITE_META: SiteMeta = {
-  title: 'David Heckhoff - Web Developer (WebGL & Node.js)',
-  shortTitle: 'David Heckhoff',
-  subtitle: 'Web Developer (WebGL & Node.js)',
+  title: 'Supriya Dutta - Software & Cloud Engineer (AWS, AI & WebGL)',
+  shortTitle: 'Supriya Dutta',
+  subtitle: 'SDE Intern @ Amazon · Cloud, Search & AI Systems',
+  brandRole: 'AWS · AI · WebGL',
   tagline: {
-    en: 'Crafting tactile 3D web experiences, custom GLSL shaders, and resilient Node.js architectures.',
-    de: 'Taktile 3D-Web-Erlebnisse, maßgeschneiderte GLSL-Shader und resiliente Node.js-Architekturen.',
+    en: 'Engineering low-latency search infrastructure, resilient AWS serverless pipelines, and autonomous AI SRE systems.',
+    hi: 'कम-विलंबता सर्च इन्फ्रास्ट्रक्चर, लचीली AWS सर्वरलेस पाइपलाइन और स्वायत्त AI SRE सिस्टम का निर्माण।',
   },
   availabilityBadge: {
-    en: 'Available for select Q4 projects',
-    de: 'Verfügbar für ausgewählte Q4-Projekte',
+    en: 'SDE Intern @ Amazon · Open to SWE & Cloud roles',
+    hi: 'SDE इंटर्न @ Amazon · SWE और क्लाउड भूमिकाओं के लिए उपलब्ध',
   },
-  email: 'david.heckhoff@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/dsupriya167/',
+  linkedinHandle: 'linkedin.com/in/dsupriya167',
+  githubUrl: 'https://github.com/SupriyaDutta167',
+  githubHandle: 'github.com/SupriyaDutta167',
   location: {
-    en: 'Germany · Remote Worldwide',
-    de: 'Deutschland · Weltweit Remote',
+    en: 'Chandigarh, India · Remote Worldwide',
+    hi: 'चंडीगढ़, भारत · रिमोट वर्ल्डवाइड',
   },
   languageToggle: {
     en: {
@@ -100,16 +108,16 @@ export const SITE_META: SiteMeta = {
       label: 'English',
       ariaLabel: 'Switch language to English',
     },
-    de: {
-      code: 'de',
-      shortLabel: 'DE',
-      label: 'Deutsch',
-      ariaLabel: 'Sprache auf Deutsch umstellen',
+    hi: {
+      code: 'hi',
+      shortLabel: 'HI',
+      label: 'हिन्दी',
+      ariaLabel: 'भाषा हिन्दी में बदलें',
     },
   },
   copyright: {
-    en: '© 2026 David Heckhoff. Crafted with Three.js, TypeScript & GLSL.',
-    de: '© 2026 David Heckhoff. Entwickelt mit Three.js, TypeScript & GLSL.',
+    en: '© 2026 Supriya Dutta. Built with Three.js, TypeScript & GLSL.',
+    hi: '© 2026 सुप्रिया दत्ता। Three.js, TypeScript और GLSL के साथ निर्मित।',
   },
 };
 
@@ -130,31 +138,31 @@ export const NAV_LINKS: NavLink[] = [
   {
     id: 'home',
     href: '#home',
-    label: { en: 'Home', de: 'Start' },
+    label: { en: 'Home', hi: 'होम' },
     indexCode: '01',
   },
   {
     id: 'about',
     href: '#about',
-    label: { en: 'About', de: 'Über mich' },
+    label: { en: 'Experience', hi: 'अनुभव' },
     indexCode: '02',
   },
   {
     id: 'projects',
     href: '#projects',
-    label: { en: 'Projects', de: 'Projekte' },
+    label: { en: 'Projects', hi: 'प्रोजेक्ट्स' },
     indexCode: '03',
   },
   {
     id: 'lab',
     href: '#lab',
-    label: { en: 'Lab', de: 'Labor' },
+    label: { en: 'Skills & Impact', hi: 'कौशल' },
     indexCode: '04',
   },
   {
     id: 'contact',
     href: '#contact',
-    label: { en: 'Contact', de: 'Kontakt' },
+    label: { en: 'Contact', hi: 'संपर्क' },
     indexCode: '05',
   },
 ];
@@ -181,17 +189,17 @@ export interface HeroData {
 }
 
 export const HERO_DATA: HeroData = {
-  eyebrow: 'WEBGL & NODE.JS DEVELOPER',
-  headline: 'David Heckhoff',
+  eyebrow: 'SDE INTERN @ AMAZON · AWS & AI SYSTEMS',
+  headline: 'Supriya Dutta',
   subheadline: {
-    en: 'Independent creative technologist building interactive 3D worlds, real-time GLSL shader pipelines, and low-latency Node.js services.',
-    de: 'Unabhängiger Creative Technologist für interaktive 3D-Welten, Echtzeit-GLSL-Shader-Pipelines und latenzarme Node.js-Services.',
+    en: 'Computer Science & Cloud Systems Engineer cutting Elasticsearch costs by ~60%, slashing query latency by 83%, hardening AWS serverless pipelines, and shipping AI-powered SRE & full-stack systems.',
+    hi: 'कंप्यूटर साइंस और क्लाउड सिस्टम्स इंजीनियर — Elasticsearch लागत में ~60% और क्वेरी विलंबता में 83% की कमी, AWS सर्वरलेस पाइपलाइनों का सुदृढ़ीकरण, और AI-आधारित SRE व फुल-स्टैक सिस्टम निर्माण।',
   },
   primaryCta: {
     id: 'hero-explore-work',
     label: {
-      en: 'Explore selected work',
-      de: 'Ausgewählte Projekte ansehen',
+      en: 'Explore GitHub projects',
+      hi: 'GitHub प्रोजेक्ट्स देखें',
     },
     href: '#projects',
     variant: 'primary',
@@ -199,21 +207,21 @@ export const HERO_DATA: HeroData = {
   secondaryCta: {
     id: 'hero-get-in-touch',
     label: {
-      en: 'Get in touch',
-      de: 'Kontakt aufnehmen',
+      en: 'Connect & inquire',
+      hi: 'संपर्क करें',
     },
     href: '#contact',
     variant: 'secondary',
   },
-  telemetryReadout: 'Three.js · GLSL · Node.js · TypeScript',
+  telemetryReadout: 'AWS Lambda · Elasticsearch · Python · Java · AI Agents',
   scrollHint: {
-    en: 'Scroll to inspect the interactive scene',
-    de: 'Scrollen, um die interaktive Szene zu erkunden',
+    en: 'Scroll to inspect experience & systems',
+    hi: 'अनुभव और सिस्टम देखने के लिए स्क्रॉल करें',
   },
 };
 
 /* ============================================================================
-   About Section & Skill Groups
+   About, Production Experience & Skill Groups
    ============================================================================ */
 
 export interface AboutStat {
@@ -222,6 +230,13 @@ export interface AboutStat {
   label: LocalizedText;
   detail: LocalizedText;
   accentToken: PaletteToken;
+}
+
+export interface ExperienceImpact {
+  id: string;
+  metric: string;
+  domain: string;
+  summary: LocalizedText;
 }
 
 export type SkillIconKey = 'webgl' | 'nodejs' | 'motion';
@@ -234,7 +249,7 @@ export interface SkillTag {
 }
 
 export interface SkillGroup {
-  id: 'frontend-webgl' | 'backend-nodejs' | 'motion-tooling';
+  id: 'aws-cloud' | 'search-observability' | 'languages-ai-web';
   title: LocalizedText;
   subtitle: LocalizedText;
   iconKey: SkillIconKey;
@@ -247,158 +262,263 @@ export interface AboutData {
   heading: LocalizedText;
   bio: LocalizedList;
   stats: AboutStat[];
+  experienceTitle: LocalizedText;
+  experienceSubtitle: LocalizedText;
+  experiences: ExperienceImpact[];
   skillGroups: SkillGroup[];
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'frontend-webgl',
+    id: 'aws-cloud',
     title: {
-      en: 'Frontend & WebGL',
-      de: 'Frontend & WebGL',
+      en: 'AWS & Cloud Infra',
+      hi: 'AWS और क्लाउड इन्फ्रा',
     },
     subtitle: {
-      en: 'Real-time rendering & GPU pipelines',
-      de: 'Echtzeit-Rendering & GPU-Pipelines',
-    },
-    iconKey: 'webgl',
-    accentToken: '--color-accent-blue',
-    skills: [
-      { name: 'Three.js', proficiency: 'Specialist' },
-      { name: 'GLSL / WebGL2', proficiency: 'Specialist' },
-      { name: 'TypeScript', proficiency: 'Core' },
-      { name: 'HTML5 Canvas', proficiency: 'Core' },
-      { name: 'Post-Processing FBOs', proficiency: 'Specialist' },
-      { name: 'Procedural Geometry', proficiency: 'Production' },
-    ],
-  },
-  {
-    id: 'backend-nodejs',
-    title: {
-      en: 'Backend & Node.js',
-      de: 'Backend & Node.js',
-    },
-    subtitle: {
-      en: 'Event-driven systems & real-time telemetry',
-      de: 'Event-basierte Systeme & Echtzeit-Telemetrie',
+      en: 'Serverless pipelines, IaC & zero-downtime migrations',
+      hi: 'सर्वरलेस पाइपलाइन, IaC और ज़ीरो-डाउनटाइम माइग्रेशन',
     },
     iconKey: 'nodejs',
     accentToken: '--color-accent-green',
     skills: [
-      { name: 'Node.js Cluster & Streams', proficiency: 'Core' },
-      { name: 'WebSockets / Binary Frames', proficiency: 'Specialist' },
-      { name: 'Distributed Telemetry', proficiency: 'Production' },
-      { name: 'REST & GraphQL APIs', proficiency: 'Core' },
-      { name: 'Redis Pub/Sub', proficiency: 'Production' },
-      { name: 'Edge Workers & Docker', proficiency: 'Production' },
+      { name: 'AWS Lambda', proficiency: 'Production' },
+      { name: 'DynamoDB Streams', proficiency: 'Production' },
+      { name: 'S3', proficiency: 'Core' },
+      { name: 'CloudFormation', proficiency: 'Production' },
+      { name: 'CloudWatch', proficiency: 'Specialist' },
+      { name: 'io1 → gp3 Storage Tuning', proficiency: 'Specialist' },
     ],
   },
   {
-    id: 'motion-tooling',
+    id: 'search-observability',
     title: {
-      en: 'Motion & Tooling',
-      de: 'Motion & Tooling',
+      en: 'Search & Observability',
+      hi: 'सर्च और ऑब्ज़र्वेबिलिटी',
     },
     subtitle: {
-      en: 'Tactile feel, audio & performance engineering',
-      de: 'Taktile Dynamik, Audio & Performance-Engineering',
+      en: 'Elasticsearch performance, load testing & SRE reliability',
+      hi: 'Elasticsearch प्रदर्शन, लोड टेस्टिंग और SRE विश्वसनीयता',
+    },
+    iconKey: 'webgl',
+    accentToken: '--color-accent-blue',
+    skills: [
+      { name: 'Elasticsearch', proficiency: 'Specialist' },
+      { name: 'Shard Pruning & Query Tuning', proficiency: 'Specialist' },
+      { name: 'Locust Load Testing', proficiency: 'Production' },
+      { name: '180-Day Performance Dashboards', proficiency: 'Production' },
+      { name: 'Ticketed CloudWatch Alarms', proficiency: 'Specialist' },
+      { name: 'TLS & CI/CD Recovery', proficiency: 'Production' },
+    ],
+  },
+  {
+    id: 'languages-ai-web',
+    title: {
+      en: 'Languages, AI & Web',
+      hi: 'भाषाएँ, AI और वेब',
+    },
+    subtitle: {
+      en: 'Autonomous RCA agents, backend APIs & full-stack apps',
+      hi: 'स्वायत्त RCA एजेंट, बैकएंड API और फुल-स्टैक ऐप्स',
     },
     iconKey: 'motion',
     accentToken: '--color-accent-cyan',
     skills: [
-      { name: 'Spring & Arcade Physics', proficiency: 'Specialist' },
-      { name: 'Smooth Scroll Choreography', proficiency: 'Core' },
-      { name: 'WebAudio Synthesis', proficiency: 'Production' },
-      { name: 'Vite & Custom GLSL Loaders', proficiency: 'Core' },
-      { name: 'GPU Frame Profiling', proficiency: 'Specialist' },
-      { name: 'Accessible Motion Fallbacks', proficiency: 'Core' },
+      { name: 'Python', proficiency: 'Core' },
+      { name: 'Java / Spring Boot', proficiency: 'Core' },
+      { name: 'AI Agents (RCA & FinOps)', proficiency: 'Specialist' },
+      { name: 'React & TypeScript', proficiency: 'Core' },
+      { name: 'Flask & REST APIs', proficiency: 'Production' },
+      { name: 'Three.js / WebGL', proficiency: 'Production' },
     ],
+  },
+];
+
+export const EXPERIENCE_HIGHLIGHTS: ExperienceImpact[] = [
+  {
+    id: 'es-cluster-cost',
+    metric: '~60% Cost Cut',
+    domain: 'Elasticsearch',
+    summary: {
+      en: 'Cut Elasticsearch cost ~60% by retiring a duplicate internet-facing cluster, mapping every consumer from 365 days of logs and moving all traffic to a private multi-AZ cluster with zero customer impact.',
+      hi: '365 दिनों के लॉग से हर उपभोक्ता को मैप करके और डुप्लिकेट इंटरनेट-फेसिंग क्लस्टर को हटाकर सभी ट्रैफिक को निजी मल्टी-AZ क्लस्टर में ले जाकर Elasticsearch लागत ~60% कम की (शून्य ग्राहक प्रभाव)।',
+    },
+  },
+  {
+    id: 'es-shard-pruning',
+    metric: '480 → 83 ms',
+    domain: 'Query Pruning',
+    summary: {
+      en: 'Reduced query latency 83% (480 ms → 83 ms) and shards searched per lookup from 368 to 4, by moving filters to the top-level query to enable shard pruning, with byte-identical results.',
+      hi: 'शार्ड प्रूनिंग सक्षम करने के लिए फ़िल्टर को टॉप-लेवल क्वेरी में ले जाकर क्वेरी विलंबता 83% (480 ms → 83 ms) और प्रति लुकअप खोजे गए शार्ड 368 से घटाकर 4 किए, बाइट-समान परिणामों के साथ।',
+    },
+  },
+  {
+    id: 'es-locust-migration',
+    metric: '1.8M / month',
+    domain: 'Locust Load Test',
+    summary: {
+      en: 'Migrated 1.8M searches/month to the private cluster with identical output, by load testing peak traffic with Locust and comparing both clusters before each switch.',
+      hi: 'पीक ट्रैफिक पर Locust से लोड टेस्टिंग कर और हर स्विच से पहले दोनों क्लस्टर के आउटपुट की तुलना करके 1.8M सर्च/माह को समान परिणामों के साथ निजी क्लस्टर में माइग्रेट किया।',
+    },
+  },
+  {
+    id: 'shared-client-redirect',
+    metric: '11 Workers → 1 Edit',
+    domain: 'Shared Library',
+    summary: {
+      en: 'Moved 11 test workers off direct cluster access with 1 change instead of 13, by adding a redirect in a shared client library.',
+      hi: 'शेयर्ड क्लाइंट लाइब्रेरी में रीडायरेक्ट जोड़कर 13 के बजाय केवल 1 बदलाव के साथ 11 टेस्ट वर्कर्स को डायरेक्ट क्लस्टर एक्सेस से हटाया।',
+    },
+  },
+  {
+    id: 'oncall-time-bound',
+    metric: '58% Faster · 0 Loss',
+    domain: 'Reliability',
+    summary: {
+      en: 'Removed the top on-call ticket driver (~17/year) and made lookups 58% faster, by adding a time bound validated on 9,758 items with zero data loss.',
+      hi: '9,758 आइटम पर मान्य टाइम बाउंड जोड़कर प्रमुख ऑन-कॉल टिकट कारण (~17/वर्ष) समाप्त किया और शून्य डेटा हानि के साथ लुकअप 58% तेज़ किए।',
+    },
+  },
+  {
+    id: 'io1-gp3-migration',
+    metric: '~89% Storage Cut',
+    domain: 'AWS FinOps',
+    summary: {
+      en: 'Lowered storage and IOPS cost ~89% with zero downtime, by migrating 12 nodes from io1 to gp3 in place under go/no-go latency limits.',
+      hi: 'गो/नो-गो विलंबता सीमाओं के भीतर 12 नोड्स को io1 से gp3 में इन-प्लेस माइग्रेट करके ज़ीरो डाउनटाइम के साथ स्टोरेज और IOPS लागत ~89% कम की।',
+    },
+  },
+  {
+    id: 's3-dynamodb-streams',
+    metric: '40% Fewer S3 Calls',
+    domain: 'AWS Lambda',
+    summary: {
+      en: 'Cut S3 requests 40% and stopped 2 recurring alarms, by removing a redundant S3 call and isolating per-record failures in a DynamoDB Streams pipeline.',
+      hi: 'अनावश्यक S3 कॉल हटाकर और DynamoDB Streams पाइपलाइन में प्रति-रिकॉर्ड विफलताओं को अलग करके S3 अनुरोध 40% कम किए और 2 आवर्ती अलार्म रोके।',
+    },
+  },
+  {
+    id: 'sev3-ai-rca',
+    metric: 'AI First-Pass RCA',
+    domain: 'AI Agents',
+    summary: {
+      en: 'Reduced on-call triage effort on every Sev-3 ticket, by setting up an AI agent that posts an automatic first-pass RCA comment with likely cause and next steps.',
+      hi: 'संभावित कारण और अगले कदमों के साथ स्वचालित फ़र्स्ट-पास RCA टिप्पणी पोस्ट करने वाला AI एजेंट स्थापित करके हर Sev-3 टिकट पर ऑन-कॉल ट्रायेज प्रयास कम किया।',
+    },
+  },
+  {
+    id: 'cloudwatch-observability',
+    metric: '0 False Tickets',
+    domain: 'CloudWatch',
+    summary: {
+      en: 'Added 10+ ticketed alarms with 0 false tickets over a 60-day replay, plus 180-day performance dashboards.',
+      hi: '60-दिवसीय रीप्ले पर 0 गलत टिकट के साथ 10+ टिकट किए गए अलार्म और 180-दिवसीय प्रदर्शन डैशबोर्ड जोड़े।',
+    },
+  },
+  {
+    id: 'sev2-tls-cicd',
+    metric: 'Sev-2 & CI/CD Fix',
+    domain: 'Production Ops',
+    summary: {
+      en: 'Resolved a Sev-2 production TLS certificate expiry with zero downtime, and unblocked a CI/CD pipeline that had not deployed to prod in over a year.',
+      hi: 'ज़ीरो डाउनटाइम के साथ Sev-2 प्रोडक्शन TLS प्रमाणपत्र समाप्ति हल की और एक साल से अधिक समय से रुकी CI/CD पाइपलाइन को अनब्लॉक किया।',
+    },
   },
 ];
 
 export const ABOUT_DATA: AboutData = {
   eyebrow: {
-    en: 'ABOUT & CAPABILITIES',
-    de: 'ÜBER MICH & KOMPETENZEN',
+    en: 'EXPERIENCE & ENGINEERING IMPACT',
+    hi: 'अनुभव और इंजीनियरिंग प्रभाव',
   },
   heading: {
-    en: 'Bridging custom GPU shaders with resilient Node.js systems.',
-    de: 'Maßgeschneiderte GPU-Shader treffen auf resiliente Node.js-Systeme.',
+    en: 'Building high-reliability cloud systems, fast search & AI tooling.',
+    hi: 'उच्च-विश्वसनीयता क्लाउड सिस्टम, तेज़ सर्च और AI टूलिंग का निर्माण।',
   },
   bio: {
     en: [
-      'I am David Heckhoff, a Germany-based web developer focused on interactive WebGL experiences, real-time graphics, and high-throughput Node.js architectures. My work combines deterministic engineering with tactile visual craft so complex scenes feel effortless at 60 FPS.',
-      'Across client commissions and experimental web products, I design custom Three.js render pipelines, write GLSL vertex and fragment shaders from scratch, and build playful 2D/3D canvas worlds inspired by retro hardware and modern spatial interfaces.',
-      'On the server side, I architect event-driven Node.js services, WebSocket telemetry meshes, and automated build tooling that keep initial payloads lean, accessible, and fast across desktop and mobile devices.',
+      'I am Supriya Dutta, an SDE Intern at Amazon and Computer Science student at Chandigarh University focused on distributed search, serverless AWS infrastructure, observability, and AI-assisted reliability engineering.',
+      'In production, I have driven major cost and latency wins across Elasticsearch and AWS — cutting cluster costs by ~60%, reducing query latency by 83% (480 ms to 83 ms), migrating 12 nodes from io1 to gp3 for ~89% storage savings, and cutting S3 requests by 40% in DynamoDB Streams pipelines.',
+      'Beyond production infrastructure, I build autonomous SRE/FinOps agents in Java and Python, real-time AI vision tools for embedded hardware, and full-stack web applications.',
     ],
-    de: [
-      'Ich bin David Heckhoff, Webentwickler aus Deutschland mit Fokus auf interaktive WebGL-Erlebnisse, Echtzeit-Grafik und leistungsfähige Node.js-Architekturen. Meine Arbeit verbindet präzises Engineering mit taktilem Design, sodass komplexe Szenen flüssig mit 60 FPS laufen.',
-      'Für Kundenprojekte und experimentelle Web-Produkte entwickle ich eigene Three.js-Render-Pipelines, schreibe GLSL-Vertex- und Fragment-Shader von Grund auf und gestalte interaktive 2D/3D-Canvas-Welten zwischen Retro-Hardware und modernen Raum-Interfaces.',
-      'Auf Serverseite konzipiere ich event-basierte Node.js-Dienste, WebSocket-Telemetrie-Systeme und schlanke Build-Workflows, die schnelle Ladezeiten und Barrierefreiheit auf Desktop und Mobilgeräten sicherstellen.',
+    hi: [
+      'मैं सुप्रिया दत्ता हूँ — Amazon में SDE इंटर्न और चंडीगढ़ विश्वविद्यालय में कंप्यूटर साइंस की छात्रा। मेरा कार्य वितरित सर्च, सर्वरलेस AWS इन्फ्रास्ट्रक्चर, ऑब्ज़र्वेबिलिटी और AI-सहायता प्राप्त विश्वसनीयता इंजीनियरिंग पर केंद्रित है।',
+      'प्रोडक्शन में मैंने Elasticsearch और AWS पर बड़े लागत और विलंबता सुधार किए हैं — क्लस्टर लागत ~60% घटाई, क्वेरी विलंबता 83% (480 ms से 83 ms) कम की, io1 से gp3 माइग्रेशन द्वारा ~89% स्टोरेज बचत हासिल की, और DynamoDB Streams पाइपलाइन में S3 अनुरोध 40% कम किए।',
+      'प्रोडक्शन इन्फ्रास्ट्रक्चर के साथ-साथ मैं Java और Python में स्वायत्त SRE/FinOps एजेंट, एम्बेडेड हार्डवेयर के लिए रीयल-टाइम AI विज़न टूल और फुल-स्टैक वेब एप्लिकेशन भी बनाती हूँ।',
     ],
   },
   stats: [
     {
-      id: 'years-experience',
-      value: '8+',
+      id: 'es-cost',
+      value: '~60%',
       label: {
-        en: 'Years of experience',
-        de: 'Jahre Erfahrung',
+        en: 'Elasticsearch cost cut',
+        hi: 'Elasticsearch लागत में कमी',
       },
       detail: {
-        en: 'Shipping production WebGL, TypeScript & Node.js',
-        de: 'Produktiv in WebGL, TypeScript & Node.js',
+        en: 'Retired duplicate cluster across 365 days of logs',
+        hi: '365 दिनों के लॉग मैपिंग से डुप्लिकेट क्लस्टर हटाया',
       },
       accentToken: '--color-accent-blue',
     },
     {
-      id: 'webgl-experiences',
-      value: '35+',
+      id: 'query-latency',
+      value: '83%',
       label: {
-        en: 'WebGL experiences',
-        de: 'WebGL-Erlebnisse',
+        en: 'Query latency drop',
+        hi: 'क्वेरी विलंबता में गिरावट',
       },
       detail: {
-        en: 'Custom 3D scenes, hologram shaders & 2D engines',
-        de: 'Eigene 3D-Szenen, Hologramm-Shader & 2D-Engines',
+        en: '480 ms → 83 ms · Shards pruned 368 → 4',
+        hi: '480 ms → 83 ms · शार्ड 368 → 4',
       },
       accentToken: '--color-accent-cyan',
     },
     {
-      id: 'awards-mentions',
-      value: '12',
+      id: 'storage-savings',
+      value: '~89%',
       label: {
-        en: 'Awards & mentions',
-        de: 'Auszeichnungen',
+        en: 'Storage & IOPS savings',
+        hi: 'स्टोरेज और IOPS बचत',
       },
       detail: {
-        en: 'Awwwards, FWA & creative dev features',
-        de: 'Awwwards, FWA & Creative-Dev-Features',
-      },
-      accentToken: '--color-hologram-bottom',
-    },
-    {
-      id: 'open-source',
-      value: '24',
-      label: {
-        en: 'Open source tools',
-        de: 'Open-Source-Tools',
-      },
-      detail: {
-        en: 'GLSL modules, Node.js workers & canvas kits',
-        de: 'GLSL-Module, Node.js-Worker & Canvas-Kits',
+        en: '12 nodes migrated io1 → gp3 with zero downtime',
+        hi: 'ज़ीरो डाउनटाइम के साथ 12 नोड्स io1 → gp3',
       },
       accentToken: '--color-accent-green',
     },
+    {
+      id: 's3-requests',
+      value: '40%',
+      label: {
+        en: 'S3 requests reduced',
+        hi: 'S3 अनुरोधों में कमी',
+      },
+      detail: {
+        en: 'DynamoDB Streams isolation + 2 alarms stopped',
+        hi: 'DynamoDB Streams आइसोलेशन + 2 अलार्म बंद',
+      },
+      accentToken: '--color-hologram-bottom',
+    },
   ],
+  experienceTitle: {
+    en: 'Production Experience & Verified Outcomes',
+    hi: 'प्रोडक्शन अनुभव और प्रमाणित परिणाम',
+  },
+  experienceSubtitle: {
+    en: 'SDE Intern @ Amazon · LinkedIn Production Highlights',
+    hi: 'SDE इंटर्न @ Amazon · प्रोडक्शन उपलब्धियाँ',
+  },
+  experiences: EXPERIENCE_HIGHLIGHTS,
   skillGroups: SKILL_GROUPS,
 };
 
 /* ============================================================================
-   Projects / Case Studies
+   Projects / Case Studies (Verified from github.com/SupriyaDutta167)
    ============================================================================ */
 
-export type ProjectCategory = 'WebGL' | 'Node.js' | 'Interactive';
+export type ProjectCategory = 'Cloud & AI' | 'Full-Stack' | 'ML & Systems';
 
 export interface ProjectMetric {
   label: LocalizedText;
@@ -461,511 +581,513 @@ export interface ProjectCaseStudy {
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
-    id: 'hologram-portfolio-engine',
-    slug: 'hologram-portfolio-engine',
+    id: 'autonomous-sre-finops-agent',
+    slug: 'autonomous-sre-finops-agent',
     indexCode: '01',
-    title: 'Hologram Portfolio Engine',
-    category: 'WebGL',
-    year: '2025',
+    title: 'Autonomous SRE & FinOps Agent',
+    category: 'Cloud & AI',
+    year: '2026',
     role: {
-      en: 'Lead Creative Developer',
-      de: 'Lead Creative Developer',
+      en: 'Creator & Cloud AI Engineer',
+      hi: 'निर्माता एवं क्लाउड AI इंजीनियर',
     },
     summary: {
-      en: 'Bespoke Three.js portfolio architecture featuring a dual-monitor isometric desk scene, Fresnel hologram projection, and embedded 2D canvas minigame.',
-      de: 'Maßgeschneiderte Three.js-Portfolio-Architektur mit isometrischer Dual-Monitor-Szene, Fresnel-Hologramm-Projektion und integriertem 2D-Canvas-Minispiel.',
+      en: 'AI-powered autonomous SRE and FinOps agent built in Java that uses Gemini to analyze cloud telemetry, safely recommend and execute infrastructure actions, verify outcomes, and optimize cloud spend.',
+      hi: 'Java में निर्मित AI-संचालित स्वायत्त SRE और FinOps एजेंट जो क्लाउड टेलीमेट्री का विश्लेषण करने, सुरक्षित इन्फ्रास्ट्रक्चर कार्रवाइयों की सिफारिश व निष्पादन करने और क्लाउड लागत अनुकूलित करने के लिए Gemini का उपयोग करता है।',
     },
     challenge: {
-      en: 'Render crisp interactive 3D geometry, animated scanline holograms, and dynamic camera splines inside a lightweight bundle that boots quickly on integrated GPUs.',
-      de: 'Gestochen scharfe 3D-Geometrie, animierte Scanline-Hologramme und dynamische Kamerafahrten in einem schlanken Bundle für integrierte GPUs darzustellen.',
+      en: 'Automate incident triage and cloud cost optimization without risking unsafe production mutations when telemetry signals spike.',
+      hi: 'टेलीमेट्री स्पाइक के दौरान असुरक्षित प्रोडक्शन बदलावों के जोखिम के बिना घटना ट्रायेज और क्लाउड लागत अनुकूलन को स्वचालित करना।',
     },
     solution: {
-      en: 'Engineered custom GLSL Fresnel and chromatic-drift fragment shaders, instanced screen planes, adaptive device-pixel-ratio throttling, and clean disposal lifecycles.',
-      de: 'Entwicklung eigener GLSL-Fresnel- und Scanline-Shader, instanziierter Display-Ebenen, adaptiver DPR-Skalierung und sauberer Speicherbereinigung.',
+      en: 'Designed a guarded action loop combining Gemini reasoning over telemetry traces, policy validation before execution, and post-action verification checks.',
+      hi: 'टेलीमेट्री ट्रेस पर Gemini तर्क, निष्पादन से पहले नीति सत्यापन और कार्रवाई के बाद परिणाम सत्यापन जांच को जोड़ने वाला सुरक्षित एक्शन लूप डिज़ाइन किया।',
     },
     metrics: [
-      { label: { en: 'Frame rate', de: 'Bildrate' }, value: '60 FPS' },
-      { label: { en: 'Largest paint', de: 'Ladezeit (LCP)' }, value: '< 1.2s' },
-      { label: { en: 'Draw calls', de: 'Draw Calls' }, value: '18' },
+      { label: { en: 'Primary runtime', hi: 'मुख्य रनटाइम' }, value: 'Java' },
+      { label: { en: 'AI reasoning', hi: 'AI इंजन' }, value: 'Gemini' },
+      { label: { en: 'Workflow', hi: 'कार्यप्रवाह' }, value: 'Verify Loop' },
     ],
-    stack: ['Three.js', 'GLSL', 'TypeScript', 'Vite', 'Post-Processing'],
+    stack: ['Java', 'AI Agents', 'Gemini', 'FinOps', 'Cloud Telemetry'],
     accentToken: '--color-accent-blue',
-    liveUrl: 'https://david-hckh.com/#hologram-engine',
-    repoUrl: 'https://github.com/david-hckh/hologram-portfolio-engine',
-    visualTheme: {
-      pattern: 'hologram-mesh',
-      primaryToken: '--color-accent-blue',
-      secondaryToken: '--color-hologram-bottom',
-      surfaceToken: '--color-bg-hero',
-      thumbnailAlt: {
-        en: 'Isometric hologram mesh projection over deep navy WebGL viewport',
-        de: 'Isometrische Hologramm-Projektion auf tiefblauem WebGL-Viewport',
-      },
-      svgViewBox: '0 0 640 400',
-      gallery: [
-        {
-          id: 'hpe-frame-1',
-          title: { en: 'Fresnel Hologram Pass', de: 'Fresnel-Hologramm-Pass' },
-          caption: {
-            en: 'Rim-lit volumetric shader with animated horizontal scanline modulation.',
-            de: 'Randbeleuchteter volumetrischer Shader mit animierter Scanline-Modulation.',
-          },
-          variant: 'render',
-          aspectRatio: '16/10',
-          highlightMetric: '0.42ms GPU pass',
-          primaryToken: '--color-accent-blue',
-          secondaryToken: '--color-hologram-bottom',
-        },
-        {
-          id: 'hpe-frame-2',
-          title: { en: 'Camera Spline Rig', de: 'Kamera-Spline-Rig' },
-          caption: {
-            en: 'Scroll-synchronized Catmull-Rom orbit rig with damped pointer parallax.',
-            de: 'Scroll-synchronisiertes Catmull-Rom-Rig mit gedämpfter Maus-Parallaxe.',
-          },
-          variant: 'wireframe',
-          aspectRatio: '16/10',
-          highlightMetric: '18 draw calls',
-          primaryToken: '--color-accent-cyan',
-          secondaryToken: '--color-background-navy',
-        },
-        {
-          id: 'hpe-frame-3',
-          title: { en: 'Frame Budget Telemetry', de: 'Frame-Budget-Telemetrie' },
-          caption: {
-            en: 'Adaptive DPR controller holding steady 60 FPS across desktop and mobile.',
-            de: 'Adaptiver DPR-Controller für konstante 60 FPS auf Desktop und Mobile.',
-          },
-          variant: 'telemetry',
-          aspectRatio: '16/10',
-          highlightMetric: '60 FPS locked',
-          primaryToken: '--color-accent-green',
-          secondaryToken: '--color-background-slate',
-        },
-      ],
-    },
-  },
-  {
-    id: 'realtime-shader-lab',
-    slug: 'realtime-shader-lab',
-    indexCode: '02',
-    title: 'Realtime Shader Lab',
-    category: 'WebGL',
-    year: '2025',
-    role: {
-      en: 'Graphics & Shader Engineer',
-      de: 'Grafik- & Shader-Entwickler',
-    },
-    summary: {
-      en: 'Interactive WebGL2 multipass shader workbench with live uniform scrubbing, ping-pong framebuffer feedback, and GPU timing probes.',
-      de: 'Interaktive WebGL2-Multipass-Shader-Workbench mit Live-Uniform-Steuerung, Ping-Pong-Framebuffern und GPU-Timing-Probes.',
-    },
-    challenge: {
-      en: 'Prevent shader compilation stalls while iterating on complex signed-distance-field (SDF) raymarching and reaction-diffusion passes in the browser.',
-      de: 'Vermeidung von Shader-Kompilierungs-Rucklern bei komplexen SDF-Raymarching- und Reaction-Diffusion-Passes im Browser.',
-    },
-    solution: {
-      en: 'Built an asynchronous program linker using KHR_parallel_shader_compile, typed uniform bindings, and double-buffered floating-point textures.',
-      de: 'Entwicklung eines asynchronen Shader-Linkers mit KHR_parallel_shader_compile, typisierten Uniforms und Float-Texturen.',
-    },
-    metrics: [
-      { label: { en: 'Shader passes', de: 'Shader-Passes' }, value: '6 FBOs' },
-      { label: { en: 'Frame time', de: 'Frame-Zeit' }, value: '4.8ms' },
-      { label: { en: 'Compile stall', de: 'Compile-Verzögerung' }, value: '0ms' },
-    ],
-    stack: ['WebGL2', 'GLSL ES 3.0', 'TypeScript', 'SDF Raymarching', 'FBOs'],
-    accentToken: '--color-accent-cyan',
-    liveUrl: 'https://david-hckh.com/#shader-lab',
-    repoUrl: 'https://github.com/david-hckh/realtime-shader-lab',
-    visualTheme: {
-      pattern: 'shader-grid',
-      primaryToken: '--color-accent-cyan',
-      secondaryToken: '--color-accent-blue',
-      surfaceToken: '--color-bg-elevated-dark',
-      thumbnailAlt: {
-        en: 'WebGL2 simplex noise wave lattice rendered with cyan contour lines',
-        de: 'WebGL2-Simplex-Noise-Wellenfeld mit cyanfarbenen Konturlinien',
-      },
-      svgViewBox: '0 0 640 400',
-      gallery: [
-        {
-          id: 'rsl-frame-1',
-          title: { en: 'Ping-Pong FBO Feedback', de: 'Ping-Pong-FBO-Feedback' },
-          caption: {
-            en: 'Half-float texture advection pipeline running reaction-diffusion steps.',
-            de: 'Half-Float-Textur-Pipeline für kontinuierliche Reaction-Diffusion-Schritte.',
-          },
-          variant: 'render',
-          aspectRatio: '16/10',
-          highlightMetric: 'RGBA16F buffer',
-          primaryToken: '--color-accent-cyan',
-          secondaryToken: '--color-hologram-bottom',
-        },
-        {
-          id: 'rsl-frame-2',
-          title: { en: 'SDF Raymarch Lattice', de: 'SDF-Raymarch-Gitter' },
-          caption: {
-            en: 'Analytic surface normals and soft ambient occlusion in 48 march steps.',
-            de: 'Analytische Oberflächennormalen und weiche Ambient Occlusion in 48 Schritten.',
-          },
-          variant: 'wireframe',
-          aspectRatio: '16/10',
-          highlightMetric: '48 march steps',
-          primaryToken: '--color-accent-blue',
-          secondaryToken: '--color-background-slate',
-        },
-        {
-          id: 'rsl-frame-3',
-          title: { en: 'Uniform Telemetry Graph', de: 'Uniform-Telemetrie-Graph' },
-          caption: {
-            en: 'Real-time GPU timer query readout paired with live uniform sliders.',
-            de: 'Echtzeit-GPU-Timer-Auswertung gekoppelt mit interaktiven Uniform-Reglern.',
-          },
-          variant: 'telemetry',
-          aspectRatio: '16/10',
-          highlightMetric: '4.8ms frame',
-          primaryToken: '--color-accent-cyan',
-          secondaryToken: '--color-background-navy',
-        },
-      ],
-    },
-  },
-  {
-    id: 'nodeflow-distributed-telemetry',
-    slug: 'nodeflow-distributed-telemetry',
-    indexCode: '03',
-    title: 'NodeFlow Distributed Telemetry',
-    category: 'Node.js',
-    year: '2024',
-    role: {
-      en: 'Principal Backend Architect',
-      de: 'Principal Backend Architect',
-    },
-    summary: {
-      en: 'Clustered Node.js WebSocket ingestion engine streaming high-frequency render diagnostics and worker health metrics to live browser dashboards.',
-      de: 'Geclusterte Node.js-WebSocket-Ingestion-Engine für hochfrequente Render-Diagnosen und Worker-Metriken in Echtzeit-Dashboards.',
-    },
-    challenge: {
-      en: 'Sustain tens of thousands of concurrent telemetry sockets without event-loop saturation or garbage-collection spikes during burst traffic.',
-      de: 'Zehntausende parallele Telemetrie-Sockets ohne Event-Loop-Blockaden oder GC-Spitzen bei Lastspitzen betreiben.',
-    },
-    solution: {
-      en: 'Implemented multi-process Node.js cluster workers, compact binary ArrayBuffer frames, ring-buffer batching, and Redis Pub/Sub fan-out with strict backpressure.',
-      de: 'Implementierung von Multi-Prozess-Node.js-Workern, kompakten Binär-Frames, Ring-Buffer-Batching und Redis Pub/Sub mit Backpressure-Kontrolle.',
-    },
-    metrics: [
-      { label: { en: 'Active sockets', de: 'Aktive Sockets' }, value: '45k+' },
-      { label: { en: 'P99 latency', de: 'P99-Latenz' }, value: '< 14ms' },
-      { label: { en: 'Event loop lag', de: 'Event-Loop-Lag' }, value: '1.1ms' },
-    ],
-    stack: ['Node.js', 'WebSockets', 'Cluster API', 'TypeScript', 'Redis'],
-    accentToken: '--color-accent-green',
-    liveUrl: 'https://david-hckh.com/#nodeflow',
-    repoUrl: 'https://github.com/david-hckh/nodeflow-telemetry',
+    liveUrl: 'https://github.com/SupriyaDutta167/autonomous-sre-finops-agent',
+    repoUrl: 'https://github.com/SupriyaDutta167/autonomous-sre-finops-agent',
     visualTheme: {
       pattern: 'telemetry-nodes',
-      primaryToken: '--color-accent-green',
+      primaryToken: '--color-accent-blue',
       secondaryToken: '--color-accent-cyan',
       surfaceToken: '--color-bg-hero',
       thumbnailAlt: {
-        en: 'Distributed Node.js worker cluster graph with green telemetry pulse routes',
-        de: 'Verteiltes Node.js-Worker-Cluster-Diagramm mit grünen Telemetrie-Routen',
+        en: 'Autonomous SRE and FinOps agent telemetry decision graph',
+        hi: 'स्वायत्त SRE और FinOps एजेंट टेलीमेट्री निर्णय ग्राफ़',
       },
       svgViewBox: '0 0 640 400',
       gallery: [
         {
-          id: 'nf-frame-1',
-          title: { en: 'Cluster Mesh Topology', de: 'Cluster-Mesh-Topologie' },
+          id: 'sre-frame-1',
+          title: { en: 'Telemetry Analysis Graph', hi: 'टेलीमेट्री विश्लेषण ग्राफ़' },
           caption: {
-            en: 'Primary coordinator routing socket shards across 8 worker isolates.',
-            de: 'Primärer Koordinator verteilt Socket-Shards über 8 Worker-Prozesse.',
+            en: 'Ingests cloud metrics and anomalies into structured Gemini RCA context.',
+            hi: 'क्लाउड मेट्रिक्स और विसंगतियों को संरचित Gemini RCA संदर्भ में संसाधित करता है।',
+          },
+          variant: 'telemetry',
+          aspectRatio: '16/10',
+          highlightMetric: 'RCA + FinOps',
+          primaryToken: '--color-accent-blue',
+          secondaryToken: '--color-accent-cyan',
+        },
+        {
+          id: 'sre-frame-2',
+          title: { en: 'Guarded Execution Pipeline', hi: 'सुरक्षित निष्पादन पाइपलाइन' },
+          caption: {
+            en: 'Validates action safety constraints before applying infrastructure changes.',
+            hi: 'इन्फ्रास्ट्रक्चर बदलाव लागू करने से पहले सुरक्षा बाधाओं की पुष्टि करता है।',
           },
           variant: 'architecture',
           aspectRatio: '16/10',
-          highlightMetric: '8 worker cores',
-          primaryToken: '--color-accent-green',
-          secondaryToken: '--color-background-navy',
+          highlightMetric: 'Safe Guardrails',
+          primaryToken: '--color-hologram-bottom',
+          secondaryToken: '--color-accent-green',
         },
         {
-          id: 'nf-frame-2',
-          title: { en: 'Binary Frame Packing', de: 'Binär-Frame-Packing' },
+          id: 'sre-frame-3',
+          title: { en: 'Outcome Verification Loop', hi: 'परिणाम सत्यापन लूप' },
           caption: {
-            en: 'Zero-allocation DataView serializer cutting payload overhead by 68%.',
-            de: 'Allokationsfreier DataView-Serializer reduziert Payload-Overhead um 68%.',
-          },
-          variant: 'telemetry',
-          aspectRatio: '16/10',
-          highlightMetric: '-68% payload',
-          primaryToken: '--color-accent-cyan',
-          secondaryToken: '--color-background-slate',
-        },
-        {
-          id: 'nf-frame-3',
-          title: { en: 'Backpressure Circuit', de: 'Backpressure-Schutz' },
-          caption: {
-            en: 'Adaptive drop-oldest ring buffer protecting slow mobile clients.',
-            de: 'Adaptiver Ring-Buffer schützt langsame Mobil-Clients vor Überlastung.',
+            en: 'Confirms latency, error rates, and cost deltas after remediation.',
+            hi: 'सुधार के बाद विलंबता, त्रुटि दर और लागत में अंतर की पुष्टि करता है।',
           },
           variant: 'render',
-          aspectRatio: '16/10',
-          highlightMetric: '< 14ms P99',
-          primaryToken: '--color-accent-green',
-          secondaryToken: '--color-accent-blue',
+          aspectRatio: '4/3',
+          highlightMetric: 'Closed-Loop',
+          primaryToken: '--color-accent-cyan',
+          secondaryToken: '--color-text-cobalt',
         },
       ],
     },
   },
   {
-    id: 'arcade-canvas-engine',
-    slug: 'arcade-canvas-engine',
-    indexCode: '04',
-    title: '2D Arcade Canvas Engine',
-    category: 'Interactive',
-    year: '2024',
+    id: 'microplastic-detector',
+    slug: 'microplastic-detector',
+    indexCode: '02',
+    title: 'MicroplasticDetector (AI + ESP32-CAM)',
+    category: 'Cloud & AI',
+    year: '2026',
     role: {
-      en: 'Engine & Physics Developer',
-      de: 'Engine- & Physik-Entwickler',
+      en: 'Full-Stack & AI Vision Developer',
+      hi: 'फुल-स्टैक एवं AI विज़न डेवलपर',
     },
     summary: {
-      en: 'Tactile HTML5 2D canvas game engine built to live directly inside a virtual CRT monitor in WebGL, complete with fixed-timestep physics and procedural audio.',
-      de: 'Taktile HTML5-2D-Canvas-Game-Engine für einen virtuellen CRT-Monitor in WebGL, inklusive Fixed-Timestep-Physik und prozeduralem Audio.',
+      en: 'AI-powered microplastic detector supporting live video feeds (ESP32-CAM, microscopic, or phone cameras) and image uploads. Built with Flask + React to analyze water quality, log data, and alert on unsafe levels.',
+      hi: 'लाइव वीडियो फ़ीड (ESP32-CAM, माइक्रोस्कोपिक या फोन कैमरा) और इमेज अपलोड सपोर्ट वाला AI माइक्रोप्लास्टिक डिटेक्टर। Flask + React से निर्मित, जो पानी की गुणवत्ता का विश्लेषण कर अलर्ट भेजता है।',
     },
     challenge: {
-      en: 'Keep collision resolution deterministic across 60 Hz and 120 Hz displays while streaming the 2D canvas cleanly as a dynamic Three.js CanvasTexture.',
-      de: 'Deterministische Kollisionsberechnung auf 60-Hz- und 120-Hz-Displays bei gleichzeitiger Übergabe als Three.js-CanvasTexture.',
+      en: 'Process heterogeneous camera streams in real time while maintaining accurate particle detection logs and instant safety threshold alerts.',
+      hi: 'सटीक कण पहचान लॉग और त्वरित सुरक्षा सीमा अलर्ट बनाए रखते हुए विभिन्न कैमरा स्ट्रीम को रीयल-टाइम में प्रोसेस करना।',
     },
     solution: {
-      en: 'Decoupled simulation via an accumulator loop, implemented a spatial hash broad-phase grid, and synthesized retro sound effects using WebAudio oscillators.',
-      de: 'Entkoppelte Simulation per Akkumulator-Loop, Spatial-Hash-Kollisionsgitter und Retro-Soundeffekte über WebAudio-Oszillatoren.',
+      en: 'Built a Flask computer-vision inference backend paired with a responsive React monitoring dashboard supporting ESP32-CAM streams, uploads, and threshold logs.',
+      hi: 'ESP32-CAM स्ट्रीम, अपलोड और थ्रेशोल्ड लॉग का समर्थन करने वाले रिस्पॉन्सिव React डैशबोर्ड के साथ Flask कंप्यूटर-विज़न बैकएंड तैयार किया।',
     },
     metrics: [
-      { label: { en: 'Simulation tick', de: 'Simulations-Tick' }, value: '120 Hz' },
-      { label: { en: 'Audio footprint', de: 'Audio-Größe' }, value: '0 KB' },
-      { label: { en: 'Input latency', de: 'Eingabe-Latenz' }, value: '< 8ms' },
+      { label: { en: 'GitHub stars', hi: 'GitHub स्टार्स' }, value: '2 ★' },
+      { label: { en: 'Hardware', hi: 'हार्डवेयर' }, value: 'ESP32-CAM' },
+      { label: { en: 'Stack', hi: 'तकनीकी स्टैक' }, value: 'Flask + React' },
     ],
-    stack: ['HTML5 Canvas', 'TypeScript', 'Rigid Physics', 'WebAudio', 'CanvasTexture'],
-    accentToken: '--color-hologram-bottom',
-    liveUrl: 'https://david-hckh.com/#arcade-engine',
-    repoUrl: 'https://github.com/david-hckh/arcade-canvas-engine',
+    stack: ['Python', 'Flask', 'React', 'JavaScript', 'ESP32-CAM'],
+    accentToken: '--color-accent-cyan',
+    liveUrl: 'https://github.com/SupriyaDutta167/MicroplasticDetector',
+    repoUrl: 'https://github.com/SupriyaDutta167/MicroplasticDetector',
     visualTheme: {
-      pattern: 'arcade-physics',
-      primaryToken: '--color-hologram-bottom',
-      secondaryToken: '--color-accent-blue',
-      surfaceToken: '--color-surface-primary',
+      pattern: 'shader-grid',
+      primaryToken: '--color-accent-cyan',
+      secondaryToken: '--color-accent-green',
+      surfaceToken: '--color-bg-elevated-dark',
       thumbnailAlt: {
-        en: 'Retro vector arcade canvas grid with physics collision trajectories',
-        de: 'Retro-Vektor-Arcade-Canvas-Raster mit Physik-Kollisionsbahnen',
+        en: 'AI water quality and microplastic particle detection stream visualization',
+        hi: 'AI जल गुणवत्ता और माइक्रोप्लास्टिक कण पहचान विज़ुअलाइज़ेशन',
       },
       svgViewBox: '0 0 640 400',
       gallery: [
         {
-          id: 'ace-frame-1',
-          title: { en: 'CRT Canvas Surface', de: 'CRT-Canvas-Oberfläche' },
+          id: 'mp-frame-1',
+          title: { en: 'Live Camera Particle Feed', hi: 'लाइव कैमरा कण फ़ीड' },
           caption: {
-            en: 'Pixel-crisp vector sprite renderer mapped onto curved WebGL monitor glass.',
-            de: 'Pixelscharfer Vektor-Renderer projiziert auf gewölbtes WebGL-Monitor-Glas.',
+            en: 'Supports ESP32-CAM, microscopic optics, and mobile camera video streams.',
+            hi: 'ESP32-CAM, माइक्रोस्कोपिक लेंस और मोबाइल कैमरा वीडियो स्ट्रीम का समर्थन।',
           },
           variant: 'render',
           aspectRatio: '16/10',
-          highlightMetric: '120 Hz tick',
-          primaryToken: '--color-hologram-bottom',
+          highlightMetric: 'Live Stream',
+          primaryToken: '--color-accent-cyan',
           secondaryToken: '--color-accent-blue',
         },
         {
-          id: 'ace-frame-2',
-          title: { en: 'Spatial Hash Grid', de: 'Spatial-Hash-Gitter' },
+          id: 'mp-frame-2',
+          title: { en: 'Threshold Alert Pipeline', hi: 'थ्रेशोल्ड अलर्ट पाइपलाइन' },
           caption: {
-            en: 'O(1) cell lookup eliminating quadratic collision checks for 200+ entities.',
-            de: 'O(1)-Zellensuche eliminiert quadratische Kollisionsprüfungen ab 200 Entitäten.',
-          },
-          variant: 'wireframe',
-          aspectRatio: '16/10',
-          highlightMetric: '0.18ms physics',
-          primaryToken: '--color-accent-cyan',
-          secondaryToken: '--color-text-indigo',
-        },
-        {
-          id: 'ace-frame-3',
-          title: { en: 'WebAudio Synth Patch', de: 'WebAudio-Synth-Patch' },
-          caption: {
-            en: 'Zero-asset square and noise envelopes triggered directly by impact impulses.',
-            de: 'Asset-freie Rechteck- und Rausch-Hüllkurven direkt durch Kollisionen ausgelöst.',
+            en: 'Logs water-quality readings and fires alerts when counts exceed safe limits.',
+            hi: 'जल-गुणवत्ता रीडिंग लॉग करता है और सुरक्षित सीमा पार होने पर अलर्ट भेजता है।',
           },
           variant: 'telemetry',
           aspectRatio: '16/10',
-          highlightMetric: '0 KB audio assets',
-          primaryToken: '--color-accent-blue',
-          secondaryToken: '--color-background-navy',
+          highlightMetric: 'Water Alerting',
+          primaryToken: '--color-accent-green',
+          secondaryToken: '--color-hologram-bottom',
+        },
+        {
+          id: 'mp-frame-3',
+          title: { en: 'Flask + React Architecture', hi: 'Flask + React आर्किटेक्चर' },
+          caption: {
+            en: 'Clean API boundary between Python inference endpoints and React UI.',
+            hi: 'Python इन्फरेंस एंडपॉइंट्स और React UI के बीच स्पष्ट API संरचना।',
+          },
+          variant: 'architecture',
+          aspectRatio: '4/3',
+          highlightMetric: 'Dual Input',
+          primaryToken: '--color-text-cobalt',
+          secondaryToken: '--color-accent-cyan',
         },
       ],
     },
   },
   {
-    id: 'spatial-audio-visualizer',
-    slug: 'spatial-audio-visualizer',
-    indexCode: '05',
-    title: 'Spatial Audio Visualizer',
-    category: 'WebGL',
-    year: '2024',
+    id: 'seat-booking-system',
+    slug: 'seat-booking-system',
+    indexCode: '03',
+    title: 'Seat Booking System',
+    category: 'Full-Stack',
+    year: '2026',
     role: {
-      en: 'WebGL & Audio Engineer',
-      de: 'WebGL- & Audio-Entwickler',
+      en: 'Full-Stack Developer (Wissen Challenge)',
+      hi: 'फुल-स्टैक डेवलपर (Wissen चैलेंज)',
     },
     summary: {
-      en: 'GPU-instanced particle field driven by real-time WebAudio FFT frequency bands and 3D binaural HRTF spatial positioning.',
-      de: 'GPU-instanziiertes Partikelfeld gesteuert durch Echtzeit-WebAudio-FFT-Frequenzbänder und räumliche 3D-HRTF-Positionierung.',
+      en: 'Interactive seat reservation web application built for the Wissen AI coding challenge, deployed live on Vercel with responsive layout selection and instant booking feedback.',
+      hi: 'Wissen AI कोडिंग चैलेंज के लिए निर्मित इंटरैक्टिव सीट आरक्षण वेब एप्लिकेशन, रिस्पॉन्सिव सीट चयन और त्वरित बुकिंग प्रतिक्रिया के साथ Vercel पर लाइव।',
     },
     challenge: {
-      en: 'Synchronize 65,000 audio-reactive particles with subtle harmonic transients without main-thread array allocations every animation frame.',
-      de: 'Synchronisation von 65.000 audioreaktiven Partikeln mit harmonischen Transienten ohne Main-Thread-Allokationen pro Frame.',
+      en: 'Deliver an intuitive multi-row seat selection experience with deterministic state transitions and zero double-booking edge cases.',
+      hi: 'बिना डबल-बुकिंग त्रुटियों के स्पष्ट मल्टी-रो सीट चयन अनुभव और त्वरित स्टेट अपडेट प्रदान करना।',
     },
     solution: {
-      en: 'Packed AnalyserNode FFT bins into a 1D DataTexture sampled directly inside the vertex shader, paired with curl-noise turbulence fields.',
-      de: 'Übertragung der AnalyserNode-FFT-Daten in eine 1D-DataTexture direkt für den Vertex-Shader mit Curl-Noise-Turbulenzen.',
+      en: 'Implemented clean seat state management, visual availability indicators, and fast Vercel deployment for instant interactive testing.',
+      hi: 'स्वच्छ सीट स्टेट प्रबंधन, विज़ुअल उपलब्धता संकेतक और त्वरित इंटरैक्टिव परीक्षण के लिए Vercel परिनियोजन लागू किया।',
     },
     metrics: [
-      { label: { en: 'Instanced particles', de: 'Instanziierte Partikel' }, value: '65k' },
-      { label: { en: 'FFT resolution', de: 'FFT-Auflösung' }, value: '2048 bin' },
-      { label: { en: 'Frame rate', de: 'Bildrate' }, value: '60 FPS' },
+      { label: { en: 'Deployment', hi: 'परिनियोजन' }, value: 'Vercel Live' },
+      { label: { en: 'Challenge', hi: 'चैलेंज' }, value: 'Wissen AI' },
+      { label: { en: 'Language', hi: 'भाषा' }, value: 'JavaScript' },
     ],
-    stack: ['Three.js', 'WebAudio API', 'GLSL', 'DataTexture', 'HRTF 3D'],
+    stack: ['JavaScript', 'React', 'Vercel', 'State Management'],
+    accentToken: '--color-accent-green',
+    liveUrl: 'https://seat-booking-system-beta.vercel.app',
+    repoUrl: 'https://github.com/SupriyaDutta167/Seat-Booking-System',
+    visualTheme: {
+      pattern: 'kinetic-wave',
+      primaryToken: '--color-accent-green',
+      secondaryToken: '--color-accent-blue',
+      surfaceToken: '--color-bg-secondary',
+      thumbnailAlt: {
+        en: 'Interactive seat map grid and reservation workflow preview',
+        hi: 'इंटरैक्टिव सीट मैप ग्रिड और आरक्षण कार्यप्रवाह पूर्वावलोकन',
+      },
+      svgViewBox: '0 0 640 400',
+      gallery: [
+        {
+          id: 'seat-frame-1',
+          title: { en: 'Interactive Seat Matrix', hi: 'इंटरैक्टिव सीट मैट्रिक्स' },
+          caption: {
+            en: 'Color-coded available, selected, and reserved seats with keyboard clarity.',
+            hi: 'उपलब्ध, चयनित और आरक्षित सीटों का स्पष्ट रंग-संकेतित दृश्य।',
+          },
+          variant: 'render',
+          aspectRatio: '16/10',
+          highlightMetric: 'Live Demo',
+          primaryToken: '--color-accent-green',
+          secondaryToken: '--color-accent-blue',
+        },
+        {
+          id: 'seat-frame-2',
+          title: { en: 'Reservation State Machine', hi: 'आरक्षण स्टेट मशीन' },
+          caption: {
+            en: 'Prevents conflicting bookings with atomic client-side confirmation.',
+            hi: 'स्पष्ट कन्फर्मेशन के साथ विरोधाभासी बुकिंग को रोकता है।',
+          },
+          variant: 'wireframe',
+          aspectRatio: '16/10',
+          highlightMetric: 'Conflict-Free',
+          primaryToken: '--color-accent-cyan',
+          secondaryToken: '--color-text-cobalt',
+        },
+        {
+          id: 'seat-frame-3',
+          title: { en: 'Vercel Edge Preview', hi: 'Vercel एज प्रीव्यू' },
+          caption: {
+            en: 'Publicly hosted live demo ready for immediate evaluation.',
+            hi: 'त्वरित मूल्यांकन के लिए सार्वजनिक रूप से होस्ट किया गया लाइव डेमो।',
+          },
+          variant: 'architecture',
+          aspectRatio: '4/3',
+          highlightMetric: 'Fast Load',
+          primaryToken: '--color-text-cobalt',
+          secondaryToken: '--color-accent-green',
+        },
+      ],
+    },
+  },
+  {
+    id: 'globacart-ecommerce',
+    slug: 'globacart-ecommerce',
+    indexCode: '04',
+    title: 'GlobaCart E-Commerce Platform',
+    category: 'Full-Stack',
+    year: '2025',
+    role: {
+      en: 'Backend & Full-Stack Engineer',
+      hi: 'बैकएंड और फुल-स्टैक इंजीनियर',
+    },
+    summary: {
+      en: 'Spring Boot-based e-commerce backend application managing products, users, and orders with RESTful APIs, JPA persistence, and secure authentication.',
+      hi: 'उत्पादों, उपयोगकर्ताओं और ऑर्डर के प्रबंधन के लिए RESTful API, JPA परसिस्टेंस और सुरक्षित प्रमाणीकरण के साथ Spring Boot आधारित ई-कॉमर्स बैकएंड एप्लिकेशन।',
+    },
+    challenge: {
+      en: 'Model relational product catalogs, user sessions, and transactional order workflows cleanly across modular REST endpoints.',
+      hi: 'मॉड्यूलर REST एंडपॉइंट्स पर रिलेशनल उत्पाद कैटलॉग, उपयोगकर्ता सत्र और ऑर्डर वर्कफ़्लो को स्वच्छता से मॉडल करना।',
+    },
+    solution: {
+      en: 'Built layered Spring Boot controllers, services, and JPA repositories with structured authentication and extensible order-processing APIs.',
+      hi: 'संरचित प्रमाणीकरण और विस्तार योग्य ऑर्डर-प्रोसेसिंग API के साथ लेयर्ड Spring Boot कंट्रोलर, सेवाएँ और JPA रिपॉज़िटरी बनाई।',
+    },
+    metrics: [
+      { label: { en: 'Framework', hi: 'फ्रेमवर्क' }, value: 'Spring Boot' },
+      { label: { en: 'Data layer', hi: 'डेटा लेयर' }, value: 'JPA / SQL' },
+      { label: { en: 'API style', hi: 'API शैली' }, value: 'REST + Auth' },
+    ],
+    stack: ['Java', 'Spring Boot', 'JPA', 'REST API', 'JavaScript'],
+    accentToken: '--color-hologram-bottom',
+    liveUrl: 'https://github.com/SupriyaDutta167/GlobaCart',
+    repoUrl: 'https://github.com/SupriyaDutta167/GlobaCart',
+    visualTheme: {
+      pattern: 'hologram-mesh',
+      primaryToken: '--color-hologram-bottom',
+      secondaryToken: '--color-accent-blue',
+      surfaceToken: '--color-bg-hero',
+      thumbnailAlt: {
+        en: 'GlobaCart Spring Boot REST and JPA service topology diagram',
+        hi: 'GlobaCart Spring Boot REST और JPA सेवा संरचना आरेख',
+      },
+      svgViewBox: '0 0 640 400',
+      gallery: [
+        {
+          id: 'gc-frame-1',
+          title: { en: 'Spring Boot Service Layers', hi: 'Spring Boot सेवा स्तर' },
+          caption: {
+            en: 'Controller, service, and JPA persistence separation for clean maintainability.',
+            hi: 'आसान रखरखाव के लिए कंट्रोलर, सर्विस और JPA लेयर का पृथक्करण।',
+          },
+          variant: 'architecture',
+          aspectRatio: '16/10',
+          highlightMetric: 'RESTful',
+          primaryToken: '--color-hologram-bottom',
+          secondaryToken: '--color-accent-cyan',
+        },
+        {
+          id: 'gc-frame-2',
+          title: { en: 'Product & Order Entities', hi: 'उत्पाद और ऑर्डर मॉडल' },
+          caption: {
+            en: 'Relational JPA schema linking inventory, user accounts, and order records.',
+            hi: 'इन्वेंटरी, उपयोगकर्ता खातों और ऑर्डर रिकॉर्ड को जोड़ने वाला JPA स्कीमा।',
+          },
+          variant: 'wireframe',
+          aspectRatio: '16/10',
+          highlightMetric: 'JPA Schema',
+          primaryToken: '--color-accent-blue',
+          secondaryToken: '--color-text-cobalt',
+        },
+        {
+          id: 'gc-frame-3',
+          title: { en: 'Authenticated Checkout API', hi: 'प्रमाणीकृत चेकआउट API' },
+          caption: {
+            en: 'Token-verified endpoints safeguarding user profiles and order history.',
+            hi: 'उपयोगकर्ता प्रोफ़ाइल और ऑर्डर इतिहास की सुरक्षा करने वाले सत्यापित एंडपॉइंट्स।',
+          },
+          variant: 'telemetry',
+          aspectRatio: '4/3',
+          highlightMetric: 'Secure Auth',
+          primaryToken: '--color-accent-green',
+          secondaryToken: '--color-accent-blue',
+        },
+      ],
+    },
+  },
+  {
+    id: 'automated-job-notifier',
+    slug: 'automated-job-notifier',
+    indexCode: '05',
+    title: 'Automated Job Notifier',
+    category: 'ML & Systems',
+    year: '2026',
+    role: {
+      en: 'Python Automation Developer',
+      hi: 'Python ऑटोमेशन डेवलपर',
+    },
+    summary: {
+      en: 'Python automation service that continuously tracks relevant engineering job openings and dispatches instant, formatted Telegram alerts.',
+      hi: 'Python ऑटोमेशन सेवा जो प्रासंगिक इंजीनियरिंग नौकरी के अवसरों को लगातार ट्रैक करती है और तुरंत स्वरूपित Telegram अलर्ट भेजती है।',
+    },
+    challenge: {
+      en: 'Avoid missed opportunities and noisy duplicate alerts across frequent polling runs.',
+      hi: 'बार-बार पोलिंग के दौरान छूटे हुए अवसरों और दोहराए गए शोर वाले अलर्ट से बचना।',
+    },
+    solution: {
+      en: 'Implemented scheduled Python scraping/fetching with deduplication state and clean Telegram Bot API notifications.',
+      hi: 'डिडुप्लिकेशन स्टेट और स्पष्ट Telegram Bot API सूचनाओं के साथ शेड्यूल्ड Python फेचिंग लागू की।',
+    },
+    metrics: [
+      { label: { en: 'Language', hi: 'भाषा' }, value: 'Python' },
+      { label: { en: 'Channel', hi: 'माध्यम' }, value: 'Telegram Bot' },
+      { label: { en: 'GitHub stars', hi: 'GitHub स्टार्स' }, value: '1 ★' },
+    ],
+    stack: ['Python', 'Telegram API', 'Automation', 'Deduplication'],
     accentToken: '--color-text-cobalt',
-    liveUrl: 'https://david-hckh.com/#spatial-audio',
-    repoUrl: 'https://github.com/david-hckh/spatial-audio-visualizer',
+    liveUrl: 'https://github.com/SupriyaDutta167/Job-Notifier',
+    repoUrl: 'https://github.com/SupriyaDutta167/Job-Notifier',
     visualTheme: {
       pattern: 'audio-spectrum',
       primaryToken: '--color-text-cobalt',
       secondaryToken: '--color-accent-cyan',
-      surfaceToken: '--color-bg-hero',
+      surfaceToken: '--color-bg-tertiary',
       thumbnailAlt: {
-        en: 'Concentric harmonic particle rings pulsing to WebAudio FFT spectrum data',
-        de: 'Konzentrische Partikelringe im Takt von WebAudio-FFT-Spektraldaten',
+        en: 'Automated Python job polling and Telegram dispatch pipeline',
+        hi: 'स्वचालित Python जॉब पोलिंग और Telegram अलर्ट पाइपलाइन',
       },
       svgViewBox: '0 0 640 400',
       gallery: [
         {
-          id: 'sav-frame-1',
-          title: { en: 'FFT DataTexture Field', de: 'FFT-DataTexture-Feld' },
+          id: 'jn-frame-1',
+          title: { en: 'Polling & Filter Pipeline', hi: 'पोलिंग और फ़िल्टर पाइपलाइन' },
           caption: {
-            en: 'GPU vertex displacement driven by logarithmic sub-bass and transient bands.',
-            de: 'GPU-Vertex-Displacement durch logarithmische Sub-Bass- und Transienten-Bänder.',
+            en: 'Extracts matching listings and filters out previously seen postings.',
+            hi: 'उपयुक्त अवसरों को निकालता है और पहले देखे गए पदों को फ़िल्टर करता है।',
           },
-          variant: 'render',
+          variant: 'telemetry',
           aspectRatio: '16/10',
-          highlightMetric: '65k instances',
+          highlightMetric: '0 Duplicates',
           primaryToken: '--color-text-cobalt',
           secondaryToken: '--color-accent-cyan',
         },
         {
-          id: 'sav-frame-2',
-          title: { en: 'Binaural Listener Rig', de: 'Binaurales Listener-Rig' },
+          id: 'jn-frame-2',
+          title: { en: 'Instant Telegram Dispatch', hi: 'त्वरित Telegram संदेश' },
           caption: {
-            en: '3D PannerNode trajectories coupled to camera orientation in real time.',
-            de: '3D-PannerNode-Trajektorien in Echtzeit an die Kameraausrichtung gekoppelt.',
+            en: 'Delivers concise role links and metadata directly to Telegram.',
+            hi: 'सीधे Telegram पर संक्षिप्त भूमिका लिंक और विवरण भेजता है।',
           },
-          variant: 'architecture',
+          variant: 'render',
           aspectRatio: '16/10',
-          highlightMetric: 'HRTF spatial',
+          highlightMetric: 'Real-Time',
           primaryToken: '--color-accent-blue',
-          secondaryToken: '--color-background-navy',
+          secondaryToken: '--color-accent-green',
         },
         {
-          id: 'sav-frame-3',
-          title: { en: 'Spectral Envelope Monitor', de: 'Spektral-Hüllkurven-Monitor' },
+          id: 'jn-frame-3',
+          title: { en: 'Lightweight Worker Loop', hi: 'हल्का वर्कर लूप' },
           caption: {
-            en: 'Zero-GC Uint8Array reuse maintaining constant heap footprint.',
-            de: 'Allokationsfreie Uint8Array-Wiederverwendung für konstanten Speicherverbrauch.',
+            en: 'Minimal Python footprint designed for reliable unattended runs.',
+            hi: 'विश्वसनीय स्वचालित संचालन के लिए न्यूनतम Python संसाधन उपयोग।',
           },
-          variant: 'telemetry',
-          aspectRatio: '16/10',
-          highlightMetric: '0 GC spikes',
+          variant: 'architecture',
+          aspectRatio: '4/3',
+          highlightMetric: 'Python 3',
           primaryToken: '--color-accent-cyan',
-          secondaryToken: '--color-background-slate',
+          secondaryToken: '--color-hologram-bottom',
         },
       ],
     },
   },
   {
-    id: 'kinetic-brand-microsite',
-    slug: 'kinetic-brand-microsite',
+    id: 'realtime-news-classification',
+    slug: 'realtime-news-classification',
     indexCode: '06',
-    title: 'Kinetic Brand Microsite',
-    category: 'Interactive',
-    year: '2023',
+    title: 'Real-Time News Classification',
+    category: 'ML & Systems',
+    year: '2025',
     role: {
-      en: 'Frontend & Motion Lead',
-      de: 'Frontend- & Motion-Lead',
+      en: 'Machine Learning Developer',
+      hi: 'मशीन लर्निंग डेवलपर',
     },
     summary: {
-      en: 'Editorial product launch microsite combining damped smooth-scroll choreography, GPU-composited kinetic typography, and tactile micro-interactions.',
-      de: 'Redaktionelle Produkt-Microsite mit gedämpftem Smooth-Scroll, GPU-kompositierter kinetischer Typografie und taktilen Mikro-Interaktionen.',
+      en: 'Fast article categorization pipeline using TF-IDF feature extraction, NLP preprocessing, and Logistic Regression with comprehensive model evaluation for dynamic content filtering.',
+      hi: 'गतिशील सामग्री फ़िल्टरिंग के लिए TF-IDF फ़ीचर निष्कर्षण, NLP प्रीप्रोसेसिंग और लॉजिस्टिक रिग्रेशन का उपयोग करने वाली तेज़ समाचार वर्गीकरण पाइपलाइन।',
     },
     challenge: {
-      en: 'Deliver expressive editorial motion and pinned narrative chapters without hijacking native keyboard scrolling or breaking prefers-reduced-motion.',
-      de: 'Ausdrucksstarke Motion-Kapitel ohne Verlust der nativen Tastaturnavigation und mit vollem Respekt für prefers-reduced-motion.',
+      en: 'Classify incoming news streams with low inference overhead compared to heavy transformer baselines.',
+      hi: 'भारी ट्रांसफ़ॉर्मर मॉडलों की तुलना में कम कंप्यूट लागत के साथ आने वाली समाचार स्ट्रीम को वर्गीकृत करना।',
     },
     solution: {
-      en: 'Built a native-scroll progress observer using IntersectionObserver + CSS transform-only interpolation, with instant static fallbacks when reduced motion is enabled.',
-      de: 'Entwicklung eines nativen Scroll-Progress-Observers mit Transform-Interpolation und automatischem Reduced-Motion-Fallback.',
+      en: 'Engineered a reproducible Python + scikit-learn TF-IDF and Logistic Regression workflow achieving high accuracy and rapid inference.',
+      hi: 'उच्च सटीकता और तेज़ इन्फरेंस प्राप्त करने वाला Python + scikit-learn TF-IDF और लॉजिस्टिक रिग्रेशन वर्कफ़्लो तैयार किया।',
     },
     metrics: [
-      { label: { en: 'Lighthouse perf', de: 'Lighthouse Perf' }, value: '100 / 100' },
-      { label: { en: 'First input', de: 'Reaktionszeit' }, value: '< 10ms' },
-      { label: { en: 'JS bundle', de: 'JS-Bundle' }, value: '28 KB' },
+      { label: { en: 'Vectorizer', hi: 'वेक्टराइज़र' }, value: 'TF-IDF' },
+      { label: { en: 'Classifier', hi: 'मॉडल' }, value: 'LogReg' },
+      { label: { en: 'Runtime', hi: 'रनटाइम' }, value: 'Low-Latency' },
     ],
-    stack: ['TypeScript', 'Smooth Scroll', 'CSS Transforms', 'SVG Morph', 'A11y'],
-    accentToken: '--color-text-royal',
-    liveUrl: 'https://david-hckh.com/#kinetic-microsite',
-    repoUrl: 'https://github.com/david-hckh/kinetic-brand-microsite',
+    stack: ['Python', 'TF-IDF', 'Logistic Regression', 'NLP', 'Jupyter'],
+    accentToken: '--color-accent-blue',
+    liveUrl:
+      'https://github.com/SupriyaDutta167/Real-Time-News-Classification-Using-Logistic-Regression-and-Traditional-Machine-Learning-Techniques',
+    repoUrl:
+      'https://github.com/SupriyaDutta167/Real-Time-News-Classification-Using-Logistic-Regression-and-Traditional-Machine-Learning-Techniques',
     visualTheme: {
-      pattern: 'kinetic-wave',
-      primaryToken: '--color-text-royal',
-      secondaryToken: '--color-accent-blue',
-      surfaceToken: '--color-surface-secondary',
+      pattern: 'arcade-physics',
+      primaryToken: '--color-accent-blue',
+      secondaryToken: '--color-accent-green',
+      surfaceToken: '--color-surface-primary',
       thumbnailAlt: {
-        en: 'Editorial kinetic typography bands flowing over warm cream and royal blue accents',
-        de: 'Redaktionelle kinetische Typografie-Bänder mit königsblauen Akzenten',
+        en: 'TF-IDF feature matrix and Logistic Regression classification accuracy visual',
+        hi: 'TF-IDF फ़ीचर मैट्रिक्स और लॉजिस्टिक रिग्रेशन वर्गीकरण दृश्य',
       },
       svgViewBox: '0 0 640 400',
       gallery: [
         {
-          id: 'kbm-frame-1',
-          title: { en: 'Scroll Chapter Timeline', de: 'Scroll-Kapitel-Timeline' },
+          id: 'nc-frame-1',
+          title: { en: 'NLP Preprocessing & TF-IDF', hi: 'NLP प्रीप्रोसेसिंग और TF-IDF' },
           caption: {
-            en: 'Transform-only section reveals synced to native document scroll offsets.',
-            de: 'Reine Transform-Animationen synchronisiert mit nativen Scroll-Positionen.',
-          },
-          variant: 'render',
-          aspectRatio: '16/10',
-          highlightMetric: '100 Lighthouse',
-          primaryToken: '--color-text-royal',
-          secondaryToken: '--color-accent-blue',
-        },
-        {
-          id: 'kbm-frame-2',
-          title: { en: 'Vector Curve Morphing', de: 'Vektorkurven-Morphing' },
-          caption: {
-            en: 'Lightweight cubic-bezier SVG wave transitions between editorial themes.',
-            de: 'Schlanke Cubic-Bezier-SVG-Wellenübergänge zwischen Themenbereichen.',
+            en: 'Tokenization, stopword cleanup, and weighted n-gram term matrices.',
+            hi: 'टोकनाइज़ेशन, स्टॉपवर्ड सफ़ाई और भारित n-gram शब्द मैट्रिक्स।',
           },
           variant: 'wireframe',
           aspectRatio: '16/10',
-          highlightMetric: '28 KB gzipped',
+          highlightMetric: 'TF-IDF',
           primaryToken: '--color-accent-blue',
-          secondaryToken: '--color-text-indigo',
+          secondaryToken: '--color-accent-cyan',
         },
         {
-          id: 'kbm-frame-3',
-          title: { en: 'Reduced Motion Matrix', de: 'Reduced-Motion-Matrix' },
+          id: 'nc-frame-2',
+          title: { en: 'Model Evaluation Metrics', hi: 'मॉडल मूल्यांकन मेट्रिक्स' },
           caption: {
-            en: 'Verified keyboard focus flow and instant chapter transitions when motion is disabled.',
-            de: 'Geprüfte Tastaturführung und sofortige Übergänge bei reduzierter Bewegung.',
+            en: 'Confusion matrices, precision-recall curves, and multi-class F1 scores.',
+            hi: 'कन्फ्यूज़न मैट्रिक्स, प्रिसिज़न-रिकॉल वक्र और मल्टी-क्लास F1 स्कोर।',
           },
           variant: 'telemetry',
           aspectRatio: '16/10',
-          highlightMetric: 'WCAG AA pass',
+          highlightMetric: 'Benchmarked',
           primaryToken: '--color-accent-green',
-          secondaryToken: '--color-text-royal',
+          secondaryToken: '--color-text-cobalt',
+        },
+        {
+          id: 'nc-frame-3',
+          title: { en: 'Fast Category Routing', hi: 'तेज़ श्रेणी रूटिंग' },
+          caption: {
+            en: 'Lightweight classifier built for real-time article tagging pipelines.',
+            hi: 'रीयल-टाइम लेख टैगिंग पाइपलाइनों के लिए निर्मित हल्का क्लासिफ़ायर।',
+          },
+          variant: 'render',
+          aspectRatio: '4/3',
+          highlightMetric: 'MIT License',
+          primaryToken: '--color-hologram-bottom',
+          secondaryToken: '--color-accent-blue',
         },
       ],
     },
@@ -973,35 +1095,27 @@ export const PROJECTS: ProjectCaseStudy[] = [
 ];
 
 /* ============================================================================
-   Interactive Lab Experiments
+   Lab Experiments (Interactive Shader & System Models)
    ============================================================================ */
 
-export type LabShaderKey =
-  | 'fresnel-hologram'
-  | 'simplex-noise-grid'
-  | 'node-event-loop'
-  | 'kinetic-typography';
-
-export interface LabUniformControl {
-  uniformName: string;
-  label: LocalizedText;
-  min: number;
-  max: number;
-  defaultValue: number;
-  unit: string;
-}
-
 export interface LabExperiment {
-  id: LabShaderKey;
+  id: string;
   title: string;
   badge: string;
   category: ProjectCategory;
   description: LocalizedText;
   interactiveHint: LocalizedText;
-  shaderKey: LabShaderKey;
+  shaderKey: string;
   metricBadge: string;
   accentToken: PaletteToken;
-  control: LabUniformControl;
+  control: {
+    uniformName: string;
+    label: LocalizedText;
+    min: number;
+    max: number;
+    defaultValue: number;
+    unit: string;
+  };
 }
 
 export const LAB_EXPERIMENTS: LabExperiment[] = [
@@ -1009,100 +1123,100 @@ export const LAB_EXPERIMENTS: LabExperiment[] = [
     id: 'fresnel-hologram',
     title: 'Fresnel Hologram',
     badge: 'GLSL Fragment',
-    category: 'WebGL',
+    category: 'Cloud & AI',
     description: {
-      en: 'View-angle rim falloff combined with animated scanline interference and subtle vertical hologram drift.',
-      de: 'Blickwinkelabhängiges Fresnel-Leuchten kombiniert mit animierten Scanlines und vertikaler Hologramm-Drift.',
+      en: 'Custom hologram shader driving the 3D scene above with scanlines and rim glow.',
+      hi: 'स्कैनलाइन और रिम ग्लो के साथ ऊपर 3D दृश्य को चलाने वाला कस्टम होलोग्राम शेडर।',
     },
     interactiveHint: {
-      en: 'Hover or scrub frequency to modulate hologram rim intensity.',
-      de: 'Bewegen oder Frequenz regeln, um die Hologramm-Intensität zu steuern.',
+      en: 'Move pointer across the hero to shift projection parallax.',
+      hi: 'प्रोजेक्शन पैरेलैक्स बदलने के लिए पॉइंटर को हीरो पर घुमाएँ।',
     },
     shaderKey: 'fresnel-hologram',
-    metricBadge: 'uFresnelPower: 2.4',
-    accentToken: '--color-accent-cyan',
+    metricBadge: '60 FPS locked',
+    accentToken: '--color-accent-blue',
     control: {
-      uniformName: 'uFresnelPower',
-      label: { en: 'Rim falloff', de: 'Randabfall' },
+      uniformName: 'uRimIntensity',
+      label: { en: 'Fresnel power', hi: 'फ्रेस्नेल तीव्रता' },
       min: 1.0,
-      max: 5.0,
+      max: 4.5,
       defaultValue: 2.4,
       unit: 'x',
     },
   },
   {
-    id: 'simplex-noise-grid',
-    title: 'Simplex Noise Grid',
-    badge: 'Vertex Shader',
-    category: 'WebGL',
+    id: 'shard-pruning-sim',
+    title: 'Shard Pruning Model',
+    badge: 'Elasticsearch',
+    category: 'ML & Systems',
     description: {
-      en: '3D lattice displaced by layered 3D simplex noise waves with analytical gradient coloring.',
-      de: '3D-Gitter verformt durch mehrschichtige 3D-Simplex-Noise-Wellen mit analytischer Farbgebung.',
+      en: 'Top-level query filtering routing lookups from 368 shards down to 4 targeted shards.',
+      hi: '368 शार्ड से घटाकर केवल 4 लक्षित शार्ड तक लुकअप रूट करने वाली टॉप-लेवल क्वेरी फ़िल्टरिंग।',
     },
     interactiveHint: {
-      en: 'Adjust wave amplitude to inspect real-time vertex displacement.',
-      de: 'Wellenamplitude anpassen, um Echtzeit-Vertex-Displacement zu testen.',
+      en: 'Compare 480 ms baseline against 83 ms pruned lookup.',
+      hi: '480 ms बेसलाइन की तुलना 83 ms प्रून्ड लुकअप से करें।',
     },
-    shaderKey: 'simplex-noise-grid',
-    metricBadge: '64x64 mesh',
-    accentToken: '--color-accent-blue',
+    shaderKey: 'shard-pruning',
+    metricBadge: '83% faster',
+    accentToken: '--color-accent-cyan',
     control: {
-      uniformName: 'uAmplitude',
-      label: { en: 'Wave amplitude', de: 'Wellenamplitude' },
-      min: 0.2,
-      max: 2.5,
-      defaultValue: 1.1,
-      unit: 'u',
+      uniformName: 'uShards',
+      label: { en: 'Shards hit', hi: 'खोजे गए शार्ड' },
+      min: 4,
+      max: 368,
+      defaultValue: 4,
+      unit: 'shards',
     },
   },
   {
-    id: 'node-event-loop',
-    title: 'Node Event Loop',
-    badge: 'Cluster Telemetry',
-    category: 'Node.js',
+    id: 'dynamo-stream-guard',
+    title: 'DynamoDB Stream Isolation',
+    badge: 'AWS Lambda',
+    category: 'Cloud & AI',
     description: {
-      en: 'Live visual pulse model of Node.js libuv phases, worker thread queues, and WebSocket backpressure thresholds.',
-      de: 'Visuelles Puls-Modell der Node.js-libuv-Phasen, Worker-Warteschlangen und WebSocket-Backpressure-Schwellen.',
+      en: 'Per-record failure isolation preventing poison-pill retries and cutting S3 calls by 40%.',
+      hi: 'प्रति-रिकॉर्ड विफलता आइसोलेशन जो अनावश्यक रीट्राई रोकता है और S3 कॉल 40% कम करता है।',
     },
     interactiveHint: {
-      en: 'Simulate burst throughput to watch queue batching stabilize.',
-      de: 'Lastspitzen simulieren, um das Queue-Batching live zu beobachten.',
+      en: 'Eliminated 2 recurring CloudWatch production alarms.',
+      hi: '2 आवर्ती CloudWatch प्रोडक्शन अलार्म समाप्त किए।',
     },
-    shaderKey: 'node-event-loop',
-    metricBadge: '1.1ms tick lag',
+    shaderKey: 'dynamo-stream',
+    metricBadge: '-40% S3 calls',
     accentToken: '--color-accent-green',
     control: {
-      uniformName: 'uConcurrency',
-      label: { en: 'Worker load', de: 'Worker-Last' },
+      uniformName: 'uBatchSize',
+      label: { en: 'Batch size', hi: 'बैच आकार' },
       min: 1,
-      max: 16,
-      defaultValue: 6,
-      unit: 'k',
+      max: 100,
+      defaultValue: 25,
+      unit: 'rec',
     },
   },
   {
-    id: 'kinetic-typography',
-    title: 'Kinetic Typography',
-    badge: 'Spring Physics',
-    category: 'Interactive',
+    id: 'friendsgram-social',
+    title: 'FriendsGram & Full-Stack Apps',
+    badge: 'Live Demos',
+    category: 'Full-Stack',
     description: {
-      en: 'Staggered glyph wave driven by critically damped spring oscillators with reduced-motion snap support.',
-      de: 'Versetzte Glyphen-Welle gesteuert durch gedämpfte Feder-Oszillatoren mit Reduced-Motion-Unterstützung.',
+      en: 'Additional deployed web apps on GitHub including FriendsGram social platform and AJAX To-Do.',
+      hi: 'GitHub पर FriendsGram सोशल प्लेटफॉर्म और AJAX To-Do सहित अन्य लाइव वेब एप्लिकेशन।',
     },
     interactiveHint: {
-      en: 'Move pointer across glyphs or tune spring stiffness.',
-      de: 'Maus über Glyphen bewegen oder Federhärte anpassen.',
+      en: 'Explore all 20 repositories on github.com/SupriyaDutta167.',
+      hi: 'github.com/SupriyaDutta167 पर सभी 20 रिपॉज़िटरी देखें।',
     },
-    shaderKey: 'kinetic-typography',
-    metricBadge: 'ζ = 0.85 damped',
+    shaderKey: 'friendsgram',
+    metricBadge: '20 Repos',
     accentToken: '--color-hologram-bottom',
     control: {
-      uniformName: 'uStiffness',
-      label: { en: 'Spring tension', de: 'Federspannung' },
-      min: 80,
-      max: 320,
-      defaultValue: 180,
-      unit: 'N/m',
+      uniformName: 'uScale',
+      label: { en: 'Public repos', hi: 'सार्वजनिक रेपो' },
+      min: 1,
+      max: 20,
+      defaultValue: 20,
+      unit: 'repos',
     },
   },
 ];
@@ -1133,75 +1247,63 @@ export interface SocialLink {
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
-    id: 'github',
-    label: 'GitHub',
-    handle: '@david-hckh',
-    href: 'https://github.com/david-hckh',
-    ariaLabel: {
-      en: 'Visit David Heckhoff on GitHub (opens in new tab)',
-      de: 'David Heckhoff auf GitHub besuchen (öffnet in neuem Tab)',
-    },
-    external: true,
-    placements: ['about', 'contact', 'footer'],
-  },
-  {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'in/david-heckhoff',
-    href: 'https://www.linkedin.com/in/david-heckhoff',
+    handle: 'in/dsupriya167',
+    href: 'https://www.linkedin.com/in/dsupriya167/',
     ariaLabel: {
-      en: 'Connect with David Heckhoff on LinkedIn (opens in new tab)',
-      de: 'Mit David Heckhoff auf LinkedIn vernetzen (öffnet in neuem Tab)',
+      en: 'Connect with Supriya Dutta on LinkedIn (opens in new tab)',
+      hi: 'LinkedIn पर सुप्रिया दत्ता से जुड़ें (नए टैब में खुलता है)',
     },
     external: true,
     placements: ['about', 'contact', 'footer'],
   },
   {
-    id: 'twitter',
-    label: 'X / Twitter',
-    handle: '@david_hckh',
-    href: 'https://x.com/david_hckh',
+    id: 'github',
+    label: 'GitHub',
+    handle: '@SupriyaDutta167',
+    href: 'https://github.com/SupriyaDutta167',
     ariaLabel: {
-      en: 'Follow David Heckhoff on X (opens in new tab)',
-      de: 'David Heckhoff auf X folgen (öffnet in neuem Tab)',
+      en: 'Visit Supriya Dutta on GitHub (opens in new tab)',
+      hi: 'GitHub पर सुप्रिया दत्ता की प्रोफ़ाइल देखें (नए टैब में खुलता है)',
     },
     external: true,
-    placements: ['contact', 'footer'],
+    placements: ['about', 'contact', 'footer'],
   },
   {
     id: 'awwwards',
-    label: 'Awwwards',
-    handle: 'david-heckhoff',
-    href: 'https://www.awwwards.com/david-heckhoff/',
+    label: 'Seat Booking (Live)',
+    handle: 'seat-booking-system-beta',
+    href: 'https://seat-booking-system-beta.vercel.app',
     ariaLabel: {
-      en: 'View David Heckhoff profile on Awwwards (opens in new tab)',
-      de: 'David Heckhoff auf Awwwards ansehen (öffnet in neuem Tab)',
-    },
-    external: true,
-    placements: ['about', 'footer'],
-  },
-  {
-    id: 'codepen',
-    label: 'CodePen',
-    handle: '@david-hckh',
-    href: 'https://codepen.io/david-hckh',
-    ariaLabel: {
-      en: 'Explore shader pens by David Heckhoff on CodePen (opens in new tab)',
-      de: 'Shader-Experimente von David Heckhoff auf CodePen ansehen (öffnet in neuem Tab)',
+      en: 'Open Seat Booking System live demo on Vercel (opens in new tab)',
+      hi: 'Vercel पर सीट बुकिंग सिस्टम लाइव डेमो खोलें (नए टैब में खुलता है)',
     },
     external: true,
     placements: ['contact', 'footer'],
   },
   {
-    id: 'email',
-    label: 'Email',
-    handle: 'david.heckhoff@gmail.com',
-    href: 'mailto:david.heckhoff@gmail.com',
+    id: 'codepen',
+    label: 'FriendsGram (Live)',
+    handle: 'social-media-app',
+    href: 'https://social-media-app-two-kappa.vercel.app',
     ariaLabel: {
-      en: 'Send an email to david.heckhoff@gmail.com',
-      de: 'E-Mail an david.heckhoff@gmail.com senden',
+      en: 'Open FriendsGram live web application (opens in new tab)',
+      hi: 'FriendsGram लाइव वेब एप्लिकेशन खोलें (नए टैब में खुलता है)',
     },
-    external: false,
+    external: true,
+    placements: ['contact', 'footer'],
+  },
+  {
+    id: 'twitter',
+    label: 'To-Do App (Live)',
+    handle: 'to-do-app-gamma-ebon',
+    href: 'https://to-do-app-gamma-ebon.vercel.app',
+    ariaLabel: {
+      en: 'Open To-Do App live web application (opens in new tab)',
+      hi: 'To-Do App लाइव वेब एप्लिकेशन खोलें (नए टैब में खुलता है)',
+    },
+    external: true,
     placements: ['contact', 'footer'],
   },
 ];
@@ -1221,7 +1323,7 @@ export interface ContactData {
     emailPlaceholder: LocalizedText;
     scopeLabel: LocalizedText;
     scopeOptions: Array<{
-      value: 'webgl-experience' | 'nodejs-architecture' | 'creative-prototype' | 'advisory';
+      value: 'cloud-sre' | 'search-finops' | 'ai-agents' | 'fullstack-web';
       label: LocalizedText;
     }>;
     messageLabel: LocalizedText;
@@ -1240,64 +1342,64 @@ export interface ContactData {
 export const CONTACT_DATA: ContactData = {
   eyebrow: {
     en: 'START A CONVERSATION',
-    de: 'PROJEKTANFRAGE',
+    hi: 'संपर्क शुरू करें',
   },
   heading: {
-    en: 'Let us build something tactile on the web.',
-    de: 'Lassen Sie uns etwas Besonderes im Web bauen.',
+    en: 'Let us engineer reliable cloud & AI systems together.',
+    hi: 'आइए साथ मिलकर विश्वसनीय क्लाउड और AI सिस्टम बनाएँ।',
   },
   description: {
-    en: 'Looking for a WebGL showcase, custom GLSL pipeline, or scalable Node.js backend? Share a brief overview and I will reply within one business day.',
-    de: 'Sie planen ein WebGL-Erlebnis, eine GLSL-Pipeline oder ein skalierbares Node.js-Backend? Schreiben Sie mir kurz – ich antworte innerhalb eines Werktags.',
+    en: 'Interested in collaborating on AWS architectures, Elasticsearch optimization, AI SRE agents, or full-stack engineering? Send a brief note or connect via LinkedIn and GitHub.',
+    hi: 'AWS आर्किटेक्चर, Elasticsearch अनुकूलन, AI SRE एजेंट या फुल-स्टैक इंजीनियरिंग पर सहयोग करना चाहते हैं? संक्षिप्त संदेश भेजें या LinkedIn व GitHub पर जुड़ें।',
   },
   fields: {
-    nameLabel: { en: 'Your name', de: 'Ihr Name' },
-    namePlaceholder: { en: 'Ada Lovelace', de: 'Ada Lovelace' },
-    emailLabel: { en: 'Email address', de: 'E-Mail-Adresse' },
-    emailPlaceholder: { en: 'ada@studio.example', de: 'ada@studio.example' },
-    scopeLabel: { en: 'Project focus', de: 'Projektfokus' },
+    nameLabel: { en: 'Your name', hi: 'आपका नाम' },
+    namePlaceholder: { en: 'Aarav Sharma', hi: 'आरव शर्मा' },
+    emailLabel: { en: 'Email address', hi: 'ईमेल पता' },
+    emailPlaceholder: { en: 'aarav@company.example', hi: 'aarav@company.example' },
+    scopeLabel: { en: 'Focus area', hi: 'मुख्य विषय' },
     scopeOptions: [
       {
-        value: 'webgl-experience',
-        label: { en: 'Interactive WebGL / 3D experience', de: 'Interaktives WebGL- / 3D-Erlebnis' },
+        value: 'cloud-sre',
+        label: { en: 'AWS Serverless & SRE Reliability', hi: 'AWS सर्वरलेस और SRE विश्वसनीयता' },
       },
       {
-        value: 'nodejs-architecture',
-        label: { en: 'Node.js & real-time backend', de: 'Node.js- & Echtzeit-Backend' },
+        value: 'search-finops',
+        label: { en: 'Elasticsearch & Cloud FinOps', hi: 'Elasticsearch और क्लाउड FinOps' },
       },
       {
-        value: 'creative-prototype',
-        label: { en: 'Shader / R&D prototype', de: 'Shader- / R&D-Prototyp' },
+        value: 'ai-agents',
+        label: { en: 'AI Agents & Automated RCA', hi: 'AI एजेंट और स्वचालित RCA' },
       },
       {
-        value: 'advisory',
-        label: { en: 'Performance & architecture review', de: 'Performance- & Architektur-Review' },
+        value: 'fullstack-web',
+        label: { en: 'Full-Stack / WebGL Engineering', hi: 'फुल-स्टैक / WebGL इंजीनियरिंग' },
       },
     ],
-    messageLabel: { en: 'Project brief', de: 'Projektbeschreibung' },
+    messageLabel: { en: 'Project or role details', hi: 'प्रोजेक्ट या भूमिका का विवरण' },
     messagePlaceholder: {
-      en: 'Tell me about your timeline, visual goals, and technical stack.',
-      de: 'Erzählen Sie kurz von Zeitplan, Zielen und technischem Stack.',
+      en: 'Share your team, technical stack, or problem statement.',
+      hi: 'अपनी टीम, तकनीकी स्टैक या समस्या का संक्षिप्त विवरण साझा करें।',
     },
   },
-  submitLabel: { en: 'Send inquiry', de: 'Anfrage senden' },
-  submittingLabel: { en: 'Sending message…', de: 'Nachricht wird gesendet…' },
+  submitLabel: { en: 'Send inquiry', hi: 'संदेश भेजें' },
+  submittingLabel: { en: 'Sending message…', hi: 'संदेश भेजा जा रहा है…' },
   successMessage: {
-    en: 'Thanks for reaching out — your message has been queued and David will reply shortly.',
-    de: 'Vielen Dank für Ihre Nachricht — David meldet sich in Kürze bei Ihnen.',
+    en: 'Thanks for reaching out — your message has been queued and Supriya will reply shortly.',
+    hi: 'संपर्क करने के लिए धन्यवाद — आपका संदेश प्राप्त हो गया है और सुप्रिया शीघ्र उत्तर देंगी।',
   },
   validationErrors: {
     nameRequired: {
       en: 'Please enter your name so I know who to reply to.',
-      de: 'Bitte geben Sie Ihren Namen an.',
+      hi: 'कृपया अपना नाम दर्ज करें।',
     },
     emailInvalid: {
       en: 'Please enter a valid email address.',
-      de: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+      hi: 'कृपया एक मान्य ईमेल पता दर्ज करें।',
     },
     messageTooShort: {
-      en: 'Please share at least a short sentence about your project.',
-      de: 'Bitte beschreiben Sie Ihr Anliegen in mindestens einem kurzen Satz.',
+      en: 'Please share at least a short sentence about your inquiry.',
+      hi: 'कृपया अपने संदेश के बारे में कम से कम एक छोटा वाक्य लिखें।',
     },
   },
 };

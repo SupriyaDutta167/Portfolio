@@ -34,15 +34,15 @@ const MODAL_COPY: Record<
     repoCta: 'View source',
     closeBtn: 'Close',
   },
-  de: {
-    closeAria: 'Fallstudien-Dialog schließen',
-    prevFrameAria: 'Vorherige Ansicht',
-    nextFrameAria: 'Nächste Ansicht',
-    challengeTitle: 'Technische Herausforderung',
-    solutionTitle: 'Architektur & Lösung',
-    liveCta: 'Live-Demo öffnen',
-    repoCta: 'Quellcode ansehen',
-    closeBtn: 'Schließen',
+  hi: {
+    closeAria: 'केस स्टडी संवाद बंद करें',
+    prevFrameAria: 'पिछला दृश्य',
+    nextFrameAria: 'अगला दृश्य',
+    challengeTitle: 'इंजीनियरिंग चुनौती',
+    solutionTitle: 'आर्किटेक्चर और समाधान',
+    liveCta: 'लाइव डेमो खोलें',
+    repoCta: 'सोर्स कोड देखें',
+    closeBtn: 'बंद करें',
   },
 };
 

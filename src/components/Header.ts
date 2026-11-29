@@ -23,11 +23,11 @@ const SOUND_LABELS: Record<Locale, { on: string; off: string; ariaOn: string; ar
     ariaOn: 'Mute ambient audio and UI sound effects',
     ariaOff: 'Enable ambient audio and UI sound effects',
   },
-  de: {
-    on: 'Ton an',
-    off: 'Ton aus',
-    ariaOn: 'Audio-Effekte stummschalten',
-    ariaOff: 'Audio-Effekte aktivieren',
+  hi: {
+    on: 'ध्वनि चालू',
+    off: 'ध्वनि बंद',
+    ariaOn: 'एम्बिएंट ऑडियो और ध्वनि प्रभाव म्यूट करें',
+    ariaOff: 'एम्बिएंट ऑडियो और ध्वनि प्रभाव चालू करें',
   },
 };
 
@@ -81,7 +81,7 @@ export class Header {
 
     this.brandRoleEl = document.createElement('span');
     this.brandRoleEl.className = 'brand-link__role';
-    this.brandRoleEl.textContent = 'WebGL & Node.js';
+    this.brandRoleEl.textContent = SITE_META.brandRole;
 
     brandText.append(brandName, this.brandRoleEl);
     brandLink.appendChild(brandText);
@@ -205,7 +205,7 @@ export class Header {
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', 'Language switcher');
 
-    (['en', 'de'] as const).forEach((code) => {
+    (['en', 'hi'] as const).forEach((code) => {
       const opt = SITE_META.languageToggle[code];
       const btn = document.createElement('button');
       btn.type = 'button';

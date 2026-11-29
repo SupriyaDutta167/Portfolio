@@ -41,6 +41,7 @@ const REVEAL_SELECTORS = [
   '.section-header',
   '.about__bio-card',
   '.about__emblem-card',
+  '.experience-panel',
   '.skill-tabs',
   '.projects__toolbar',
   '.project-card',
@@ -51,7 +52,7 @@ const REVEAL_SELECTORS = [
 function loadInitialLocale(): Locale {
   try {
     const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored === 'en' || stored === 'de') {
+    if (stored === 'en' || stored === 'hi') {
       return stored;
     }
   } catch {
@@ -101,7 +102,7 @@ function bootstrap(): void {
   skipLink.href = '#main-content';
   const updateSkipLinkCopy = (nextLocale: Locale): void => {
     skipLink.textContent =
-      nextLocale === 'de' ? 'Zum Hauptinhalt springen' : 'Skip to main content';
+      nextLocale === 'hi' ? 'मुख्य सामग्री पर जाएँ' : 'Skip to main content';
   };
   updateSkipLinkCopy(locale);
 
@@ -191,14 +192,14 @@ function bootstrap(): void {
   const updateHeroTelemetry = (): void => {
     if (!webglAvailable) {
       hero.setTelemetry(
-        locale === 'de' ? 'WebGL-Fallback · 2D-Modus' : 'WebGL fallback · 2D mode',
+        locale === 'hi' ? 'WebGL-फ़ॉलबैक · 2D मोड' : 'WebGL fallback · 2D mode',
       );
       return;
     }
     if (webglPaused) {
       hero.setTelemetry(
-        locale === 'de'
-          ? 'WebGL pausiert · Three.js · GLSL'
+        locale === 'hi'
+          ? 'WebGL रुका हुआ · Three.js · GLSL'
           : 'WebGL paused · Three.js · GLSL',
       );
       return;

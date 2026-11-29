@@ -29,6 +29,9 @@ export class About {
   private readonly headingEl: HTMLHeadingElement;
   private readonly bioWrapEl: HTMLDivElement;
   private readonly statsGridEl: HTMLDivElement;
+  private readonly experienceTitleEl: HTMLHeadingElement;
+  private readonly experienceSubEl: HTMLParagraphElement;
+  private readonly experienceGridEl: HTMLDivElement;
   private readonly tabsTitleEl: HTMLHeadingElement;
   private readonly tabListEl: HTMLDivElement;
   private readonly panelsWrapEl: HTMLDivElement;
@@ -86,7 +89,7 @@ export class About {
 
     const stackPill = document.createElement('span');
     stackPill.className = 'about__highlight-pill';
-    stackPill.textContent = 'WebGL2 · GLSL · Node.js';
+    stackPill.textContent = 'AWS · Elasticsearch · Python · Java · AI Agents';
 
     highlights.append(locPill, stackPill);
 
@@ -105,8 +108,29 @@ export class About {
 
     grid.append(bioCard, visualCol);
 
+    // Production Experience & Impact Cards
+    const experiencePanel = document.createElement('div');
+    experiencePanel.className = 'experience-panel';
+
+    const experienceHeader = document.createElement('div');
+    experienceHeader.className = 'experience-panel__header';
+
+    this.experienceTitleEl = document.createElement('h3');
+    this.experienceTitleEl.className = 'experience-panel__title';
+
+    this.experienceSubEl = document.createElement('p');
+    this.experienceSubEl.className = 'experience-panel__subtitle';
+
+    experienceHeader.append(this.experienceTitleEl, this.experienceSubEl);
+
+    this.experienceGridEl = document.createElement('div');
+    this.experienceGridEl.className = 'experience-grid';
+
+    experiencePanel.append(experienceHeader, this.experienceGridEl);
+
     // Interactive Skill Filter Tabs
     const tabsContainer = document.createElement('div');
+    tabsContainer.id = 'lab';
     tabsContainer.className = 'skill-tabs';
 
     const tabsHeader = document.createElement('div');
@@ -124,7 +148,7 @@ export class About {
     this.panelsWrapEl = document.createElement('div');
     tabsContainer.append(tabsHeader, this.panelsWrapEl);
 
-    inner.append(header, grid, tabsContainer);
+    inner.append(header, grid, experiencePanel, tabsContainer);
     this.sectionEl.appendChild(inner);
     container.appendChild(this.sectionEl);
 
@@ -181,11 +205,40 @@ export class About {
       this.statsGridEl.appendChild(card);
     }
 
+    this.experienceTitleEl.textContent = ABOUT_DATA.experienceTitle[this.locale];
+    this.experienceSubEl.textContent = ABOUT_DATA.experienceSubtitle[this.locale];
+
+    this.experienceGridEl.innerHTML = '';
+    for (const exp of ABOUT_DATA.experiences) {
+      const card = document.createElement('article');
+      card.className = 'experience-card';
+
+      const top = document.createElement('div');
+      top.className = 'experience-card__top';
+
+      const metricEl = document.createElement('span');
+      metricEl.className = 'experience-card__metric';
+      metricEl.textContent = exp.metric;
+
+      const domainEl = document.createElement('span');
+      domainEl.className = 'experience-card__domain';
+      domainEl.textContent = exp.domain;
+
+      top.append(metricEl, domainEl);
+
+      const summaryEl = document.createElement('p');
+      summaryEl.className = 'experience-card__summary';
+      summaryEl.textContent = exp.summary[this.locale];
+
+      card.append(top, summaryEl);
+      this.experienceGridEl.appendChild(card);
+    }
+
     this.tabsTitleEl.textContent =
-      this.locale === 'de' ? 'Technischer Stack & Schwerpunkte' : 'Technical Stack & Capabilities';
+      this.locale === 'hi' ? 'तकनीकी स्टैक और क्षमताएँ' : 'Technical Stack & Capabilities';
     this.tabListEl.setAttribute(
       'aria-label',
-      this.locale === 'de' ? 'Kompetenzbereiche' : 'Skill categories'
+      this.locale === 'hi' ? 'कौशल श्रेणियाँ' : 'Skill categories'
     );
 
     this.renderTabs(false);
