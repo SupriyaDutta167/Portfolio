@@ -951,18 +951,27 @@ export class HologramScene {
       new THREE.Color(HOLOGRAM_COLORS.accentBlue),
     ];
 
+    // Deterministic Mulberry32 PRNG for visual particle layout
+    let rngState = 0x6d2b79f5;
+    const nextUnit = (): number => {
+      rngState = (rngState + 0x6d2b79f5) | 0;
+      let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+
     for (let i = 0; i < count; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const radius = 3.6 + Math.random() * 11.0;
+      const theta = nextUnit() * Math.PI * 2;
+      const phi = Math.acos(2 * nextUnit() - 1);
+      const radius = 3.6 + nextUnit() * 11.0;
 
       positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta) * 1.35;
-      positions[i * 3 + 1] = (Math.random() - 0.45) * 10.0;
+      positions[i * 3 + 1] = (nextUnit() - 0.45) * 10.0;
       positions[i * 3 + 2] = radius * Math.cos(phi) - 2.6;
 
-      scales[i] = 0.75 + Math.random() * 1.9;
-      seeds[i] = Math.random();
-      shapes[i] = Math.random();
+      scales[i] = 0.75 + nextUnit() * 1.9;
+      seeds[i] = nextUnit();
+      shapes[i] = nextUnit();
 
       const color = palette[i % palette.length];
       colors[i * 3] = color.r;
