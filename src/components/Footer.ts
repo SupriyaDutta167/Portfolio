@@ -40,13 +40,13 @@ const FOOTER_COPY: Record<
     resumeWebgl: 'Resume WebGL scene',
     backToTop: 'Back to top',
   },
-  de: {
-    navHeading: 'Navigation',
-    connectHeading: 'Vernetzen',
-    controlsHeading: 'Szenen-Steuerung',
-    pauseWebgl: 'WebGL-Szene pausieren',
-    resumeWebgl: 'WebGL-Szene fortsetzen',
-    backToTop: 'Nach oben',
+  hi: {
+    navHeading: 'नेविगेशन',
+    connectHeading: 'जुड़ें',
+    controlsHeading: 'दृश्य नियंत्रण',
+    pauseWebgl: 'WebGL दृश्य रोकें',
+    resumeWebgl: 'WebGL दृश्य शुरू करें',
+    backToTop: 'ऊपर जाएँ',
   },
 };
 

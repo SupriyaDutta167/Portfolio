@@ -21,7 +21,7 @@ export interface ProjectsOptions {
   onActionSound?: () => void;
 }
 
-const FILTER_ORDER: ProjectFilter[] = ['All', 'WebGL', 'Node.js', 'Interactive'];
+const FILTER_ORDER: ProjectFilter[] = ['All', 'Cloud & AI', 'Full-Stack', 'ML & Systems'];
 
 const COPY: Record<
   Locale,
@@ -40,30 +40,30 @@ const COPY: Record<
   }
 > = {
   en: {
-    eyebrow: 'SELECTED WORK',
-    heading: 'Interactive WebGL & Node.js case studies.',
-    lead: 'Each project balances expressive real-time graphics, deterministic architecture, and strict performance budgets.',
+    eyebrow: 'GITHUB PROJECTS',
+    heading: 'Selected engineering & AI projects.',
+    lead: 'Production-inspired autonomous SRE agents, IoT computer vision, Spring Boot backends, and full-stack apps from github.com/SupriyaDutta167.',
     allLabel: 'All',
     inspectBtn: 'Inspect case study',
     liveLabel: 'Live',
     repoLabel: 'Code',
     showing: (count, total) => `Showing ${count} of ${total} projects`,
     emptyTitle: 'No projects match this filter',
-    emptyBody: 'Reset the category filter to view all WebGL, Node.js, and interactive experiments.',
+    emptyBody: 'Reset the category filter to view all Cloud & AI, Full-Stack, and ML & Systems projects.',
     resetFilter: 'Reset filters',
   },
-  de: {
-    eyebrow: 'AUSGEWÄHLTE PROJEKTE',
-    heading: 'Interaktive WebGL- & Node.js-Fallstudien.',
-    lead: 'Jedes Projekt verbindet ausdrucksstarke Echtzeit-Grafik mit deterministischer Architektur und klarem Performance-Budget.',
-    allLabel: 'Alle',
-    inspectBtn: 'Fallstudie öffnen',
-    liveLabel: 'Live',
-    repoLabel: 'Code',
-    showing: (count, total) => `${count} von ${total} Projekten angezeigt`,
-    emptyTitle: 'Keine Projekte in dieser Kategorie',
-    emptyBody: 'Filter zurücksetzen, um alle WebGL-, Node.js- und interaktiven Projekte anzuzeigen.',
-    resetFilter: 'Filter zurücksetzen',
+  hi: {
+    eyebrow: 'GITHUB प्रोजेक्ट्स',
+    heading: 'चयनित इंजीनियरिंग और AI प्रोजेक्ट्स।',
+    lead: 'github.com/SupriyaDutta167 से स्वायत्त SRE एजेंट, IoT कंप्यूटर विज़न, Spring Boot बैकएंड और फुल-स्टैक एप्लिकेशन।',
+    allLabel: 'सभी',
+    inspectBtn: 'केस स्टडी देखें',
+    liveLabel: 'लाइव',
+    repoLabel: 'कोड',
+    showing: (count, total) => `${total} में से ${count} प्रोजेक्ट्स दिखाए जा रहे हैं`,
+    emptyTitle: 'इस फ़िल्टर से कोई प्रोजेक्ट मेल नहीं खाता',
+    emptyBody: 'सभी Cloud & AI, Full-Stack और ML & Systems प्रोजेक्ट्स देखने के लिए फ़िल्टर रीसेट करें।',
+    resetFilter: 'फ़िल्टर रीसेट करें',
   },
 };
 
@@ -156,7 +156,7 @@ export class Projects {
     this.leadEl.textContent = copy.lead;
     this.filtersWrapEl.setAttribute(
       'aria-label',
-      this.locale === 'de' ? 'Projekte nach Kategorie filtern' : 'Filter projects by category'
+      this.locale === 'hi' ? 'श्रेणी के अनुसार प्रोजेक्ट फ़िल्टर करें' : 'Filter projects by category'
     );
 
     this.renderFilters();

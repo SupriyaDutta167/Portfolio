@@ -63,7 +63,7 @@
   /* ==========================================================================
      Typography
      ========================================================================== */
-  --font-sans: 'Urbanist', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Urbanist', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   --font-mono: 'ProFontWindows', ui-monospace, SFMono-Regular, monospace;
 
   --text-xs: 16px;

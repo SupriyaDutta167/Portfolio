@@ -1,6 +1,6 @@
 # Component guidelines
 
-Design and engineering specification for the core reusable components of the David Heckhoff portfolio (`WebGL` and `Node.js` showcase). All component rules bind strictly to CSS custom properties defined in `src/styles/tokens.css`, use zero raw hex, unit, or font-family literals, and follow sentence case throughout.
+Design and engineering specification for the core reusable components of the Supriya Dutta portfolio (`AWS`, `AI Systems`, and `WebGL` showcase). All component rules bind strictly to CSS custom properties defined in `src/styles/tokens.css`, use zero raw hex, unit, or font-family literals, and follow sentence case throughout.
 
 ---
 
@@ -13,7 +13,7 @@ Every component guideline in this specification follows a strict six-stage autho
 3. **Anatomy and variant mapping** — Break the component into named structural slots and assign exact token pairings to each variant.
 4. **State and motion specification** — Document every interactive state (default, hover, focus-visible, active, disabled, loading, error, open/closed) using `--duration-*` motion tokens and `prefers-reduced-motion` fallbacks.
 5. **Accessibility verification** — Specify keyboard navigation, focus management, ARIA roles, target sizing, and token-paired contrast rules.
-6. **Content, anti-pattern, and QA sign-off** — Enforce sentence-case copy, bilingual `EN`/`DE` parity, anti-pattern boundaries, and the definition of done QA checklist.
+6. **Content, anti-pattern, and QA sign-off** — Enforce sentence-case copy, bilingual `EN`/`HI` parity, anti-pattern boundaries, and the definition of done QA checklist.
 
 ---
 
@@ -240,15 +240,15 @@ Accessibility is non-negotiable across all interactive `WebGL` overlays and edit
 
 ## 6. Content guidelines
 
-- **Sentence case everywhere**: Write all headings, navigation links, button labels, category badges, form labels, error messages, and documentation items in sentence case (`Explore selected work`, `Get in touch`, `Send inquiry`, `Years of experience`). Only proper nouns (`David Heckhoff`, `Germany`, `Three.js`, `Node.js`, `Awwwards`, `GitHub`) and technical acronyms (`WebGL`, `GLSL`, `FPS`, `LCP`, `WCAG`, `ARIA`, `EN`, `DE`) retain uppercase styling.
-- **Bilingual `EN` / `DE` parity**: Every user-facing string in `Button`, `Link`, `ProjectCard`, `Modal`, and `ContactForm` must exist in both English and German within `src/data/portfolioData.ts`. Avoid hardcoding UI text inside component templates, and test German strings (which are often longer) to ensure buttons and cards wrap cleanly without clipping.
+- **Sentence case everywhere**: Write all headings, navigation links, button labels, category badges, form labels, error messages, and documentation items in sentence case (`Explore GitHub projects`, `Connect & inquire`, `Send inquiry`, `Elasticsearch cost cut`). Only proper nouns (`Supriya Dutta`, `Amazon`, `Chandigarh`, `Three.js`, `Elasticsearch`, `LinkedIn`, `GitHub`) and technical acronyms (`AWS`, `SDE`, `SRE`, `WebGL`, `GLSL`, `FPS`, `WCAG`, `ARIA`, `EN`, `HI`) retain uppercase styling.
+- **Bilingual `EN` / `HI` parity**: Every user-facing string in `Button`, `Link`, `ProjectCard`, `Modal`, and `ContactForm` must exist in both English and Hindi within `src/data/portfolioData.ts`. Avoid hardcoding UI text inside component templates, and test Devanagari strings to ensure buttons and cards wrap cleanly without clipping.
 - **Concise, action-oriented microcopy**:
-  - `Button` labels: two to four words starting with a clear verb (`Explore selected work`, `Send inquiry`, `View case study`, `Close dialog`).
-  - `Link` labels: descriptive destination names (`GitHub`, `Live preview`, `View repository`)—never generic `Click here` or `Read more`.
-  - `ProjectCard` summaries: one concise sentence focused on architecture and user outcome; metrics use compact `--font-mono` pairs (`60 FPS`, `< 1.2s`, `45k+`).
+  - `Button` labels: two to four words starting with a clear verb (`Explore GitHub projects`, `Send inquiry`, `Inspect case study`, `Close dialog`).
+  - `Link` labels: descriptive destination names (`GitHub`, `LinkedIn`, `Live`, `Code`)—never generic `Click here` or `Read more`.
+  - `ProjectCard` summaries: one concise sentence focused on architecture and user outcome; metrics use compact `--font-mono` pairs (`Java`, `ESP32-CAM`, `Vercel Live`).
 - **Constructive validation and feedback**:
   - `ContactForm` validation messages state specifically how to resolve the input issue in calm, helpful language (`Please enter a valid email address.`).
-  - Success messages confirm action completion and set expectations (`Thanks for reaching out — your message has been queued and David will reply shortly.`).
+  - Success messages confirm action completion and set expectations (`Thanks for reaching out — your message has been queued and Supriya will reply shortly.`).
 - **Descriptive thumbnail alt text**:
   - Every generated `SVG`/canvas thumbnail alt text describes the visual composition and subject (`Isometric hologram mesh projection over deep navy WebGL viewport`), never `Thumbnail image` or `Screenshot`.
 

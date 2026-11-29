@@ -1,5 +1,5 @@
 /* ============================================================================
-   Component Stylesheet — David Heckhoff Portfolio
+   Component Stylesheet — Supriya Dutta Portfolio
    Strict token-only stylesheet: zero hardcoded hex colors, px spacings,
    px font-sizes, or arbitrary border-radii.
    ============================================================================ */
@@ -908,6 +908,93 @@
   max-width: 19rem;
   height: auto;
   border-radius: var(--radius-sm);
+}
+
+/* Production Experience & Impact Panel */
+.experience-panel {
+  margin-top: var(--space-9);
+  padding: var(--space-8);
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--color-bg-hero) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-bg-secondary) 24%, transparent);
+}
+
+.experience-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.experience-panel__title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-on-dark);
+}
+
+.experience-panel__subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent-secondary);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  border: 1px solid color-mix(in srgb, var(--color-surface-secondary) 85%, transparent);
+  transition:
+    transform var(--duration-base),
+    border-color var(--duration-base);
+}
+
+.experience-card:hover {
+  transform: translateY(calc(var(--space-2) * -0.5));
+  border-color: var(--color-accent-primary);
+}
+
+.experience-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.experience-card__metric {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-hero);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.experience-card__domain {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-brand);
+}
+
+.experience-card__summary {
+  font-size: var(--text-xs);
+  line-height: 1.58;
+  color: var(--color-text-secondary);
 }
 
 /* Interactive Skill Filter Tabs */
@@ -1924,12 +2011,17 @@
   }
 
   .projects__grid,
+  .experience-grid,
   .project-modal__details,
   .project-modal__metrics,
   .contact__row,
   .footer__grid,
   .about__stats {
     grid-template-columns: 1fr;
+  }
+
+  .experience-panel {
+    padding: var(--space-6);
   }
 
   .project-modal__thumbs {

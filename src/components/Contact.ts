@@ -36,22 +36,22 @@ const EXTRA_COPY: Record<
   }
 > = {
   en: {
-    directTitle: 'Direct contact',
-    copyEmail: 'Copy email',
+    directTitle: 'Direct contact (LinkedIn / GitHub)',
+    copyEmail: 'Copy LinkedIn URL',
     copiedEmail: 'Copied to clipboard',
-    socialTitle: 'Elsewhere online',
+    socialTitle: 'Profiles & live demos',
     sendAnother: 'Send another inquiry',
     errorSummary: 'Please fix the highlighted fields before sending.',
     resetForm: 'Clear form',
   },
-  de: {
-    directTitle: 'Direktkontakt',
-    copyEmail: 'E-Mail kopieren',
-    copiedEmail: 'In Zwischenablage kopiert',
-    socialTitle: 'Weitere Profile',
-    sendAnother: 'Weitere Anfrage senden',
-    errorSummary: 'Bitte korrigieren Sie die markierten Felder vor dem Senden.',
-    resetForm: 'Zurücksetzen',
+  hi: {
+    directTitle: 'सीधा संपर्क (LinkedIn / GitHub)',
+    copyEmail: 'LinkedIn कॉपी करें',
+    copiedEmail: 'क्लिपबोर्ड पर कॉपी हो गया',
+    socialTitle: 'ऑनलाइन प्रोफ़ाइल और लाइव डेमो',
+    sendAnother: 'एक और संदेश भेजें',
+    errorSummary: 'कृपया भेजने से पहले हाइलाइट किए गए फ़ील्ड ठीक करें।',
+    resetForm: 'फ़ॉर्म साफ़ करें',
   },
 };
 
@@ -251,7 +251,7 @@ export class Contact {
 
     const emailDisplay = document.createElement('p');
     emailDisplay.className = 'contact__email-display';
-    emailDisplay.textContent = SITE_META.email;
+    emailDisplay.textContent = SITE_META.linkedinHandle;
 
     const copyRow = document.createElement('div');
     copyRow.className = 'form-actions';
@@ -530,7 +530,7 @@ export class Contact {
     this.options.onActionSound?.();
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(SITE_META.email);
+        await navigator.clipboard.writeText(SITE_META.linkedinUrl);
       }
       this.copied = true;
       this.syncCopyButton();
@@ -542,7 +542,7 @@ export class Contact {
         this.syncCopyButton();
       }, 2200);
     } catch {
-      this.copyStatusEl.textContent = SITE_META.email;
+      this.copyStatusEl.textContent = SITE_META.linkedinUrl;
     }
   }
 

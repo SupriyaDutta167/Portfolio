@@ -1,5 +1,5 @@
 /**
- * Procedural SVG & geometric artwork generators for David Heckhoff's portfolio.
+ * Procedural SVG & geometric artwork generators for Supriya Dutta's portfolio.
  * Uses CSS custom properties from tokens.css so all visuals stay locked to the
  * warm cream / deep navy / hologram cobalt design system.
  */
@@ -59,17 +59,17 @@ export function createBrandMarkSvg(className = 'brand-mark__svg'): string {
   return `
     <svg class="${escapeXml(className)}" viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="dh-brand-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+        <linearGradient id="sd-brand-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="var(--color-accent-blue)" />
           <stop offset="55%" stop-color="var(--color-background-navy)" />
           <stop offset="100%" stop-color="var(--color-hologram-bottom)" />
         </linearGradient>
       </defs>
-      <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#dh-brand-grad)" />
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#sd-brand-grad)" />
       <rect x="2.75" y="2.75" width="42.5" height="42.5" rx="11.25" stroke="var(--color-background-mist)" stroke-opacity="0.28" stroke-width="1.5" />
       <circle cx="24" cy="24" r="16" stroke="var(--color-accent-cyan)" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 3" />
-      <path d="M13 15.5h8.2c5.4 0 9.3 3.7 9.3 8.5s-3.9 8.5-9.3 8.5H13V15.5zm4.6 4.1v8.8h3.5c2.9 0 4.8-1.9 4.8-4.4s-1.9-4.4-4.8-4.4h-3.5z" fill="var(--color-background-mist)" />
-      <path d="M31.5 15.5H36v17h-4.5v-6.7h-4.1v-3.7h4.1v-6.6z" fill="var(--color-accent-cyan)" />
+      <text x="19" y="30" text-anchor="middle" fill="var(--color-background-mist)" font-family="var(--font-sans)" font-weight="900" font-size="18">S</text>
+      <text x="31" y="30" text-anchor="middle" fill="var(--color-accent-cyan)" font-family="var(--font-sans)" font-weight="900" font-size="18">D</text>
       <circle cx="36" cy="12" r="2.2" fill="var(--color-background-mist)" />
     </svg>
   `.trim();
@@ -106,8 +106,8 @@ export function createAvatarEmblemSvg(className = 'about-emblem__svg'): string {
       <line x1="160" y1="148" x2="160" y2="224" stroke="var(--color-accent-cyan)" stroke-width="1.6" />
       <polygon points="160,96 202,120 202,168 160,192 118,168 118,120" fill="var(--color-accent-blue)" fill-opacity="0.22" stroke="var(--color-accent-cyan)" stroke-opacity="0.75" stroke-width="1.2" />
 
-      <path d="M132 132h16c10 0 17 6.8 17 16s-7 16-17 16h-16v-32zm8 6.8v18.4h7.5c5.8 0 9.4-3.7 9.4-9.2s-3.6-9.2-9.4-9.2H140z" fill="var(--color-background-mist)" />
-      <path d="M172 132h7.6v12.4h10.8V132h7.6v32h-7.6v-12.6h-10.8V164H172v-32z" fill="var(--color-accent-cyan)" />
+      <text x="142" y="158" text-anchor="middle" fill="var(--color-background-mist)" font-family="var(--font-sans)" font-weight="900" font-size="34">S</text>
+      <text x="178" y="158" text-anchor="middle" fill="var(--color-accent-cyan)" font-family="var(--font-sans)" font-weight="900" font-size="34">D</text>
 
       <circle cx="58" cy="196" r="5" fill="var(--color-accent-cyan)" />
       <circle cx="262" cy="112" r="5" fill="var(--color-background-mist)" />
@@ -116,8 +116,8 @@ export function createAvatarEmblemSvg(className = 'about-emblem__svg'): string {
 
       <rect x="24" y="264" width="272" height="32" rx="12" fill="var(--color-background-navy)" fill-opacity="0.85" stroke="var(--color-background-ice)" stroke-opacity="0.22" />
       <circle cx="42" cy="280" r="4" fill="var(--color-accent-green)" />
-      <text x="54" y="284" fill="var(--color-background-mist)" font-family="var(--font-mono)" font-size="11" letter-spacing="0.06em">HOLOGRAM // CORE v2.4</text>
-      <text x="282" y="284" text-anchor="end" fill="var(--color-accent-cyan)" font-family="var(--font-mono)" font-size="11">60 FPS</text>
+      <text x="54" y="284" fill="var(--color-background-mist)" font-family="var(--font-mono)" font-size="11" letter-spacing="0.06em">SUPRIYA // CORE v2.4</text>
+      <text x="282" y="284" text-anchor="end" fill="var(--color-accent-cyan)" font-family="var(--font-mono)" font-size="11">AWS · AI</text>
     </svg>
   `.trim();
 }
@@ -182,6 +182,14 @@ export function createTechIconSvg(tech: string, className = 'tech-chip__icon'): 
   } else if (key.includes('audio') || key.includes('hrtf') || key.includes('sound')) {
     paths = `
       <path d="M4 12h3l2-5 3 10 3-8 2 3h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    `;
+  } else if (key.includes('aws') || key.includes('cloud') || key.includes('s3') || key.includes('lambda')) {
+    paths = `
+      <path d="M6.5 17h10.2a3.8 3.8 0 00.5-7.6A5.2 5.2 0 007 8.4a4.2 4.2 0 00-.5 8.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+    `;
+  } else if (key.includes('ai') || key.includes('gemini') || key.includes('ml') || key.includes('elastic')) {
+    paths = `
+      <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
     `;
   } else if (key.includes('ts') || key.includes('typescript')) {
     paths = `

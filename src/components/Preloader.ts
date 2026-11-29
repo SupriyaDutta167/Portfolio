@@ -12,10 +12,10 @@ const BOOT_MESSAGES: Record<Locale, [string, string, string]> = {
     'Compiling GLSL hologram shaders…',
     'Ready for interaction',
   ],
-  de: [
-    'WebGL-Kontext wird initialisiert…',
-    'GLSL-Hologramm-Shader werden kompiliert…',
-    'Bereit für Interaktion',
+  hi: [
+    'WebGL संदर्भ प्रारंभ हो रहा है…',
+    'GLSL होलोग्राम शेडर संकलित हो रहे हैं…',
+    'इंटरैक्शन के लिए तैयार',
   ],
 };
 
