@@ -32,7 +32,9 @@ export type UiIconName =
   | 'filter'
   | 'reset'
   | 'chevron-left'
-  | 'chevron-right';
+  | 'chevron-right'
+  | 'sun'
+  | 'moon';
 
 export type HologramBadgeVariant = 'webgl' | 'audio' | 'node' | 'shader' | 'motion';
 export type ArtworkVariant = 'thumb' | GalleryFrameVariant;
@@ -240,6 +242,8 @@ export function createUiIconSvg(name: UiIconName, className = 'ui-icon'): string
     reset: `<path d="M4 12a8 8 0 102.3-5.6L4 8.7M4 4v4.7h4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />`,
     'chevron-left': `<path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`,
     'chevron-right': `<path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`,
+    sun: `<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" /><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />`,
+    moon: `<path d="M20 14.5A8 8 0 019.5 4a7.5 7.5 0 1010.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />`,
   };
 
   return `

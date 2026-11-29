@@ -6,15 +6,34 @@ import {
 } from '../data/portfolioData.ts';
 import { createBrandMarkSvg, createUiIconSvg } from './artwork.ts';
 
+export type ThemeMode = 'light' | 'dark';
+
 export interface HeaderOptions {
   locale?: Locale;
+  theme?: ThemeMode;
   soundEnabled?: boolean;
   activeSection?: NavSectionId;
   onLocaleChange?: (locale: Locale) => void;
+  onToggleTheme?: () => ThemeMode | void;
   onToggleSound?: () => boolean | void;
   onHoverSound?: () => void;
   onNavigate?: (sectionId: NavSectionId, href: string) => void;
 }
+
+const THEME_LABELS: Record<Locale, { light: string; dark: string; ariaToDark: string; ariaToLight: string }> = {
+  en: {
+    light: 'Light',
+    dark: 'Dark',
+    ariaToDark: 'Switch to dark theme',
+    ariaToLight: 'Switch to light theme',
+  },
+  hi: {
+    light: 'लाइट',
+    dark: 'डार्क',
+    ariaToDark: 'डार्क थीम चालू करें',
+    ariaToLight: 'लाइट थीम चालू करें',
+  },
+};
 
 const SOUND_LABELS: Record<Locale, { on: string; off: string; ariaOn: string; ariaOff: string }> = {
   en: {
@@ -38,12 +57,14 @@ export class Header {
   private readonly navLinkEls = new Map<NavSectionId, HTMLAnchorElement>();
   private readonly mobileLinkEls = new Map<NavSectionId, HTMLAnchorElement>();
   private readonly langBtns = new Map<Locale, HTMLButtonElement>();
+  private readonly themeBtns: HTMLButtonElement[] = [];
   private readonly soundBtns: HTMLButtonElement[] = [];
   private readonly mobileToggleBtn: HTMLButtonElement;
   private readonly drawerCloseBtn: HTMLButtonElement;
   private readonly brandRoleEl: HTMLSpanElement;
 
   private locale: Locale;
+  private theme: ThemeMode;
   private soundEnabled: boolean;
   private activeSection: NavSectionId;
   private drawerOpen = false;
@@ -56,6 +77,7 @@ export class Header {
   constructor(container: HTMLElement, options: HeaderOptions = {}) {
     this.options = options;
     this.locale = options.locale ?? 'en';
+    this.theme = options.theme ?? 'light';
     this.soundEnabled = options.soundEnabled ?? false;
     this.activeSection = options.activeSection ?? 'home';
 
@@ -112,10 +134,11 @@ export class Header {
     }
     nav.appendChild(navList);
 
-    // Controls: Language switcher, Sound toggle, Mobile Menu button
+    // Controls: Theme toggle, Language switcher, Sound toggle, Mobile Menu button
     const controls = document.createElement('div');
     controls.className = 'header-controls';
 
+    const desktopThemeBtn = this.createThemeButton();
     const langSwitch = this.createLangSwitcher();
     const desktopSoundBtn = this.createSoundButton();
 
@@ -128,7 +151,7 @@ export class Header {
     this.mobileToggleBtn.innerHTML = createUiIconSvg('menu');
     this.mobileToggleBtn.addEventListener('click', () => this.openDrawer());
 
-    controls.append(langSwitch, desktopSoundBtn, this.mobileToggleBtn);
+    controls.append(desktopThemeBtn, langSwitch, desktopSoundBtn, this.mobileToggleBtn);
     inner.append(brandLink, nav, controls);
     this.headerEl.appendChild(inner);
 
@@ -182,8 +205,9 @@ export class Header {
 
     const drawerFooter = document.createElement('div');
     drawerFooter.className = 'mobile-drawer__footer';
+    const drawerThemeBtn = this.createThemeButton();
     const drawerSoundBtn = this.createSoundButton();
-    drawerFooter.append(drawerSoundBtn);
+    drawerFooter.append(drawerThemeBtn, drawerSoundBtn);
 
     this.drawerPanelEl.append(drawerTop, mobileNav, drawerFooter);
     this.drawerEl.appendChild(this.drawerPanelEl);
@@ -191,6 +215,7 @@ export class Header {
     container.append(this.headerEl, this.drawerEl);
 
     this.syncActiveNav();
+    this.syncThemeButtons();
     this.syncSoundButtons();
     this.syncLanguageButtons();
 
@@ -226,6 +251,24 @@ export class Header {
     return wrap;
   }
 
+  private createThemeButton(): HTMLButtonElement {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'icon-btn theme-toggle';
+    btn.addEventListener('click', () => {
+      const result = this.options.onToggleTheme?.();
+      const next: ThemeMode =
+        result === 'light' || result === 'dark'
+          ? result
+          : this.theme === 'dark'
+            ? 'light'
+            : 'dark';
+      this.setTheme(next);
+    });
+    this.themeBtns.push(btn);
+    return btn;
+  }
+
   private createSoundButton(): HTMLButtonElement {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -259,7 +302,13 @@ export class Header {
       }
     }
     this.syncLanguageButtons();
+    this.syncThemeButtons();
     this.syncSoundButtons();
+  }
+
+  public setTheme(theme: ThemeMode): void {
+    this.theme = theme;
+    this.syncThemeButtons();
   }
 
   public setSoundEnabled(enabled: boolean): void {
@@ -288,6 +337,20 @@ export class Header {
     this.langBtns.forEach((btn, code) => {
       btn.setAttribute('aria-pressed', String(this.locale === code));
     });
+  }
+
+  private syncThemeButtons(): void {
+    const copy = THEME_LABELS[this.locale];
+    const isDark = this.theme === 'dark';
+    const icon = createUiIconSvg(isDark ? 'sun' : 'moon');
+    const label = isDark ? copy.light : copy.dark;
+    const aria = isDark ? copy.ariaToLight : copy.ariaToDark;
+
+    for (const btn of this.themeBtns) {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', aria);
+      btn.innerHTML = `${icon}<span class="theme-toggle__label">${label}</span>`;
+    }
   }
 
   private syncSoundButtons(): void {

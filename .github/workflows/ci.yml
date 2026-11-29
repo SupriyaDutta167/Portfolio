@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Verify CSS design-token compliance
+        run: |
+          python3 - <<'EOF'
+          import re
+          import sys
+
+          css = open("src/styles/components.css", encoding="utf-8").read()
+          hexes = re.findall(r"#[0-9a-fA-F]{3,8}\b", css)
+          radii = re.findall(r"border-radius:\s*([^;]+);", css)
+          allowed_radii = {"var(--radius-sm)", "var(--radius-full)", "var(--radius-lg)"}
+          bad_radii = [r for r in radii if r not in allowed_radii]
+
+          if hexes or bad_radii:
+              print(f"Design-token violation: raw_hex={hexes}, bad_radii={bad_radii}")
+              sys.exit(1)
+          print("CSS design-token audit passed (0 raw hexes, 0 disallowed radii).")
+          EOF
+
+      - name: Build production bundle
+        env:
+          GITHUB_ACTIONS: "true"
+          VITE_BASE_PATH: /Portfolio/
+        run: npm run build
+
+  integration-tests:
+    name: integration-tests
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Client-side Vite + TypeScript + Three.js application: no external DB/Redis services required.
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run integration test suite
+        run: npm test

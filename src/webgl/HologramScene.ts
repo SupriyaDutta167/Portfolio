@@ -56,38 +56,38 @@ interface SectionPreset {
 
 const SECTION_PRESETS: Record<PortfolioSection, SectionPreset> = {
   hero: {
-    rigOffset: new THREE.Vector3(1.15, -0.32, 0),
-    rigRotation: new THREE.Euler(0.08, -0.34, 0.0),
-    rigScale: 1.0,
-    cameraOffset: new THREE.Vector3(0.0, 0.85, 6.25),
-    lookAtOffset: new THREE.Vector3(0.45, 0.12, 0),
+    rigOffset: new THREE.Vector3(1.52, -0.14, 0.15),
+    rigRotation: new THREE.Euler(0.06, -0.26, 0.0),
+    rigScale: 1.08,
+    cameraOffset: new THREE.Vector3(0.0, 0.72, 5.75),
+    lookAtOffset: new THREE.Vector3(0.55, 0.22, 0),
     ringSpread: 1.0,
     accentBias: 0.0,
   },
   about: {
-    rigOffset: new THREE.Vector3(-1.05, -0.15, 0.15),
-    rigRotation: new THREE.Euler(0.12, 0.42, -0.02),
-    rigScale: 1.04,
-    cameraOffset: new THREE.Vector3(-0.3, 0.95, 5.95),
+    rigOffset: new THREE.Vector3(-1.15, -0.1, 0.15),
+    rigRotation: new THREE.Euler(0.1, 0.34, -0.02),
+    rigScale: 1.02,
+    cameraOffset: new THREE.Vector3(-0.3, 0.85, 5.95),
     lookAtOffset: new THREE.Vector3(-0.35, 0.18, 0),
     ringSpread: 1.12,
     accentBias: 0.35,
   },
   projects: {
-    rigOffset: new THREE.Vector3(0.9, -0.05, -0.15),
-    rigRotation: new THREE.Euler(0.04, -0.52, 0.02),
-    rigScale: 0.95,
-    cameraOffset: new THREE.Vector3(0.35, 1.05, 6.4),
+    rigOffset: new THREE.Vector3(1.1, -0.05, -0.15),
+    rigRotation: new THREE.Euler(0.04, -0.42, 0.02),
+    rigScale: 0.94,
+    cameraOffset: new THREE.Vector3(0.35, 0.95, 6.4),
     lookAtOffset: new THREE.Vector3(0.25, 0.15, 0),
     ringSpread: 1.2,
     accentBias: 0.65,
   },
   contact: {
-    rigOffset: new THREE.Vector3(0.0, -0.2, 0.15),
-    rigRotation: new THREE.Euler(0.08, 0.14, 0.0),
+    rigOffset: new THREE.Vector3(0.0, -0.18, 0.15),
+    rigRotation: new THREE.Euler(0.06, 0.1, 0.0),
     rigScale: 1.02,
-    cameraOffset: new THREE.Vector3(0.0, 0.88, 6.0),
-    lookAtOffset: new THREE.Vector3(0.0, 0.18, 0),
+    cameraOffset: new THREE.Vector3(0.0, 0.82, 6.0),
+    lookAtOffset: new THREE.Vector3(0.0, 0.2, 0),
     ringSpread: 0.96,
     accentBias: 0.9,
   },
@@ -126,6 +126,8 @@ export class HologramScene {
   private satellites: SatelliteNode[] = [];
   private hitProxy: THREE.Mesh | null = null;
   private pointerLight: THREE.PointLight | null = null;
+  private hemiLight: THREE.HemisphereLight | null = null;
+  private keyLight: THREE.DirectionalLight | null = null;
 
   private leftScreenCtx: CanvasRenderingContext2D | null = null;
   private leftScreenTex: THREE.CanvasTexture | null = null;
@@ -323,11 +325,13 @@ export class HologramScene {
   private setupLighting(): void {
     if (!this.scene) return;
 
-    const hemi = new THREE.HemisphereLight(0xf5efe6, 0x263e82, 1.35);
+    const hemi = new THREE.HemisphereLight(0xf5efe6, 0x263e82, 1.45);
+    this.hemiLight = hemi;
     this.scene.add(hemi);
 
-    const warmKey = new THREE.DirectionalLight(0xfff1dc, 2.1);
-    warmKey.position.set(4.0, 6.0, 5.0);
+    const warmKey = new THREE.DirectionalLight(0xfff1dc, 2.25);
+    warmKey.position.set(3.5, 5.5, 5.5);
+    this.keyLight = warmKey;
     this.scene.add(warmKey);
 
     const orangeFill = new THREE.PointLight(0xff8400, 3.2, 14, 1.6);
@@ -463,33 +467,33 @@ export class HologramScene {
     this.disposables.push(deskTopGeo, deskTopMat, deskBaseGeo, deskBaseMat);
 
     const deskTop = new THREE.Mesh(deskTopGeo, deskTopMat);
-    deskTop.position.set(0, -0.35, 0.1);
+    deskTop.position.set(0, -0.42, 0.24);
     studio.add(deskTop);
 
     const deskBase = new THREE.Mesh(deskBaseGeo, deskBaseMat);
-    deskBase.position.set(0, -0.49, 0.1);
+    deskBase.position.set(0, -0.56, 0.24);
     studio.add(deskBase);
 
     // Colorful Desk Mat
-    const matGeo = new THREE.BoxGeometry(1.55, 0.02, 0.72);
+    const matGeo = new THREE.BoxGeometry(1.45, 0.02, 0.62);
     const matMat = new THREE.MeshStandardMaterial({
       color: 0x364e7c,
       roughness: 0.75,
     });
     this.disposables.push(matGeo, matMat);
     const deskMat = new THREE.Mesh(matGeo, matMat);
-    deskMat.position.set(0, -0.27, 0.34);
+    deskMat.position.set(0, -0.34, 0.34);
     studio.add(deskMat);
 
-    // Mechanical Keyboard with colorful keys
-    const kbGeo = new THREE.BoxGeometry(0.84, 0.04, 0.3);
+    // Mechanical Keyboard with colorful keys (in front of character)
+    const kbGeo = new THREE.BoxGeometry(0.84, 0.04, 0.28);
     const kbMat = new THREE.MeshStandardMaterial({
       color: 0x2d2a24,
       roughness: 0.4,
     });
     this.disposables.push(kbGeo, kbMat);
     const keyboard = new THREE.Mesh(kbGeo, kbMat);
-    keyboard.position.set(0, -0.24, 0.36);
+    keyboard.position.set(0, -0.31, 0.28);
     studio.add(keyboard);
 
     const keyColors = [0xff8400, 0xfec600, 0x34bfff, 0x22904b, 0xff5350];
@@ -499,28 +503,28 @@ export class HologramScene {
       const kMat = new THREE.MeshStandardMaterial({
         color: keyColors[k],
         emissive: keyColors[k],
-        emissiveIntensity: 0.35,
+        emissiveIntensity: 0.42,
       });
       this.disposables.push(kMat);
       const keyMesh = new THREE.Mesh(keyGeo, kMat);
-      keyMesh.position.set(-0.28 + k * 0.14, -0.21, 0.36);
+      keyMesh.position.set(-0.28 + k * 0.14, -0.28, 0.28);
       studio.add(keyMesh);
     }
 
-    // 2. Dual Glowing Monitors with Live CanvasTextures
-    const monitorFrameGeo = new THREE.BoxGeometry(1.22, 0.78, 0.06);
+    // 2. Dual Glowing Monitors Flanking Left & Right (angled cleanly so person is completely visible!)
+    const monitorFrameGeo = new THREE.BoxGeometry(1.06, 0.68, 0.06);
     const monitorFrameMat = new THREE.MeshStandardMaterial({
       color: 0x2d2a24,
       roughness: 0.35,
       metalness: 0.3,
     });
-    const standGeo = new THREE.CylinderGeometry(0.05, 0.07, 0.34, 16);
+    const standGeo = new THREE.CylinderGeometry(0.045, 0.065, 0.3, 16);
     const standMat = new THREE.MeshStandardMaterial({
       color: 0xdfd2bf,
       roughness: 0.4,
       metalness: 0.25,
     });
-    const screenPlaneGeo = new THREE.PlaneGeometry(1.12, 0.68);
+    const screenPlaneGeo = new THREE.PlaneGeometry(0.96, 0.58);
     this.disposables.push(monitorFrameGeo, monitorFrameMat, standGeo, standMat, screenPlaneGeo);
 
     const leftCanvas = this.createMonitorTexture('metrics');
@@ -535,45 +539,45 @@ export class HologramScene {
     this.disposables.push(leftScreenMat, rightScreenMat);
 
     const leftMonitor = new THREE.Group();
-    leftMonitor.position.set(-0.68, 0.26, -0.34);
-    leftMonitor.rotation.y = 0.32;
+    leftMonitor.position.set(-1.18, 0.1, 0.08);
+    leftMonitor.rotation.y = 0.52;
     const lmFrame = new THREE.Mesh(monitorFrameGeo, monitorFrameMat);
     const lmScreen = new THREE.Mesh(screenPlaneGeo, leftScreenMat);
     lmScreen.position.z = 0.032;
     const lmStand = new THREE.Mesh(standGeo, standMat);
-    lmStand.position.set(0, -0.46, -0.02);
+    lmStand.position.set(0, -0.4, -0.02);
     leftMonitor.add(lmFrame, lmScreen, lmStand);
     studio.add(leftMonitor);
 
     const rightMonitor = new THREE.Group();
-    rightMonitor.position.set(0.68, 0.26, -0.34);
-    rightMonitor.rotation.y = -0.32;
+    rightMonitor.position.set(1.18, 0.1, 0.08);
+    rightMonitor.rotation.y = -0.52;
     const rmFrame = new THREE.Mesh(monitorFrameGeo, monitorFrameMat);
     const rmScreen = new THREE.Mesh(screenPlaneGeo, rightScreenMat);
     rmScreen.position.z = 0.032;
     const rmStand = new THREE.Mesh(standGeo, standMat);
-    rmStand.position.set(0, -0.46, -0.02);
+    rmStand.position.set(0, -0.4, -0.02);
     rightMonitor.add(rmFrame, rmScreen, rmStand);
     studio.add(rightMonitor);
 
     // 3. Colorful Desk Props: Orange Mug + Steam, Coral Potted Succulent
-    const mugGeo = new THREE.CylinderGeometry(0.095, 0.085, 0.17, 20);
+    const mugGeo = new THREE.CylinderGeometry(0.09, 0.08, 0.16, 20);
     const mugMat = new THREE.MeshStandardMaterial({
       color: 0xff8400,
       roughness: 0.3,
     });
-    const coffeeGeo = new THREE.CircleGeometry(0.082, 16);
+    const coffeeGeo = new THREE.CircleGeometry(0.078, 16);
     const coffeeMat = new THREE.MeshStandardMaterial({ color: 0x2d2a24, roughness: 0.2 });
     this.disposables.push(mugGeo, mugMat, coffeeGeo, coffeeMat);
 
     const mug = new THREE.Mesh(mugGeo, mugMat);
-    mug.position.set(1.12, -0.19, 0.45);
+    mug.position.set(0.95, -0.26, 0.78);
     const coffeeTop = new THREE.Mesh(coffeeGeo, coffeeMat);
     coffeeTop.rotation.x = -Math.PI / 2;
-    coffeeTop.position.set(1.12, -0.102, 0.45);
+    coffeeTop.position.set(0.95, -0.178, 0.78);
     studio.add(mug, coffeeTop);
 
-    const puffGeo = new THREE.SphereGeometry(0.032, 10, 10);
+    const puffGeo = new THREE.SphereGeometry(0.03, 10, 10);
     const puffMat = new THREE.MeshBasicMaterial({
       color: 0xf5efe6,
       transparent: true,
@@ -582,49 +586,49 @@ export class HologramScene {
     this.disposables.push(puffGeo, puffMat);
     for (let s = 0; s < 3; s++) {
       const puff = new THREE.Mesh(puffGeo, puffMat);
-      puff.position.set(1.12, -0.02 + s * 0.08, 0.45);
+      puff.position.set(0.95, -0.08 + s * 0.08, 0.78);
       studio.add(puff);
       this.steamPuffs.push(puff);
     }
 
     // Coral planter + emerald succulent leaves
-    const potGeo = new THREE.CylinderGeometry(0.13, 0.095, 0.18, 18);
+    const potGeo = new THREE.CylinderGeometry(0.12, 0.09, 0.17, 18);
     const potMat = new THREE.MeshStandardMaterial({ color: 0xff5350, roughness: 0.45 });
-    const leafGeo = new THREE.ConeGeometry(0.065, 0.22, 8);
+    const leafGeo = new THREE.ConeGeometry(0.06, 0.2, 8);
     const leafMat = new THREE.MeshStandardMaterial({ color: 0x22904b, roughness: 0.4 });
     this.disposables.push(potGeo, potMat, leafGeo, leafMat);
 
     const plantGroup = new THREE.Group();
-    plantGroup.position.set(-1.18, -0.19, 0.42);
+    plantGroup.position.set(-0.98, -0.26, 0.78);
     plantGroup.add(new THREE.Mesh(potGeo, potMat));
     for (let l = 0; l < 6; l++) {
       const leaf = new THREE.Mesh(leafGeo, leafMat);
       const ang = (l / 6) * Math.PI * 2;
-      leaf.position.set(Math.cos(ang) * 0.055, 0.14, Math.sin(ang) * 0.055);
+      leaf.position.set(Math.cos(ang) * 0.05, 0.13, Math.sin(ang) * 0.05);
       leaf.rotation.z = -Math.cos(ang) * 0.45;
       leaf.rotation.x = Math.sin(ang) * 0.45;
       plantGroup.add(leaf);
     }
     studio.add(plantGroup);
 
-    // 4. Stylized 3D Developer Person (Cursor-tracking head & eyes + hoodie + headphones)
+    // 4. Stylized 3D Developer Person (Sitting behind desk, FACING +Z toward viewer!)
     const character = new THREE.Group();
-    character.position.set(0, -0.02, 0.88);
+    character.position.set(0, 0.02, -0.34);
     studio.add(character);
 
-    // Chair backrest behind the person
-    const chairGeo = new THREE.BoxGeometry(0.76, 0.92, 0.1);
+    // Chair backrest cleanly BEHIND the character (-Z) so it never blocks their face/chest
+    const chairGeo = new THREE.BoxGeometry(0.76, 0.82, 0.09);
     const chairMat = new THREE.MeshStandardMaterial({
       color: 0x2b4169,
       roughness: 0.55,
     });
     this.disposables.push(chairGeo, chairMat);
     const chairBack = new THREE.Mesh(chairGeo, chairMat);
-    chairBack.position.set(0, 0.22, 0.34);
-    chairBack.rotation.x = -0.1;
+    chairBack.position.set(0, 0.18, -0.34);
+    chairBack.rotation.x = 0.08;
     character.add(chairBack);
 
-    // Torso (cobalt hoodie + orange color-block chest trim)
+    // Torso (cobalt hoodie + orange collar + sunny gold chest accent facing +Z)
     const torsoGroup = new THREE.Group();
     this.torsoGroup = torsoGroup;
     character.add(torsoGroup);
@@ -632,39 +636,39 @@ export class HologramScene {
     const hoodieGeo = new THREE.CapsuleGeometry(0.32, 0.36, 12, 24);
     const hoodieMat = new THREE.MeshStandardMaterial({
       color: 0x176cfe,
-      roughness: 0.55,
+      roughness: 0.5,
     });
     const trimGeo = new THREE.TorusGeometry(0.23, 0.065, 12, 24);
     const trimMat = new THREE.MeshStandardMaterial({
       color: 0xff8400,
-      roughness: 0.45,
+      roughness: 0.42,
     });
-    const stripeGeo = new THREE.BoxGeometry(0.42, 0.16, 0.38);
+    const stripeGeo = new THREE.BoxGeometry(0.42, 0.16, 0.14);
     const stripeMat = new THREE.MeshStandardMaterial({
       color: 0xfec600,
-      roughness: 0.45,
+      roughness: 0.42,
     });
     this.disposables.push(hoodieGeo, hoodieMat, trimGeo, trimMat, stripeGeo, stripeMat);
 
     const torsoMesh = new THREE.Mesh(hoodieGeo, hoodieMat);
     torsoMesh.position.set(0, 0.14, 0);
-    torsoMesh.scale.set(1.12, 1.0, 0.78);
+    torsoMesh.scale.set(1.14, 1.0, 0.8);
     torsoGroup.add(torsoMesh);
 
     const chestStripe = new THREE.Mesh(stripeGeo, stripeMat);
-    chestStripe.position.set(0, 0.06, -0.04);
+    chestStripe.position.set(0, 0.05, 0.2);
     torsoGroup.add(chestStripe);
 
     const hoodCollar = new THREE.Mesh(trimGeo, trimMat);
-    hoodCollar.rotation.x = Math.PI / 2 - 0.15;
-    hoodCollar.position.set(0, 0.42, 0.02);
+    hoodCollar.rotation.x = Math.PI / 2 + 0.12;
+    hoodCollar.position.set(0, 0.43, -0.02);
     torsoGroup.add(hoodCollar);
 
-    // Neck & Head Group (tracks pointer smoothly)
+    // Neck & Head Group (tracks pointer smoothly, facing +Z)
     const neckGeo = new THREE.CylinderGeometry(0.11, 0.12, 0.16, 16);
     const skinMat = new THREE.MeshStandardMaterial({
       color: 0xf3c6aa,
-      roughness: 0.48,
+      roughness: 0.45,
     });
     this.disposables.push(neckGeo, skinMat);
     const neck = new THREE.Mesh(neckGeo, skinMat);
@@ -672,25 +676,24 @@ export class HologramScene {
     torsoGroup.add(neck);
 
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 0.76, 0);
+    headGroup.position.set(0, 0.77, 0);
     this.headGroup = headGroup;
     torsoGroup.add(headGroup);
 
-    // Head sphere
-    const headGeo = new THREE.SphereGeometry(0.3, 28, 24);
+    const headGeo = new THREE.SphereGeometry(0.31, 28, 24);
     this.disposables.push(headGeo);
     const headMesh = new THREE.Mesh(headGeo, skinMat);
     headMesh.scale.set(0.96, 1.04, 0.96);
     headGroup.add(headMesh);
 
-    // Stylized dark hair + top bun
+    // Stylized dark hair + top bun (hair sits on top & back -Z)
     const hairMat = new THREE.MeshStandardMaterial({
       color: 0x2d2a24,
-      roughness: 0.6,
+      roughness: 0.55,
     });
-    const hairCapGeo = new THREE.SphereGeometry(0.315, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56);
-    const bunGeo = new THREE.SphereGeometry(0.135, 18, 16);
-    const hairBandGeo = new THREE.TorusGeometry(0.11, 0.024, 10, 20);
+    const hairCapGeo = new THREE.SphereGeometry(0.325, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56);
+    const bunGeo = new THREE.SphereGeometry(0.14, 18, 16);
+    const hairBandGeo = new THREE.TorusGeometry(0.115, 0.024, 10, 20);
     const hairBandMat = new THREE.MeshStandardMaterial({
       color: 0xff5350,
       emissive: 0xff5350,
@@ -699,41 +702,48 @@ export class HologramScene {
     this.disposables.push(hairMat, hairCapGeo, bunGeo, hairBandGeo, hairBandMat);
 
     const hairCap = new THREE.Mesh(hairCapGeo, hairMat);
-    hairCap.rotation.x = 0.22;
-    hairCap.position.set(0, 0.03, 0.02);
+    hairCap.rotation.x = -0.28;
+    hairCap.position.set(0, 0.04, -0.02);
     headGroup.add(hairCap);
 
     const hairBun = new THREE.Mesh(bunGeo, hairMat);
-    hairBun.position.set(0, 0.34, 0.14);
+    hairBun.position.set(0, 0.35, -0.14);
     headGroup.add(hairBun);
 
     const hairBand = new THREE.Mesh(hairBandGeo, hairBandMat);
-    hairBand.position.set(0, 0.28, 0.11);
-    hairBand.rotation.x = Math.PI / 2 - 0.35;
+    hairBand.position.set(0, 0.28, -0.11);
+    hairBand.rotation.x = Math.PI / 2 + 0.35;
     headGroup.add(hairBand);
 
-    // Expressive eyes & tracking pupils (facing toward screen + viewer)
+    // Expressive eyes, gold glasses, cheeks & smile facing +Z (toward user!)
     const scleraGeo = new THREE.SphereGeometry(0.056, 16, 14);
     const scleraMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const pupilGeo = new THREE.SphereGeometry(0.03, 14, 12);
     const pupilMat = new THREE.MeshBasicMaterial({ color: 0x141614 });
-    const glassesRingGeo = new THREE.TorusGeometry(0.072, 0.011, 10, 24);
+    const glassesRingGeo = new THREE.TorusGeometry(0.074, 0.011, 10, 24);
     const glassesMat = new THREE.MeshStandardMaterial({
       color: 0xfec600,
       metalness: 0.45,
       roughness: 0.25,
     });
-    this.disposables.push(scleraGeo, scleraMat, pupilGeo, pupilMat, glassesRingGeo, glassesMat);
+    const cheekGeo = new THREE.SphereGeometry(0.038, 12, 10);
+    const cheekMat = new THREE.MeshBasicMaterial({ color: 0xff8a7a, transparent: true, opacity: 0.5 });
+    const smileGeo = new THREE.TorusGeometry(0.055, 0.011, 10, 20, Math.PI * 0.78);
+    const smileMat = new THREE.MeshBasicMaterial({ color: 0x7c3e2b });
+    this.disposables.push(
+      scleraGeo, scleraMat, pupilGeo, pupilMat, glassesRingGeo, glassesMat,
+      cheekGeo, cheekMat, smileGeo, smileMat,
+    );
 
     const buildEye = (xOffset: number): THREE.Mesh => {
       const eyeSocket = new THREE.Group();
-      eyeSocket.position.set(xOffset, 0.02, -0.265);
+      eyeSocket.position.set(xOffset, 0.02, 0.27);
       const sclera = new THREE.Mesh(scleraGeo, scleraMat);
       sclera.scale.set(1, 1.05, 0.65);
       const pupil = new THREE.Mesh(pupilGeo, pupilMat);
-      pupil.position.set(0, 0, -0.026);
+      pupil.position.set(0, 0, 0.026);
       const frame = new THREE.Mesh(glassesRingGeo, glassesMat);
-      frame.position.set(0, 0, -0.035);
+      frame.position.set(0, 0, 0.036);
       eyeSocket.add(sclera, pupil, frame);
       headGroup.add(eyeSocket);
       return pupil;
@@ -742,12 +752,22 @@ export class HologramScene {
     this.leftPupil = buildEye(-0.105);
     this.rightPupil = buildEye(0.105);
 
-    // Glasses bridge
     const bridgeGeo = new THREE.BoxGeometry(0.08, 0.014, 0.014);
     this.disposables.push(bridgeGeo);
     const bridge = new THREE.Mesh(bridgeGeo, glassesMat);
-    bridge.position.set(0, 0.025, -0.3);
+    bridge.position.set(0, 0.025, 0.305);
     headGroup.add(bridge);
+
+    const leftCheek = new THREE.Mesh(cheekGeo, cheekMat);
+    leftCheek.scale.set(1.2, 0.7, 0.5);
+    leftCheek.position.set(-0.16, -0.06, 0.25);
+    const rightCheek = new THREE.Mesh(cheekGeo, cheekMat);
+    rightCheek.scale.set(1.2, 0.7, 0.5);
+    rightCheek.position.set(0.16, -0.06, 0.25);
+    const smile = new THREE.Mesh(smileGeo, smileMat);
+    smile.rotation.z = Math.PI + Math.PI * 0.11;
+    smile.position.set(0, -0.095, 0.285);
+    headGroup.add(leftCheek, rightCheek, smile);
 
     // Wireless Studio Headphones with glowing cyan earcups
     const bandGeo = new THREE.TorusGeometry(0.325, 0.028, 12, 32, Math.PI);
@@ -787,13 +807,13 @@ export class HologramScene {
 
     const buildArm = (side: -1 | 1): THREE.Group => {
       const armGroup = new THREE.Group();
-      armGroup.position.set(side * 0.35, 0.24, -0.05);
+      armGroup.position.set(side * 0.35, 0.22, 0.05);
       const sleeve = new THREE.Mesh(armGeo, hoodieMat);
-      sleeve.rotation.x = Math.PI / 2 - 0.35;
-      sleeve.rotation.z = side * 0.22;
-      sleeve.position.set(-side * 0.06, -0.08, -0.18);
+      sleeve.rotation.x = Math.PI / 2 - 0.38;
+      sleeve.rotation.z = -side * 0.2;
+      sleeve.position.set(-side * 0.05, -0.08, 0.18);
       const hand = new THREE.Mesh(handGeo, skinMat);
-      hand.position.set(-side * 0.12, -0.17, -0.38);
+      hand.position.set(-side * 0.11, -0.18, 0.38);
       armGroup.add(sleeve, hand);
       torsoGroup.add(armGroup);
       return armGroup;
@@ -1054,6 +1074,18 @@ export class HologramScene {
     this.setHovered(isHit);
   }
 
+  public setTheme(theme: 'light' | 'dark'): void {
+    if (this.hemiLight) {
+      this.hemiLight.intensity = theme === 'dark' ? 1.15 : 1.45;
+    }
+    if (this.keyLight) {
+      this.keyLight.intensity = theme === 'dark' ? 1.75 : 2.25;
+    }
+    if (this.pointerLight) {
+      this.pointerLight.intensity = theme === 'dark' ? 3.2 : 2.2;
+    }
+  }
+
   public setPointer(x: number, y: number): void {
     this.targetPointer.set(clamp(x, -1, 1), clamp(y, -1, 1));
   }
@@ -1221,19 +1253,18 @@ export class HologramScene {
       this.rigGroup.scale.setScalar(this.currentRigScale);
     }
 
-    // Stylized 3D Person Head, Eye & Breathing Tracking (follows cursor!)
+    // Stylized 3D Person Head, Eye & Breathing Tracking (facing +Z, follows cursor!)
     if (this.headGroup) {
-      // Head turns toward the user's pointer smoothly
-      const headYaw = Math.PI + this.currentPointer.x * (this.reducedMotion ? 0.12 : 0.55);
+      const headYaw = this.currentPointer.x * (this.reducedMotion ? 0.12 : 0.55);
       const headPitch = -this.currentPointer.y * (this.reducedMotion ? 0.08 : 0.32);
-      const headRoll = -this.currentPointer.x * 0.1;
+      const headRoll = -this.currentPointer.x * 0.09;
       this.headGroup.rotation.y = lerp(this.headGroup.rotation.y, headYaw, smoothFactor);
       this.headGroup.rotation.x = lerp(this.headGroup.rotation.x, headPitch, smoothFactor);
       this.headGroup.rotation.z = lerp(this.headGroup.rotation.z, headRoll, smoothFactor);
     }
 
     if (this.leftPupil && this.rightPupil) {
-      const eyeOffsetX = -this.currentPointer.x * 0.014;
+      const eyeOffsetX = this.currentPointer.x * 0.014;
       const eyeOffsetY = this.currentPointer.y * 0.012;
       this.leftPupil.position.x = eyeOffsetX;
       this.leftPupil.position.y = eyeOffsetY;
@@ -1260,12 +1291,12 @@ export class HologramScene {
       this.rightArmGroup.rotation.x = tapR;
     }
 
-    // Rising coffee steam puffs
+    // Rising coffee steam puffs above mug at (0.95, -0.18, 0.78)
     for (let s = 0; s < this.steamPuffs.length; s++) {
       const puff = this.steamPuffs[s];
       const cycle = ((this.elapsedTime * 0.55 + s * 0.33) % 1);
-      puff.position.y = -0.05 + cycle * 0.28;
-      puff.position.x = 1.12 + Math.sin(cycle * Math.PI * 2 + s) * 0.02;
+      puff.position.y = -0.08 + cycle * 0.28;
+      puff.position.x = 0.95 + Math.sin(cycle * Math.PI * 2 + s) * 0.02;
       puff.scale.setScalar(0.6 + Math.sin(cycle * Math.PI) * 0.6);
     }
 

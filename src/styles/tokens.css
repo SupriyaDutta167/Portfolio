@@ -29,6 +29,12 @@
   --color-beige-warm: #E9DED0;
   --color-beige-deep: #DFD1BC;
   --color-ink-forest: #191C19;
+  --color-dark-canvas: #0D1322;
+  --color-dark-surface: #151E34;
+  --color-dark-elevated: #1D2A47;
+  --color-dark-card: #19243E;
+  --color-dark-text-muted: #C6D2F2;
+  --color-dark-text-subtle: #94A3B8;
 
   /* ==========================================================================
      Semantic Color Mappings
@@ -116,6 +122,39 @@
   --duration-reveal: 0.3s ease-in-out;
   --duration-transform: 0.5s cubic-bezier(0.6, 0, 0.25, 1);
   --animation-scroll-dot: 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite alternate scrollIconDot;
+}
+
+/* ============================================================================
+   Dark Theme Token Overrides ([data-theme="dark"])
+   ============================================================================ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg-primary: var(--color-dark-canvas);
+  --color-bg-secondary: var(--color-dark-surface);
+  --color-bg-tertiary: var(--color-dark-elevated);
+  --color-bg-hero: var(--color-dark-canvas);
+  --color-bg-elevated-dark: var(--color-dark-surface);
+
+  --color-surface-primary: var(--color-dark-surface);
+  --color-surface-secondary: var(--color-dark-elevated);
+  --color-surface-light: var(--color-dark-card);
+  --color-surface-tinted: var(--color-dark-elevated);
+
+  --color-text-primary: var(--color-background-mist);
+  --color-text-secondary: var(--color-dark-text-muted);
+  --color-text-heading: var(--color-background-mist);
+  --color-text-brand: var(--color-accent-sky);
+  --color-text-accent-royal: var(--color-accent-sky);
+  --color-text-body-cool: var(--color-dark-text-muted);
+  --color-text-subtle: var(--color-dark-text-subtle);
+  --color-text-caption: var(--color-dark-text-subtle);
+  --color-text-on-dark: var(--color-background-mist);
+  --color-text-on-dark-muted: var(--color-dark-text-muted);
+
+  --color-border-subtle: color-mix(in srgb, var(--color-background-ice) 14%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-accent-sky) 30%, transparent);
+  --color-border-accent: color-mix(in srgb, var(--color-accent-sky) 55%, transparent);
+  --color-shadow-tint: color-mix(in srgb, var(--color-ink-forest) 55%, transparent);
 }
 
 /* ============================================================================
