@@ -113,7 +113,7 @@
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(0.0625rem) scale(0.985);
 }
 
 .btn:disabled,
@@ -222,7 +222,7 @@
 }
 
 /* ============================================================================
-   Preloader (#263E82 / #005291 Hologram Boot Screen)
+   Preloader (Navy / Hologram Bottom Boot Screen)
    ============================================================================ */
 .preloader {
   position: fixed;
@@ -1141,7 +1141,8 @@
     border-color var(--duration-base);
 }
 
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-within {
   transform: translateY(calc(var(--space-2) * -1));
   border-color: var(--color-border-accent);
   box-shadow: 0 var(--space-6) var(--space-9) var(--color-shadow-tint);
@@ -1154,11 +1155,25 @@
   width: 100%;
   padding: 0;
   cursor: pointer;
+  transition: opacity var(--duration-fast), transform var(--duration-fast);
+}
+
+.project-card__trigger:hover:not(:disabled) .project-card__title {
+  color: var(--color-text-brand);
 }
 
 .project-card__trigger:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: calc(var(--space-1) * -1);
+}
+
+.project-card__trigger:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.project-card__trigger:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
 }
 
 .project-card__media {
@@ -1290,6 +1305,11 @@
 .project-card__ext-link:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: var(--space-1);
+}
+
+.project-card__ext-link:active {
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-accent-royal);
 }
 
 .projects__empty {
@@ -1452,6 +1472,11 @@
   transform: scale(0.985);
 }
 
+.project-modal__thumb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .project-modal__thumb-btn[aria-pressed='true'] {
   border-color: var(--color-accent-primary);
   background-color: var(--color-surface-primary);
@@ -1537,7 +1562,7 @@
 }
 
 /* ============================================================================
-   Contact Section (#E9EDF6 / #F3F7FA + Full Interactive Form States)
+   Contact Section (Ice / Mist + Full Interactive Form States)
    ============================================================================ */
 .contact {
   background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
@@ -1749,7 +1774,7 @@
 }
 
 /* ============================================================================
-   Footer (#263E82 Deep Navy)
+   Footer (Deep Navy)
    ============================================================================ */
 .site-footer {
   background-color: var(--color-bg-hero);
@@ -1828,6 +1853,11 @@
   outline-offset: var(--space-1);
 }
 
+.footer__link:active {
+  background-color: color-mix(in srgb, var(--color-bg-tertiary) 24%, transparent);
+  color: var(--color-accent-secondary);
+}
+
 .footer__controls {
   display: flex;
   flex-direction: column;
@@ -1904,5 +1934,29 @@
 
   .project-modal__thumbs {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   Scroll Reveal Animations ([data-reveal])
+   ============================================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--space-6));
+  transition:
+    opacity var(--duration-reveal),
+    transform var(--duration-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }
