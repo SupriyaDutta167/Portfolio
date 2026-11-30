@@ -61,6 +61,7 @@ export class Header {
   private readonly soundBtns: HTMLButtonElement[] = [];
   private readonly mobileToggleBtn: HTMLButtonElement;
   private readonly drawerCloseBtn: HTMLButtonElement;
+  private readonly brandLink: HTMLAnchorElement;
   private readonly brandRoleEl: HTMLSpanElement;
 
   private locale: Locale;
@@ -88,11 +89,11 @@ export class Header {
     inner.className = 'container site-header__inner';
 
     // Brand link
-    const brandLink = document.createElement('a');
-    brandLink.className = 'brand-link';
-    brandLink.href = '#home';
-    brandLink.setAttribute('aria-label', `${SITE_META.shortTitle} — ${SITE_META.subtitle}`);
-    brandLink.innerHTML = createBrandMarkSvg();
+    this.brandLink = document.createElement('a');
+    this.brandLink.className = 'brand-link';
+    this.brandLink.href = '#home';
+    this.brandLink.setAttribute('aria-label', `${SITE_META.shortTitle} — ${SITE_META.subtitle[this.locale]}`);
+    this.brandLink.innerHTML = createBrandMarkSvg();
 
     const brandText = document.createElement('span');
     brandText.className = 'brand-link__text';
@@ -106,8 +107,8 @@ export class Header {
     this.brandRoleEl.textContent = SITE_META.brandRole;
 
     brandText.append(brandName, this.brandRoleEl);
-    brandLink.appendChild(brandText);
-    brandLink.addEventListener('click', (e) => {
+    this.brandLink.appendChild(brandText);
+    this.brandLink.addEventListener('click', (e) => {
       this.handleNavClick(e, 'home', '#home');
     });
 
@@ -152,7 +153,7 @@ export class Header {
     this.mobileToggleBtn.addEventListener('click', () => this.openDrawer());
 
     controls.append(desktopThemeBtn, langSwitch, desktopSoundBtn, this.mobileToggleBtn);
-    inner.append(brandLink, nav, controls);
+    inner.append(this.brandLink, nav, controls);
     this.headerEl.appendChild(inner);
 
     // Mobile Drawer
@@ -292,6 +293,7 @@ export class Header {
 
   public setLocale(locale: Locale): void {
     this.locale = locale;
+    this.brandLink.setAttribute('aria-label', `${SITE_META.shortTitle} — ${SITE_META.subtitle[locale]}`);
     for (const item of NAV_LINKS) {
       const desktopLink = this.navLinkEls.get(item.id);
       if (desktopLink) desktopLink.textContent = item.label[locale];

@@ -253,9 +253,17 @@ export function createUiIconSvg(name: UiIconName, className = 'ui-icon'): string
   `.trim();
 }
 
-export function createAmazonPrimeVideoBadgeSvg(className = 'prime-logo__svg'): string {
+export function createAmazonPrimeVideoBadgeSvg(
+  className = 'prime-logo__svg',
+  caption = 'SDE INTERNSHIP',
+  ariaLabel = 'Amazon Prime Video',
+): string {
+  const safeClassName = escapeXml(className);
+  const safeCaption = escapeXml(caption);
+  const safeAriaLabel = escapeXml(ariaLabel);
+
   return `
-    <svg class="${escapeXml(className)}" viewBox="0 0 220 56" width="220" height="56" fill="none" role="img" aria-label="Amazon Prime Video">
+    <svg class="${safeClassName}" viewBox="0 0 220 56" width="220" height="56" fill="none" role="img" aria-label="${safeAriaLabel}">
       <defs>
         <linearGradient id="pv-play-grad" x1="10" y1="10" x2="46" y2="46" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="var(--color-accent-sky)" />
@@ -269,7 +277,7 @@ export function createAmazonPrimeVideoBadgeSvg(className = 'prime-logo__svg'): s
       <path d="M55 30.5c13 5.5 31 5.5 44 0.4" stroke="var(--color-accent-orange)" stroke-width="2.2" stroke-linecap="round" />
       <path d="M95.5 28.5l4.2 2.1-2.1 4.1" stroke="var(--color-accent-orange)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
       <text x="115" y="26" fill="var(--color-accent-sky)" font-family="var(--font-sans)" font-weight="800" font-size="15" letter-spacing="-0.01em">prime video</text>
-      <text x="115" y="42" fill="var(--color-accent-gold)" font-family="var(--font-mono)" font-weight="700" font-size="10" letter-spacing="0.06em">SDE INTERNSHIP</text>
+      <text x="115" y="42" fill="var(--color-accent-gold)" font-family="var(--font-mono)" font-weight="700" font-size="10" letter-spacing="0.06em">${safeCaption}</text>
     </svg>
   `.trim();
 }

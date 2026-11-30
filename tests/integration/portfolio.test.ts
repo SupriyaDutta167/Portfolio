@@ -56,8 +56,13 @@ describe('Portfolio End-to-End Integration', () => {
     // Hero displays Supriya Dutta & experience section renders Amazon Prime Video badge + 10 production bullets
     expect(document.querySelector('#hero-heading')?.textContent).toContain('Supriya Dutta');
     expect(document.querySelectorAll('.experience-card')).toHaveLength(10);
-    const primeBadges = document.querySelectorAll('[data-brand="amazon-prime-video"] svg[aria-label="Amazon Prime Video"]');
+    const primeBadges = document.querySelectorAll(
+      '[data-brand="amazon-prime-video"] svg[aria-label="Amazon Prime Video — SDE Internship"]',
+    );
     expect(primeBadges.length).toBeGreaterThanOrEqual(2);
+    for (const badge of primeBadges) {
+      expect(badge.textContent).toContain('SDE INTERNSHIP');
+    }
 
     // Verified LinkedIn and GitHub URLs are present
     const linkedin = document.querySelector<HTMLAnchorElement>(
@@ -108,6 +113,15 @@ describe('Portfolio End-to-End Integration', () => {
     expect(window.localStorage.getItem('dh-portfolio-locale')).toBe('hi');
     expect(document.querySelector('#projects-heading')?.textContent).toContain('प्रोजेक्ट्स');
     expect(document.querySelector('#hero-explore-work')?.textContent).toContain('GitHub प्रोजेक्ट्स देखें');
+    expect(document.querySelector('.brand-link')?.getAttribute('aria-label')).toContain('क्लाउड, सर्च और AI सिस्टम');
+    expect(document.querySelector('#home .eyebrow')?.textContent).toContain('AWS और AI सिस्टम');
+
+    const primeBadges = Array.from(document.querySelectorAll<HTMLElement>('[data-brand="amazon-prime-video"]'));
+    expect(primeBadges).toHaveLength(2);
+    for (const badge of primeBadges) {
+      expect(badge.textContent).toContain('SDE इंटर्नशिप');
+      expect(badge.querySelector('svg')?.getAttribute('aria-label')).toContain('SDE इंटर्नशिप');
+    }
   });
 
   it('supports keyboard arrow navigation across About skill tabs', () => {

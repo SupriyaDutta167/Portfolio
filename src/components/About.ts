@@ -36,6 +36,8 @@ export class About {
   private readonly tabsTitleEl: HTMLHeadingElement;
   private readonly tabListEl: HTMLDivElement;
   private readonly panelsWrapEl: HTMLDivElement;
+  private readonly primePillEl: HTMLSpanElement;
+  private readonly primeBadgeEl: HTMLDivElement;
 
   private locale: Locale;
   private activeGroupIndex = 0;
@@ -92,12 +94,11 @@ export class About {
     stackPill.className = 'about__highlight-pill';
     stackPill.textContent = 'AWS · Elasticsearch · Python · Java · AI Agents';
 
-    const primePill = document.createElement('span');
-    primePill.className = 'about__brand-pill';
-    primePill.dataset.brand = 'amazon-prime-video';
-    primePill.innerHTML = createAmazonPrimeVideoBadgeSvg('prime-logo__svg prime-logo__svg--compact');
+    this.primePillEl = document.createElement('span');
+    this.primePillEl.className = 'about__brand-pill';
+    this.primePillEl.dataset.brand = 'amazon-prime-video';
 
-    highlights.append(primePill, locPill, stackPill);
+    highlights.append(this.primePillEl, locPill, stackPill);
 
     this.statsGridEl = document.createElement('div');
     this.statsGridEl.className = 'about__stats';
@@ -132,12 +133,11 @@ export class About {
 
     experienceTitleGroup.append(this.experienceTitleEl, this.experienceSubEl);
 
-    const brandBadge = document.createElement('div');
-    brandBadge.className = 'experience-panel__brand-badge';
-    brandBadge.dataset.brand = 'amazon-prime-video';
-    brandBadge.innerHTML = createAmazonPrimeVideoBadgeSvg();
+    this.primeBadgeEl = document.createElement('div');
+    this.primeBadgeEl.className = 'experience-panel__brand-badge';
+    this.primeBadgeEl.dataset.brand = 'amazon-prime-video';
 
-    experienceHeader.append(experienceTitleGroup, brandBadge);
+    experienceHeader.append(experienceTitleGroup, this.primeBadgeEl);
 
     this.experienceGridEl = document.createElement('div');
     this.experienceGridEl.className = 'experience-grid';
@@ -187,6 +187,19 @@ export class About {
   private render(): void {
     this.eyebrowTextEl.textContent = ABOUT_DATA.eyebrow[this.locale];
     this.headingEl.textContent = ABOUT_DATA.heading[this.locale];
+
+    const badgeCaption = ABOUT_DATA.primeBadgeCaption[this.locale];
+    const badgeAriaLabel = ABOUT_DATA.primeBadgeAriaLabel[this.locale];
+    this.primePillEl.innerHTML = createAmazonPrimeVideoBadgeSvg(
+      'prime-logo__svg prime-logo__svg--compact',
+      badgeCaption,
+      badgeAriaLabel,
+    );
+    this.primeBadgeEl.innerHTML = createAmazonPrimeVideoBadgeSvg(
+      'prime-logo__svg',
+      badgeCaption,
+      badgeAriaLabel,
+    );
 
     const locPill = this.sectionEl.querySelector<HTMLElement>('[data-role="location-pill"]');
     if (locPill) {
