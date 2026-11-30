@@ -616,19 +616,19 @@
   padding-block: var(--space-10) var(--space-11);
   background:
     radial-gradient(
-      circle at var(--cursor-x, 76%) var(--cursor-y, 34%),
-      color-mix(in srgb, var(--color-accent-orange) 18%, transparent) 0%,
-      color-mix(in srgb, var(--color-accent-gold) 14%, transparent) 22%,
-      color-mix(in srgb, var(--color-accent-sky) 14%, transparent) 44%,
-      transparent 72%
+      circle at var(--cursor-x, 74%) var(--cursor-y, 34%),
+      color-mix(in srgb, var(--color-accent-gold) 22%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent-orange) 14%, transparent) 22%,
+      color-mix(in srgb, var(--color-bg-mint) 38%, transparent) 48%,
+      transparent 76%
     ),
     radial-gradient(
-      circle at 18% 82%,
-      color-mix(in srgb, var(--color-accent-green) 14%, transparent) 0%,
-      color-mix(in srgb, var(--color-accent-coral) 8%, transparent) 30%,
-      transparent 60%
+      circle at 14% 84%,
+      color-mix(in srgb, var(--color-accent-moss) 18%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent-terracotta) 12%, transparent) 30%,
+      transparent 62%
     ),
-    linear-gradient(155deg, var(--color-bg-primary) 0%, var(--color-surface-primary) 60%, var(--color-beige-warm) 100%);
+    linear-gradient(145deg, var(--color-bg-parchment) 0%, var(--color-surface-primary) 48%, var(--color-bg-mint) 100%);
 }
 
 .hero__canvas-layer {
@@ -714,12 +714,17 @@
   background:
     radial-gradient(
       circle at var(--cursor-x, 76%) var(--cursor-y, 34%),
-      color-mix(in srgb, var(--color-accent-sky) 20%, transparent) 0%,
-      color-mix(in srgb, var(--color-accent-orange) 14%, transparent) 24%,
-      color-mix(in srgb, var(--color-accent-green) 10%, transparent) 46%,
-      transparent 72%
+      color-mix(in srgb, var(--color-accent-gold) 16%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent-orange) 14%, transparent) 20%,
+      color-mix(in srgb, var(--color-accent-sky) 14%, transparent) 45%,
+      transparent 74%
     ),
-    linear-gradient(155deg, var(--color-dark-canvas) 0%, var(--color-dark-surface) 60%, var(--color-background-navy) 100%);
+    radial-gradient(
+      circle at 18% 82%,
+      color-mix(in srgb, var(--color-accent-moss) 18%, transparent) 0%,
+      transparent 55%
+    ),
+    linear-gradient(150deg, var(--color-dark-canvas) 0%, var(--color-dark-twilight) 55%, var(--color-dark-pine) 100%);
 }
 
 :root[data-theme='dark'] .hero__telemetry {
@@ -730,15 +735,45 @@
   background:
     radial-gradient(
       circle at 86% 14%,
-      color-mix(in srgb, var(--color-accent-orange) 16%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent-orange) 14%, transparent) 0%,
       transparent 44%
     ),
     radial-gradient(
       circle at 12% 84%,
-      color-mix(in srgb, var(--color-accent-green) 14%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent-moss) 16%, transparent) 0%,
       transparent 46%
     ),
-    linear-gradient(165deg, var(--color-dark-surface) 0%, var(--color-dark-canvas) 100%);
+    linear-gradient(165deg, var(--color-dark-pine) 0%, var(--color-dark-canvas) 100%);
+}
+
+:root[data-theme='dark'] .projects {
+  background:
+    radial-gradient(
+      circle at 14% 20%,
+      color-mix(in srgb, var(--color-accent-sky) 12%, transparent) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 86% 78%,
+      color-mix(in srgb, var(--color-accent-orange) 12%, transparent) 0%,
+      transparent 42%
+    ),
+    linear-gradient(180deg, var(--color-dark-canvas) 0%, var(--color-dark-twilight) 100%);
+}
+
+:root[data-theme='dark'] .contact {
+  background:
+    radial-gradient(
+      circle at 80% 25%,
+      color-mix(in srgb, var(--color-accent-moss) 16%, transparent) 0%,
+      transparent 46%
+    ),
+    linear-gradient(180deg, var(--color-dark-twilight) 0%, var(--color-dark-pine) 100%);
+}
+
+:root[data-theme='dark'] .contact__social-link:hover {
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-dark);
 }
 
 :root[data-theme='dark'] .contact__social-link:hover {
@@ -858,15 +893,15 @@
   background:
     radial-gradient(
       circle at 86% 14%,
-      color-mix(in srgb, var(--color-accent-orange) 22%, transparent) 0%,
+      color-mix(in srgb, var(--color-accent-gold) 18%, transparent) 0%,
       transparent 44%
     ),
     radial-gradient(
       circle at 12% 84%,
-      color-mix(in srgb, var(--color-accent-green) 18%, transparent) 0%,
-      transparent 46%
+      color-mix(in srgb, var(--color-bg-mint) 22%, transparent) 0%,
+      transparent 48%
     ),
-    linear-gradient(165deg, var(--color-bg-hero) 0%, var(--color-bg-elevated-dark) 56%, var(--color-text-indigo) 100%);
+    linear-gradient(165deg, var(--color-dark-pine) 0%, var(--color-dark-twilight) 52%, var(--color-bg-hero) 100%);
   color: var(--color-text-on-dark);
 }
 
@@ -1223,15 +1258,15 @@
   background:
     radial-gradient(
       circle at 12% 20%,
-      color-mix(in srgb, var(--color-accent-gold) 14%, transparent) 0%,
-      transparent 40%
+      color-mix(in srgb, var(--color-bg-mint) 48%, transparent) 0%,
+      transparent 44%
     ),
     radial-gradient(
       circle at 88% 76%,
-      color-mix(in srgb, var(--color-accent-coral) 12%, transparent) 0%,
-      transparent 42%
+      color-mix(in srgb, var(--color-accent-gold) 16%, transparent) 0%,
+      transparent 44%
     ),
-    linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-tertiary) 100%);
+    linear-gradient(180deg, var(--color-bg-parchment) 0%, var(--color-bg-tertiary) 100%);
   color: var(--color-text-primary);
 }
 
@@ -1814,7 +1849,13 @@
    Contact Section (Ice / Mist + Full Interactive Form States)
    ============================================================================ */
 .contact {
-  background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
+  background:
+    radial-gradient(
+      circle at 82% 24%,
+      color-mix(in srgb, var(--color-accent-terracotta) 14%, transparent) 0%,
+      transparent 42%
+    ),
+    linear-gradient(175deg, var(--color-bg-mint) 0%, var(--color-bg-parchment) 100%);
   color: var(--color-text-heading);
 }
 

@@ -151,7 +151,7 @@ export class CursorFollower {
     } else if (interactive) {
       this.setCursorKind('link', '');
     } else if (heroCanvas) {
-      this.setCursorKind('canvas', '3D');
+      this.setCursorKind('canvas', 'DRAG');
     } else {
       this.setCursorKind('default', '');
     }
