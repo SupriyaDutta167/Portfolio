@@ -188,6 +188,11 @@ export class HologramScene {
   private readonly handlePointerMoveBound = (e: PointerEvent) => this.onPointerMove(e);
   private readonly handlePointerLeaveBound = () => this.onPointerLeave();
   private readonly handleClickBound = (e: MouseEvent) => this.onCanvasClick(e);
+  private readonly handleTouchGuardBound = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') {
+      e.stopImmediatePropagation();
+    }
+  };
   private readonly handleMotionChangeBound = (e: MediaQueryListEvent) => {
     this.reducedMotion = e.matches;
   };
@@ -249,6 +254,9 @@ export class HologramScene {
   }
 
   private initRendererAndScene(): void {
+    let pmremGenerator: THREE.PMREMGenerator | null = null;
+    let roomEnv: RoomEnvironment | null = null;
+
     try {
       const renderer = new THREE.WebGLRenderer({
         canvas: this.canvas,
@@ -273,68 +281,90 @@ export class HologramScene {
 
       this.renderer = renderer;
       this.webglSupported = true;
+
+      this.scene = new THREE.Scene();
+      this.fog = new THREE.FogExp2(0xf6eedc, 0.022);
+      this.scene.fog = this.fog;
+
+      // Studio PBR environment reflections inspired by Three.js RoomEnvironment examples
+      pmremGenerator = new THREE.PMREMGenerator(renderer);
+      roomEnv = new RoomEnvironment();
+      this.envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+      this.scene.environment = this.envRenderTarget.texture;
+      this.scene.environmentIntensity = 0.72;
+      roomEnv.dispose();
+      roomEnv = null;
+      pmremGenerator.dispose();
+      pmremGenerator = null;
+
+      const { width, height } = this.measureHost();
+      this.camera = new THREE.PerspectiveCamera(40, width / Math.max(height, 1), 0.1, 100);
+
+      const initialPreset = SECTION_PRESETS[this.activeSection];
+      this.currentRigPos.copy(initialPreset.rigOffset);
+      this.currentRigRot.copy(initialPreset.rigRotation);
+      this.currentRigScale = initialPreset.rigScale;
+      this.currentCamPos.copy(initialPreset.cameraOffset);
+      this.currentLookAt.copy(initialPreset.lookAtOffset);
+      this.sectionAccentBlend = initialPreset.accentBias;
+
+      this.camera.position.copy(this.currentCamPos);
+      this.camera.lookAt(this.currentLookAt);
+
+      // Guard touch pointers before OrbitControls binds so vertical page scrolling stays native on mobile
+      this.canvas.addEventListener('pointerdown', this.handleTouchGuardBound, { capture: true });
+
+      // Interactive OrbitControls (mouse drag to inspect 3D Forest Studio diorama; touch scroll preserved)
+      const controls = new OrbitControls(this.camera, this.canvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enableZoom = false;
+      controls.enablePan = false;
+      controls.minPolarAngle = 0.65;
+      controls.maxPolarAngle = 1.48;
+      controls.minAzimuthAngle = -0.85;
+      controls.maxAzimuthAngle = 0.85;
+      controls.target.copy(this.currentLookAt);
+      controls.addEventListener('start', () => {
+        this.isOrbitDragging = true;
+      });
+      controls.addEventListener('end', () => {
+        this.isOrbitDragging = false;
+      });
+      controls.update();
+      this.canvas.style.touchAction = 'pan-y';
+      this.controls = controls;
+
+      this.setupLighting();
+      this.buildStudioAndPersonRig();
+      this.buildAmbientParticles();
+      this.resize(width, height);
+      this.bindEvents();
+
+      this.lastFrameTime = performance.now();
+      this.fpsLastSample = this.lastFrameTime;
+      this.startLoop();
     } catch (error) {
+      this.canvas.removeEventListener('pointerdown', this.handleTouchGuardBound, { capture: true });
+      roomEnv?.dispose();
+      pmremGenerator?.dispose();
+      this.controls?.dispose();
+      this.controls = null;
+      this.envRenderTarget?.dispose();
+      this.envRenderTarget = null;
+      for (const item of this.disposables) {
+        item.dispose();
+      }
+      this.disposables.length = 0;
+      this.scene?.clear();
+      this.scene = null;
+      this.camera = null;
+      this.renderer?.dispose();
+      this.renderer = null;
+
       const message = error instanceof Error ? error.message : 'WebGL initialization failed.';
       this.activateFallback(message);
-      return;
     }
-
-    this.scene = new THREE.Scene();
-    this.fog = new THREE.FogExp2(0xf6eedc, 0.022);
-    this.scene.fog = this.fog;
-
-    // Studio PBR environment reflections inspired by Three.js RoomEnvironment examples
-    const pmremGenerator = new THREE.PMREMGenerator(this.renderer!);
-    const roomEnv = new RoomEnvironment();
-    this.envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
-    this.scene.environment = this.envRenderTarget.texture;
-    this.scene.environmentIntensity = 0.72;
-    roomEnv.dispose();
-    pmremGenerator.dispose();
-
-    const { width, height } = this.measureHost();
-    this.camera = new THREE.PerspectiveCamera(40, width / Math.max(height, 1), 0.1, 100);
-
-    const initialPreset = SECTION_PRESETS[this.activeSection];
-    this.currentRigPos.copy(initialPreset.rigOffset);
-    this.currentRigRot.copy(initialPreset.rigRotation);
-    this.currentRigScale = initialPreset.rigScale;
-    this.currentCamPos.copy(initialPreset.cameraOffset);
-    this.currentLookAt.copy(initialPreset.lookAtOffset);
-    this.sectionAccentBlend = initialPreset.accentBias;
-
-    this.camera.position.copy(this.currentCamPos);
-    this.camera.lookAt(this.currentLookAt);
-
-    // Interactive OrbitControls (drag to inspect 3D Forest Studio diorama without hijacking page scroll)
-    const controls = new OrbitControls(this.camera, this.canvas);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.enableZoom = false;
-    controls.enablePan = false;
-    controls.minPolarAngle = 0.65;
-    controls.maxPolarAngle = 1.48;
-    controls.minAzimuthAngle = -0.85;
-    controls.maxAzimuthAngle = 0.85;
-    controls.target.copy(this.currentLookAt);
-    controls.addEventListener('start', () => {
-      this.isOrbitDragging = true;
-    });
-    controls.addEventListener('end', () => {
-      this.isOrbitDragging = false;
-    });
-    controls.update();
-    this.controls = controls;
-
-    this.setupLighting();
-    this.buildStudioAndPersonRig();
-    this.buildAmbientParticles();
-    this.resize(width, height);
-    this.bindEvents();
-
-    this.lastFrameTime = performance.now();
-    this.fpsLastSample = this.lastFrameTime;
-    this.startLoop();
   }
 
   private activateFallback(reason: string): void {
@@ -1608,6 +1638,7 @@ export class HologramScene {
     window.removeEventListener('pointermove', this.handlePointerMoveBound);
     window.removeEventListener('pointerleave', this.handlePointerLeaveBound);
 
+    this.canvas.removeEventListener('pointerdown', this.handleTouchGuardBound, { capture: true });
     this.canvas.removeEventListener('webglcontextlost', this.handleContextLostBound);
     this.canvas.removeEventListener('webglcontextrestored', this.handleContextRestoredBound);
 
