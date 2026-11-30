@@ -5,6 +5,7 @@ import {
   type SkillGroup,
 } from '../data/portfolioData.ts';
 import {
+  createAmazonPrimeVideoBadgeSvg,
   createAvatarEmblemSvg,
   createHologramBadgeSvg,
   createTechIconSvg,
@@ -91,7 +92,12 @@ export class About {
     stackPill.className = 'about__highlight-pill';
     stackPill.textContent = 'AWS · Elasticsearch · Python · Java · AI Agents';
 
-    highlights.append(locPill, stackPill);
+    const primePill = document.createElement('span');
+    primePill.className = 'about__brand-pill';
+    primePill.dataset.brand = 'amazon-prime-video';
+    primePill.innerHTML = createAmazonPrimeVideoBadgeSvg('prime-logo__svg prime-logo__svg--compact');
+
+    highlights.append(primePill, locPill, stackPill);
 
     this.statsGridEl = document.createElement('div');
     this.statsGridEl.className = 'about__stats';
@@ -115,13 +121,23 @@ export class About {
     const experienceHeader = document.createElement('div');
     experienceHeader.className = 'experience-panel__header';
 
+    const experienceTitleGroup = document.createElement('div');
+    experienceTitleGroup.className = 'experience-panel__title-group';
+
     this.experienceTitleEl = document.createElement('h3');
     this.experienceTitleEl.className = 'experience-panel__title';
 
     this.experienceSubEl = document.createElement('p');
     this.experienceSubEl.className = 'experience-panel__subtitle';
 
-    experienceHeader.append(this.experienceTitleEl, this.experienceSubEl);
+    experienceTitleGroup.append(this.experienceTitleEl, this.experienceSubEl);
+
+    const brandBadge = document.createElement('div');
+    brandBadge.className = 'experience-panel__brand-badge';
+    brandBadge.dataset.brand = 'amazon-prime-video';
+    brandBadge.innerHTML = createAmazonPrimeVideoBadgeSvg();
+
+    experienceHeader.append(experienceTitleGroup, brandBadge);
 
     this.experienceGridEl = document.createElement('div');
     this.experienceGridEl.className = 'experience-grid';

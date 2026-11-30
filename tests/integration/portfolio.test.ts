@@ -53,9 +53,11 @@ describe('Portfolio End-to-End Integration', () => {
     expect(document.querySelector('#contact')).not.toBeNull();
     expect(document.querySelector('footer.site-footer')).not.toBeNull();
 
-    // Hero displays Supriya Dutta & experience section renders all 10 production bullets
+    // Hero displays Supriya Dutta & experience section renders Amazon Prime Video badge + 10 production bullets
     expect(document.querySelector('#hero-heading')?.textContent).toContain('Supriya Dutta');
     expect(document.querySelectorAll('.experience-card')).toHaveLength(10);
+    const primeBadges = document.querySelectorAll('[data-brand="amazon-prime-video"] svg[aria-label="Amazon Prime Video"]');
+    expect(primeBadges.length).toBeGreaterThanOrEqual(2);
 
     // Verified LinkedIn and GitHub URLs are present
     const linkedin = document.querySelector<HTMLAnchorElement>(
