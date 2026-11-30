@@ -28,18 +28,24 @@
   --color-accent-sky: #34BFFF;
   --color-beige-warm: #E9DED0;
   --color-beige-deep: #DFD1BC;
+  --color-bg-parchment: #F6EEDC;
+  --color-bg-mint: #BFE3DD;
+  --color-accent-terracotta: #986B60;
+  --color-accent-moss: #5B8C5A;
   --color-ink-forest: #191C19;
   --color-dark-canvas: #0D1322;
   --color-dark-surface: #151E34;
   --color-dark-elevated: #1D2A47;
   --color-dark-card: #19243E;
+  --color-dark-twilight: #112233;
+  --color-dark-pine: #132A2E;
   --color-dark-text-muted: #C6D2F2;
   --color-dark-text-subtle: #94A3B8;
 
   /* ==========================================================================
      Semantic Color Mappings
      ========================================================================== */
-  --color-bg-primary: var(--color-background-cream);
+  --color-bg-primary: var(--color-bg-parchment);
   --color-bg-secondary: var(--color-background-ice);
   --color-bg-tertiary: var(--color-background-mist);
   --color-bg-hero: var(--color-background-navy);

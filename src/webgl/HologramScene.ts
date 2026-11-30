@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {
   AMBIENT_PARTICLE_SHADER,
   HOLOGRAM_COLORS,
@@ -113,6 +116,11 @@ export class HologramScene {
   private renderer: THREE.WebGLRenderer | null = null;
   private scene: THREE.Scene | null = null;
   private camera: THREE.PerspectiveCamera | null = null;
+  private controls: OrbitControls | null = null;
+  private isOrbitDragging = false;
+  private envRenderTarget: THREE.WebGLRenderTarget | null = null;
+  private lanternMaterials: THREE.MeshStandardMaterial[] = [];
+  private fog: THREE.FogExp2 | null = null;
 
   private rigGroup: THREE.Group | null = null;
   private torsoGroup: THREE.Group | null = null;
@@ -272,6 +280,17 @@ export class HologramScene {
     }
 
     this.scene = new THREE.Scene();
+    this.fog = new THREE.FogExp2(0xf6eedc, 0.022);
+    this.scene.fog = this.fog;
+
+    // Studio PBR environment reflections inspired by Three.js RoomEnvironment examples
+    const pmremGenerator = new THREE.PMREMGenerator(this.renderer!);
+    const roomEnv = new RoomEnvironment();
+    this.envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+    this.scene.environment = this.envRenderTarget.texture;
+    this.scene.environmentIntensity = 0.72;
+    roomEnv.dispose();
+    pmremGenerator.dispose();
 
     const { width, height } = this.measureHost();
     this.camera = new THREE.PerspectiveCamera(40, width / Math.max(height, 1), 0.1, 100);
@@ -286,6 +305,26 @@ export class HologramScene {
 
     this.camera.position.copy(this.currentCamPos);
     this.camera.lookAt(this.currentLookAt);
+
+    // Interactive OrbitControls (drag to inspect 3D Forest Studio diorama without hijacking page scroll)
+    const controls = new OrbitControls(this.camera, this.canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.minPolarAngle = 0.65;
+    controls.maxPolarAngle = 1.48;
+    controls.minAzimuthAngle = -0.85;
+    controls.maxAzimuthAngle = 0.85;
+    controls.target.copy(this.currentLookAt);
+    controls.addEventListener('start', () => {
+      this.isOrbitDragging = true;
+    });
+    controls.addEventListener('end', () => {
+      this.isOrbitDragging = false;
+    });
+    controls.update();
+    this.controls = controls;
 
     this.setupLighting();
     this.buildStudioAndPersonRig();
@@ -451,18 +490,158 @@ export class HologramScene {
     const studio = new THREE.Group();
     rig.add(studio);
 
-    // 1. Isometric Desk Platform & Studio Base
-    const deskTopGeo = new THREE.BoxGeometry(3.2, 0.14, 1.85);
-    const deskTopMat = new THREE.MeshStandardMaterial({
-      color: 0xf1e5d5,
-      roughness: 0.48,
+    // 1. Forest House Botanical Diorama Island & Rounded Desk Terrace (RoundedBoxGeometry)
+    const islandGeo = new RoundedBoxGeometry(4.5, 0.28, 3.15, 4, 0.12);
+    const islandMat = new THREE.MeshStandardMaterial({
+      color: 0x5b8c5a,
+      roughness: 0.72,
+      metalness: 0.04,
+    });
+    const soilGeo = new RoundedBoxGeometry(4.32, 0.24, 2.98, 4, 0.1);
+    const soilMat = new THREE.MeshStandardMaterial({
+      color: 0x986b60,
+      roughness: 0.8,
+    });
+    const pondGeo = new RoundedBoxGeometry(1.15, 0.05, 0.88, 3, 0.02);
+    const pondMat = new THREE.MeshStandardMaterial({
+      color: 0xbfe3dd,
+      roughness: 0.12,
+      metalness: 0.28,
+    });
+    const stoneGeo = new RoundedBoxGeometry(0.28, 0.05, 0.22, 2, 0.02);
+    const stoneMat = new THREE.MeshStandardMaterial({
+      color: 0xf6eedc,
+      roughness: 0.65,
+    });
+    this.disposables.push(
+      islandGeo, islandMat, soilGeo, soilMat, pondGeo, pondMat, stoneGeo, stoneMat,
+    );
+
+    const islandGrass = new THREE.Mesh(islandGeo, islandMat);
+    islandGrass.position.set(0, -0.76, -0.05);
+    studio.add(islandGrass);
+
+    const islandSoil = new THREE.Mesh(soilGeo, soilMat);
+    islandSoil.position.set(0, -0.95, -0.05);
+    studio.add(islandSoil);
+
+    // Mint-aqua water pond on front-left terrace (inspired by webgl_loader_gltf_avif)
+    const pond = new THREE.Mesh(pondGeo, pondMat);
+    pond.position.set(-1.55, -0.61, 0.92);
+    studio.add(pond);
+
+    [
+      [-1.08, 1.15],
+      [-0.78, 1.24],
+      [1.35, 1.1],
+    ].forEach(([sx, sz]) => {
+      const stone = new THREE.Mesh(stoneGeo, stoneMat);
+      stone.position.set(sx, -0.61, sz);
+      stone.rotation.y = sx * 0.4;
+      studio.add(stone);
+    });
+
+    // Cozy Open-Front Forest Studio Cottage Frame behind the workstation
+    const cottageWallGeo = new RoundedBoxGeometry(3.45, 1.75, 0.14, 3, 0.05);
+    const cottageWallMat = new THREE.MeshStandardMaterial({
+      color: 0xf6eedc,
+      roughness: 0.65,
+    });
+    const beamGeo = new RoundedBoxGeometry(0.14, 1.9, 0.14, 2, 0.03);
+    const beamMat = new THREE.MeshStandardMaterial({
+      color: 0x7c5346,
+      roughness: 0.62,
+    });
+    const roofSlopeGeo = new RoundedBoxGeometry(2.2, 0.14, 2.25, 3, 0.05);
+    const roofMat = new THREE.MeshStandardMaterial({
+      color: 0x986b60,
+      roughness: 0.55,
       metalness: 0.08,
     });
-    const deskBaseGeo = new THREE.BoxGeometry(3.0, 0.16, 1.65);
+    const windowRingGeo = new THREE.TorusGeometry(0.28, 0.04, 12, 28);
+    const windowGlassGeo = new THREE.CircleGeometry(0.27, 24);
+    const lanternGeo = new THREE.SphereGeometry(0.095, 16, 14);
+    const lanternMat = new THREE.MeshStandardMaterial({
+      color: 0xfec600,
+      emissive: 0xff8400,
+      emissiveIntensity: 0.95,
+      roughness: 0.2,
+    });
+    this.lanternMaterials.push(lanternMat);
+    this.disposables.push(
+      cottageWallGeo, cottageWallMat, beamGeo, beamMat, roofSlopeGeo, roofMat,
+      windowRingGeo, windowGlassGeo, lanternGeo, lanternMat,
+    );
+
+    const cottageBack = new THREE.Mesh(cottageWallGeo, cottageWallMat);
+    cottageBack.position.set(0, 0.25, -1.08);
+    studio.add(cottageBack);
+
+    [-1.65, 1.65].forEach((bx) => {
+      const post = new THREE.Mesh(beamGeo, beamMat);
+      post.position.set(bx, 0.28, -0.96);
+      studio.add(post);
+    });
+
+    const leftRoof = new THREE.Mesh(roofSlopeGeo, roofMat);
+    leftRoof.position.set(-0.96, 1.48, -0.35);
+    leftRoof.rotation.z = 0.42;
+    const rightRoof = new THREE.Mesh(roofSlopeGeo, roofMat);
+    rightRoof.position.set(0.96, 1.48, -0.35);
+    rightRoof.rotation.z = -0.42;
+    studio.add(leftRoof, rightRoof);
+
+    // Glowing round attic window + hanging warm lanterns
+    const windowFrame = new THREE.Mesh(windowRingGeo, beamMat);
+    windowFrame.position.set(0, 1.24, -0.98);
+    const windowPane = new THREE.Mesh(windowGlassGeo, lanternMat);
+    windowPane.position.set(0, 1.24, -1.0);
+    studio.add(windowFrame, windowPane);
+
+    [-1.42, 1.42].forEach((lx) => {
+      const lantern = new THREE.Mesh(lanternGeo, lanternMat);
+      lantern.position.set(lx, 0.96, 0.56);
+      studio.add(lantern);
+    });
+
+    // Stylized Forest Pines flanking the cottage
+    const trunkGeo = new THREE.CylinderGeometry(0.07, 0.1, 0.42, 10);
+    const pineConeGeo = new THREE.ConeGeometry(0.36, 0.62, 8);
+    const pineMat = new THREE.MeshStandardMaterial({ color: 0x22904b, roughness: 0.58 });
+    const pineTopMat = new THREE.MeshStandardMaterial({ color: 0x5b8c5a, roughness: 0.55 });
+    this.disposables.push(trunkGeo, pineConeGeo, pineMat, pineTopMat);
+
+    const buildPineTree = (tx: number, tz: number, treeScale: number): void => {
+      const tree = new THREE.Group();
+      tree.position.set(tx, -0.42, tz);
+      tree.scale.setScalar(treeScale);
+      const trunk = new THREE.Mesh(trunkGeo, beamMat);
+      trunk.position.y = 0.12;
+      const tier1 = new THREE.Mesh(pineConeGeo, pineMat);
+      tier1.position.y = 0.52;
+      const tier2 = new THREE.Mesh(pineConeGeo, pineTopMat);
+      tier2.position.y = 0.86;
+      tier2.scale.setScalar(0.74);
+      tree.add(trunk, tier1, tier2);
+      studio.add(tree);
+    };
+
+    buildPineTree(-1.95, -0.82, 1.05);
+    buildPineTree(1.98, -0.78, 0.95);
+    buildPineTree(1.78, 0.88, 0.72);
+
+    // Rounded Isometric Studio Desk
+    const deskTopGeo = new RoundedBoxGeometry(3.1, 0.14, 1.72, 3, 0.05);
+    const deskTopMat = new THREE.MeshStandardMaterial({
+      color: 0xf1e5d5,
+      roughness: 0.42,
+      metalness: 0.08,
+    });
+    const deskBaseGeo = new RoundedBoxGeometry(2.88, 0.16, 1.52, 3, 0.05);
     const deskBaseMat = new THREE.MeshStandardMaterial({
       color: 0x263e82,
-      roughness: 0.52,
-      metalness: 0.18,
+      roughness: 0.48,
+      metalness: 0.2,
     });
     this.disposables.push(deskTopGeo, deskTopMat, deskBaseGeo, deskBaseMat);
 
@@ -1084,14 +1263,25 @@ export class HologramScene {
   }
 
   public setTheme(theme: 'light' | 'dark'): void {
+    const isDark = theme === 'dark';
+    if (this.fog) {
+      this.fog.color.setHex(isDark ? 0x0d1322 : 0xf6eedc);
+      this.fog.density = isDark ? 0.028 : 0.02;
+    }
+    if (this.scene) {
+      this.scene.environmentIntensity = isDark ? 0.42 : 0.72;
+    }
     if (this.hemiLight) {
-      this.hemiLight.intensity = theme === 'dark' ? 1.15 : 1.45;
+      this.hemiLight.intensity = isDark ? 1.05 : 1.45;
     }
     if (this.keyLight) {
-      this.keyLight.intensity = theme === 'dark' ? 1.75 : 2.25;
+      this.keyLight.intensity = isDark ? 1.55 : 2.25;
     }
     if (this.pointerLight) {
-      this.pointerLight.intensity = theme === 'dark' ? 3.2 : 2.2;
+      this.pointerLight.intensity = isDark ? 3.4 : 2.2;
+    }
+    for (const mat of this.lanternMaterials) {
+      mat.emissiveIntensity = isDark ? 1.85 : 0.95;
     }
   }
 
@@ -1345,8 +1535,25 @@ export class HologramScene {
       sat.mesh.rotation.z += dt * sat.spinSpeed.z * motionRate;
     }
 
-    // Camera choreography
-    if (this.camera) {
+    // Camera choreography (yields gracefully while user orbits via OrbitControls)
+    if (this.controls) {
+      this.controls.target.lerp(preset.lookAtOffset, rigSmooth);
+      if (!this.isOrbitDragging) {
+        const targetCamX =
+          preset.cameraOffset.x - this.currentPointer.x * (this.reducedMotion ? 0.08 : 0.4);
+        const targetCamY =
+          preset.cameraOffset.y -
+          this.currentPointer.y * (this.reducedMotion ? 0.06 : 0.24) +
+          this.smoothedScroll * 0.16;
+        const targetCamZ = preset.cameraOffset.z;
+
+        this.currentCamPos.x = lerp(this.currentCamPos.x, targetCamX, rigSmooth);
+        this.currentCamPos.y = lerp(this.currentCamPos.y, targetCamY, rigSmooth);
+        this.currentCamPos.z = lerp(this.currentCamPos.z, targetCamZ, rigSmooth);
+        this.camera?.position.lerp(this.currentCamPos, rigSmooth);
+      }
+      this.controls.update();
+    } else if (this.camera) {
       const targetCamX =
         preset.cameraOffset.x - this.currentPointer.x * (this.reducedMotion ? 0.08 : 0.45);
       const targetCamY =
@@ -1421,6 +1628,16 @@ export class HologramScene {
       item.dispose();
     }
     this.disposables.length = 0;
+
+    if (this.controls) {
+      this.controls.dispose();
+      this.controls = null;
+    }
+
+    if (this.envRenderTarget) {
+      this.envRenderTarget.dispose();
+      this.envRenderTarget = null;
+    }
 
     this.scene?.clear();
 
