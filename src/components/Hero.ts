@@ -11,6 +11,7 @@ export interface HeroOptions {
 export class Hero {
   private readonly sectionEl: HTMLElement;
   private readonly canvasLayerEl: HTMLDivElement;
+  private readonly eyebrowTextEl: HTMLSpanElement;
   private readonly subheadlineEl: HTMLParagraphElement;
   private readonly primaryBtnEl: HTMLAnchorElement;
   private readonly secondaryBtnEl: HTMLAnchorElement;
@@ -44,7 +45,12 @@ export class Hero {
 
     const eyebrow = document.createElement('span');
     eyebrow.className = 'eyebrow';
-    eyebrow.innerHTML = `<span class="eyebrow__dot eyebrow__dot--live" aria-hidden="true"></span><span>${HERO_DATA.eyebrow}</span>`;
+    const eyebrowDot = document.createElement('span');
+    eyebrowDot.className = 'eyebrow__dot eyebrow__dot--live';
+    eyebrowDot.setAttribute('aria-hidden', 'true');
+    this.eyebrowTextEl = document.createElement('span');
+    this.eyebrowTextEl.textContent = HERO_DATA.eyebrow[this.locale];
+    eyebrow.append(eyebrowDot, this.eyebrowTextEl);
 
     const heading = document.createElement('h1');
     heading.id = 'hero-heading';
@@ -165,6 +171,7 @@ export class Hero {
   }
 
   private renderLocaleStrings(): void {
+    this.eyebrowTextEl.textContent = HERO_DATA.eyebrow[this.locale];
     this.subheadlineEl.textContent = HERO_DATA.subheadline[this.locale];
     this.primaryBtnEl.innerHTML = `<span>${HERO_DATA.primaryCta.label[this.locale]}</span>${createUiIconSvg('arrow-right')}`;
     this.secondaryBtnEl.innerHTML = `<span>${HERO_DATA.secondaryCta.label[this.locale]}</span>${createUiIconSvg('mail')}`;

@@ -71,7 +71,7 @@ export interface LanguageOption {
 export interface SiteMeta {
   title: string;
   shortTitle: string;
-  subtitle: string;
+  subtitle: LocalizedText;
   brandRole: string;
   tagline: LocalizedText;
   availabilityBadge: LocalizedText;
@@ -87,15 +87,18 @@ export interface SiteMeta {
 export const SITE_META: SiteMeta = {
   title: 'Supriya Dutta - Software & Cloud Engineer (AWS, AI & WebGL)',
   shortTitle: 'Supriya Dutta',
-  subtitle: 'SDE Intern @ Amazon · Cloud, Search & AI Systems',
+  subtitle: {
+    en: 'SDE Intern @ Amazon Prime Video · Cloud, Search & AI Systems',
+    hi: 'SDE इंटर्न @ Amazon Prime Video · क्लाउड, सर्च और AI सिस्टम',
+  },
   brandRole: 'AWS · AI · WebGL',
   tagline: {
     en: 'Engineering low-latency search infrastructure, resilient AWS serverless pipelines, and autonomous AI SRE systems.',
     hi: 'कम-विलंबता सर्च इन्फ्रास्ट्रक्चर, लचीली AWS सर्वरलेस पाइपलाइन और स्वायत्त AI SRE सिस्टम का निर्माण।',
   },
   availabilityBadge: {
-    en: 'SDE Intern @ Amazon · Open to SWE & Cloud roles',
-    hi: 'SDE इंटर्न @ Amazon · SWE और क्लाउड भूमिकाओं के लिए उपलब्ध',
+    en: 'SDE Intern @ Amazon Prime Video · Open to SWE & Cloud roles',
+    hi: 'SDE इंटर्न @ Amazon Prime Video · SWE और क्लाउड भूमिकाओं के लिए उपलब्ध',
   },
   linkedinUrl: 'https://www.linkedin.com/in/dsupriya167/',
   linkedinHandle: 'linkedin.com/in/dsupriya167',
@@ -183,7 +186,7 @@ export interface HeroCta {
 }
 
 export interface HeroData {
-  eyebrow: string;
+  eyebrow: LocalizedText;
   headline: string;
   subheadline: LocalizedText;
   primaryCta: HeroCta;
@@ -193,7 +196,10 @@ export interface HeroData {
 }
 
 export const HERO_DATA: HeroData = {
-  eyebrow: 'SDE INTERN @ AMAZON · AWS & AI SYSTEMS',
+  eyebrow: {
+    en: 'SDE INTERN @ AMAZON PRIME VIDEO · AWS & AI SYSTEMS',
+    hi: 'SDE इंटर्न @ Amazon Prime Video · AWS और AI सिस्टम',
+  },
   headline: 'Supriya Dutta',
   subheadline: {
     en: 'Computer Science & Cloud Systems Engineer cutting Elasticsearch costs by ~60%, slashing query latency by 83%, hardening AWS serverless pipelines, and shipping AI-powered SRE & full-stack systems.',
@@ -268,6 +274,8 @@ export interface AboutData {
   stats: AboutStat[];
   experienceTitle: LocalizedText;
   experienceSubtitle: LocalizedText;
+  primeBadgeCaption: LocalizedText;
+  primeBadgeAriaLabel: LocalizedText;
   experiences: ExperienceImpact[];
   skillGroups: SkillGroup[];
 }
@@ -511,8 +519,16 @@ export const ABOUT_DATA: AboutData = {
     hi: 'प्रोडक्शन अनुभव और प्रमाणित परिणाम',
   },
   experienceSubtitle: {
-    en: 'SDE Intern @ Amazon · LinkedIn Production Highlights',
-    hi: 'SDE इंटर्न @ Amazon · प्रोडक्शन उपलब्धियाँ',
+    en: 'SDE Intern @ Amazon Prime Video · Production Highlights',
+    hi: 'SDE इंटर्न @ Amazon Prime Video · प्रोडक्शन उपलब्धियाँ',
+  },
+  primeBadgeCaption: {
+    en: 'SDE INTERNSHIP',
+    hi: 'SDE इंटर्नशिप',
+  },
+  primeBadgeAriaLabel: {
+    en: 'Amazon Prime Video — SDE Internship',
+    hi: 'Amazon Prime Video — SDE इंटर्नशिप',
   },
   experiences: EXPERIENCE_HIGHLIGHTS,
   skillGroups: SKILL_GROUPS,
